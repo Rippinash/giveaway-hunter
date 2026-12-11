@@ -56,10 +56,20 @@ jobs:
           git add data/giveaways.json public/data/state.json
           if git diff --staged --quiet; then
             echo "No state change."
-          else
-            git commit -m "Update giveaway data [skip ci]"
-            git push
+            exit 0
           fi
+          git commit -m "Update giveaway data [skip ci]"
+          # Two runs can overlap; rebase onto the latest state and retry. The
+          # newest scan always wins for the data files.
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "Pushed on attempt $attempt."
+              exit 0
+            fi
+            git pull --rebase -X ours -q origin main || git rebase --abort || true
+            sleep 5
+          done
+          echo "Could not push state; the next scan will try again."
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
