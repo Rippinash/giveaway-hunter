@@ -58,7 +58,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
     const previous = recordsForShow(showId);
     const showTitle = show.title ?? legacy?.showTitle ?? previous[0]?.showTitle ?? '';
     const tags = show.tags ?? legacy?.tags ?? previous[0]?.tags ?? [];
-    const giveaways = extractGiveaways(shop);
+    const giveaways = extractGiveaways(shop, showId);
     const live = isLiveStatus(show.status);
     const viewers = Number.isFinite(show.viewers) ? show.viewers : legacy?.viewers ?? previous[0]?.viewers ?? null;
     const common = {
@@ -115,8 +115,8 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
     const graceMs = cfg.endedGraceSeconds * 1000;
     for (const record of store.all()) {
       if (!record.active) continue;
-      const lastSeen = Date.parse(record.lastSeenAt ?? 0);
-      if (!Number.isFinite(lastSeen) || at - lastSeen > graceMs) {
+      const lastConfirmed = Date.parse(record.lastDetailCheckAt ?? record.lastSeenAt ?? 0);
+      if (!Number.isFinite(lastConfirmed) || at - lastConfirmed > graceMs) {
         store.putGiveaway({ ...record, active: false, status: 'ended', endedAt: iso(at), lastUpdatedAt: iso(at) });
         retired += 1;
       }
@@ -136,12 +136,12 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
 
       for (const show of candidates.values()) {
         for (const record of recordsForShow(show.id).filter((item) => item.active)) {
-          const patch = { lastSeenAt: iso(now()) };
+          const patch = {};
           if (Number.isFinite(show.viewers)) {
             patch.viewers = show.viewers;
             patch.viewersUpdatedAt = iso(now());
           }
-          store.putGiveaway({ ...record, ...patch });
+          if (Object.keys(patch).length) store.putGiveaway({ ...record, ...patch });
         }
       }
 
