@@ -58,7 +58,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
     const previous = recordsForShow(showId);
     const showTitle = show.title ?? legacy?.showTitle ?? previous[0]?.showTitle ?? '';
     const tags = show.tags ?? legacy?.tags ?? previous[0]?.tags ?? [];
-    const giveaways = extractGiveaways(shop, showId);
+    const giveaways = extractGiveaways(shop, showId, activeGiveaway);
     const live = isLiveStatus(show.status);
     const viewers = Number.isFinite(show.viewers) ? show.viewers : legacy?.viewers ?? previous[0]?.viewers ?? null;
     const common = {
