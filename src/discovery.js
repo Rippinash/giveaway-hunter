@@ -32,7 +32,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
     const candidates = new Map();
     const before = provider.requests ?? 0;
     const add = (show) => {
-      if (!show?.id || isLiveStatus(show.status) === false) return;
+      if (!show?.id || isLiveStatus(show.status) !== true) return;
       const prior = candidates.get(show.id);
       if (prior) {
         if (Number.isFinite(show.viewers)) prior.viewers = show.viewers;
@@ -73,7 +73,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
       lastSeenAt: iso(at), lastUpdatedAt: iso(at), lastDetailCheckAt: iso(at),
     };
 
-    if (giveaways.length && live !== false) {
+    if (giveaways.length && live === true) {
       const activeIds = new Set();
       let created = 0;
       for (const giveaway of giveaways) {
