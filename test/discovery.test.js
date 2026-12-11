@@ -11,6 +11,7 @@ import path from 'node:path';
 import { createDiscovery } from '../src/discovery.js';
 import { createStore } from '../src/store.js';
 import { CATEGORY } from '../src/classify.js';
+import { extractGiveaways } from '../src/providers/whatnot.js';
 
 const quiet = { warn() {}, error() {}, log() {}, info() {} };
 
@@ -142,7 +143,7 @@ test('viewer counts refresh from later scans without extra detail fetches', asyn
     detail: (id) => ({ stream: show(id, viewers), shop: shopFeed([listing('l1', '$5 Gift Card')]) }),
   });
 
-  const discovery = createDiscovery({ provider, store, logger: quiet, config: { detailRefreshSeconds: 999 } });
+  const discovery = createDiscovery({ provider, store, logger: quiet, config: { detailRefreshSeconds: 0 } });
   await discovery.scan();
   assert.equal(store.getGiveaway('giveaway:s1:l1').viewers, 120);
 
@@ -191,35 +192,28 @@ test('a show that stops running giveaways is retired', async () => {
   assert.equal(store.getGiveaway('giveaway:s1:l1').status, 'ended');
 });
 
-test('a giveaway that is no longer observed live is retired after the grace period', async () => {
+test('a giveaway missing from the latest scan is removed immediately', async () => {
   const store = tmpStore();
-  let results = [show('s1', 5)];
+  let results = [show('s1', 5), show('s2', 7)];
   const provider = fakeProvider({
     search: () => results,
-    detail: (id) => ({ stream: show(id, 5), shop: shopFeed([listing('l1', 'Free booster pack')]) }),
+    detail: (id) => ({
+      stream: show(id, id === 's1' ? 5 : 7),
+      shop: shopFeed([listing('l1', 'Free booster pack', { showId: id })]),
+    }),
   });
 
-  let nowMs = Date.parse('2026-03-01T00:00:00Z');
-  const discovery = createDiscovery({
-    provider,
-    store,
-    logger: quiet,
-    now: () => nowMs,
-    config: { detailRefreshSeconds: 999, endedGraceSeconds: 60 },
-  });
+  const discovery = createDiscovery({ provider, store, logger: quiet });
   await discovery.scan();
   assert.equal(store.getGiveaway('giveaway:s1:l1').active, true);
+  assert.equal(store.getGiveaway('giveaway:s2:l1').active, true);
 
-  results = [];
-  nowMs += 30_000; // still inside the grace window
+  results = [show('s1', 4)];
   await discovery.scan();
   assert.equal(store.getGiveaway('giveaway:s1:l1').active, true);
-
-  nowMs += 120_000; // past the grace window
-  const result = await discovery.scan();
-  assert.equal(result.ended, 1);
-  assert.equal(store.getGiveaway('giveaway:s1:l1').active, false);
+  assert.equal(store.getGiveaway('giveaway:s2:l1').active, false);
 });
+
 
 test('scan metadata records a successful run', async () => {
   const store = tmpStore();
@@ -381,4 +375,22 @@ test('a search result does not keep an unchecked old giveaway fresh', async () =
   });
   await discovery.scan();
   assert.equal(store.getGiveaway('giveaway:s1:old').active, false);
+});
+
+
+test('credit giveaways are accepted only inside an explicitly labeled giveaway section', () => {
+  const credit = (id) => ({
+    __typename: 'GiveawayNode',
+    id,
+    eligibilityType: 'ALL',
+    credit: { amount: { amount: 5, currency: 'USD' } },
+  });
+  const feed = {
+    edges: [
+      { node: credit('store-root') },
+      { node: { __typename: 'Section', sectionType: 'PRODUCTS', title: 'Store inventory', contents: { edges: [{ node: credit('store-section') }] } } },
+      { node: { __typename: 'Section', sectionType: 'GIVEAWAYS', title: 'Live giveaways', contents: { edges: [{ node: credit('live-credit') }] } } },
+    ],
+  };
+  assert.deepEqual(extractGiveaways(feed, 's1').map((item) => item.id), ['live-credit']);
 });
