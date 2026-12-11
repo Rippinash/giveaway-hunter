@@ -52,7 +52,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
 
   const recordsForShow = (showId) => store.all().filter((record) => record.showId === showId);
 
-  function upsertFromDetail({ showId, stream, shop, fallback }, at, scanId) {
+  function upsertFromDetail({ showId, stream, shop, fallback, activeGiveaway }, at, scanId) {
     const show = stream ?? fallback ?? {};
     const legacy = store.getGiveaway(legacyKeyOf(showId));
     const previous = recordsForShow(showId);
@@ -195,7 +195,8 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
           const detail = await provider.getShow(job.showId);
           fetched += 1;
           const result = upsertFromDetail({
-            showId: job.showId, stream: detail.stream, shop: detail.shop, fallback: job.fallback,
+            showId: job.showId, stream: detail.stream, shop: detail.shop,
+            activeGiveaway: detail.activeGiveaway, fallback: job.fallback,
           }, now(), scanId);
           newGiveaways += result?.created ?? 0;
         } catch (err) {
