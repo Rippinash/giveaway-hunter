@@ -52,7 +52,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
 
   const recordsForShow = (showId) => store.all().filter((record) => record.showId === showId);
 
-  function upsertFromDetail({ showId, stream, shop, fallback }, at) {
+  function upsertFromDetail({ showId, stream, shop, fallback }, at, scanId) {
     const show = stream ?? fallback ?? {};
     const legacy = store.getGiveaway(legacyKeyOf(showId));
     const previous = recordsForShow(showId);
@@ -70,7 +70,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
       tags, viewers,
       viewersUpdatedAt: Number.isFinite(show.viewers)
         ? iso(at) : legacy?.viewersUpdatedAt ?? previous[0]?.viewersUpdatedAt ?? null,
-      lastSeenAt: iso(at), lastUpdatedAt: iso(at), lastDetailCheckAt: iso(at),
+      lastSeenAt: iso(at), lastUpdatedAt: iso(at), lastDetailCheckAt: iso(at), lastConfirmedScanId: scanId,
     };
 
     if (giveaways.length && live === true) {
@@ -128,6 +128,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
     if (stats.running) return { ok: false, reason: 'ALREADY_RUNNING' };
     stats.running = true;
     const startedAt = now();
+    const scanId = `${iso(startedAt)}:${(store.meta.scanCount ?? 0) + 1}`;
     const startRequests = provider.requests ?? 0;
     const meta = store.meta;
     try {
@@ -195,14 +196,23 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
           fetched += 1;
           const result = upsertFromDetail({
             showId: job.showId, stream: detail.stream, shop: detail.shop, fallback: job.fallback,
-          }, now());
+          }, now(), scanId);
           newGiveaways += result?.created ?? 0;
         } catch (err) {
           logger.warn?.(`[discovery] show ${job.showId} failed: ${err.message}`);
         }
       }
 
-      const ended = retireStale(now());
+      // The dashboard is a snapshot of this scan, not a rolling cache.
+      // Anything not confirmed by a successful detail read in this scan is removed.
+      let notRefreshed = 0;
+      for (const record of store.all()) {
+        if (record.active && record.lastConfirmedScanId !== scanId) {
+          store.putGiveaway({ ...record, active: false, status: 'ended', endedAt: iso(now()), lastUpdatedAt: iso(now()) });
+          notRefreshed += 1;
+        }
+      }
+      const ended = notRefreshed + retireStale(now());
       const finishedAt = now();
       const totalRequests = (provider.requests ?? 0) - startRequests;
       Object.assign(stats, {
