@@ -407,11 +407,15 @@ async function startGithubScan(key) {
     },
   );
   if (res.status === 204) return;
-  if (res.status === 401) throw new Error('That key was not accepted. Copy the whole token and try again.');
-  if (res.status === 403 || res.status === 404) {
-    throw new Error('That key cannot start scans. It needs Actions set to Read and write on this repository.');
-  }
-  throw new Error(`GitHub returned ${res.status}.`);
+  const problem = new Error(
+    res.status === 401 || res.status === 400
+      ? 'That key was not accepted. Copy the whole token and try again.'
+      : res.status === 403 || res.status === 404
+        ? 'That key cannot start scans. It needs Actions set to Read and write on this repository.'
+        : `GitHub returned ${res.status}.`,
+  );
+  problem.keyProblem = res.status >= 400 && res.status < 500;
+  throw problem;
 }
 
 async function waitForFreshData(baseline) {
@@ -464,7 +468,8 @@ async function runScan() {
     setScanning(false);
     els.statusDot.className = 'status-dot err';
     els.statusText.textContent = 'Scan could not start';
-    if (/key|token|Actions/i.test(err.message)) showKeySheet(err.message);
+    if (err.keyProblem) setScanKey('');
+    showKeySheet(err.message);
     return;
   }
 
