@@ -137,11 +137,8 @@ function buildCard(item) {
     viewers.title = 'Viewer count not published for this show';
   }
 
-  const prizeText = item.giveawayCount > 1
-    ? `${item.prize}${item.giveawayCount > 2 ? ` +${item.giveawayCount - 2} more` : ''}`
-    : item.prize;
-  node.querySelector('.prize').textContent = prizeText || 'Giveaway';
-  node.querySelector('.prize').title = item.prizeItems?.length ? item.prizeItems.join(' · ') : item.prize;
+  node.querySelector('.prize').textContent = item.prize || 'Giveaway';
+  node.querySelector('.prize').title = item.prize || 'Giveaway';
 
   node.querySelector('.seller').textContent = item.seller ? `@${item.seller}` : 'Unknown seller';
   const show = node.querySelector('.show');
@@ -191,19 +188,25 @@ function render() {
   if (!data) return;
 
   els.main.innerHTML = '';
+  const status = data.status;
+  if (status.isStale) {
+    const warning = document.createElement('div');
+    warning.className = 'empty stale-warning';
+    warning.innerHTML = '<h2>Results may be out of date</h2><p>This is saved data from your last scan, not a live check. Press Scan now to search Whatnot again.</p>';
+    els.main.appendChild(warning);
+  }
   const total = data.groups.reduce((n, g) => n + g.items.length, 0);
   if (total === 0) {
     const div = document.createElement('div');
     div.className = 'empty';
     div.innerHTML = state.q || state.unentered || state.showHidden
       ? '<h2>No giveaways match those filters</h2><p>Clear the search or filters to see everything.</p>'
-      : `<h2>Scanner is warming up</h2><p>The discovery engine is pulling live shows from Whatnot now. Giveaways appear here automatically as they are found — no refresh or setup needed.</p>`;
+      : `<h2>No active giveaways in the last scan</h2><p>Press Scan now to search Whatnot again. Giveaway Hunter never scans in the background.</p>`;
     els.main.appendChild(div);
   } else {
     for (const group of data.groups) els.main.appendChild(buildSection(group));
   }
 
-  const status = data.status;
   els.totalCount.textContent = String(data.totals?.active ?? total);
   els.updatedAt.textContent = status.lastScanOkAt ? timeAgo(status.lastScanOkAt) : '—';
   els.updatedAt.title = status.lastScanOkAt ? new Date(status.lastScanOkAt).toLocaleString() : '';
@@ -216,9 +219,13 @@ function render() {
     els.statusDot.className = 'status-dot err';
     els.statusText.textContent = 'Scanner error';
     els.scanBtn.classList.remove('spinning');
+  } else if (status.isStale) {
+    els.statusDot.className = 'status-dot err';
+    els.statusText.textContent = status.lastScanOkAt ? 'Scan needed' : 'Not scanned yet';
+    els.scanBtn.classList.remove('spinning');
   } else if (status.lastScanOkAt) {
     els.statusDot.className = 'status-dot ok';
-    els.statusText.textContent = 'Up to date';
+    els.statusText.textContent = 'Recently scanned';
     els.scanBtn.classList.remove('spinning');
   }
 
@@ -529,6 +536,6 @@ setInterval(() => {
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
