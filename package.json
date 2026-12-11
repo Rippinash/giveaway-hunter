@@ -8,7 +8,7 @@
   "scripts": {
     "start": "node src/server.js",
     "scan": "node src/scan-once.js",
-    "test": "node --test test/",
+    "test": "node --test",
     "doctor": "node src/doctor.js",
     "export": "node src/export-static.js"
   },
