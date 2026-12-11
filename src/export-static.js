@@ -1,7 +1,7 @@
 // Publish the current dashboard state as a static JSON file.
 //
 // The hosted server serves /api/state directly, so this script is only needed
-// when Giveaway Hunter is deployed as a static site with a scheduled scanner.
+// when Giveaway Hunter is deployed as a static site.
 // It writes the exact same shape the API returns, so the dashboard behaves
 // identically either way.
 import fs from 'node:fs';
@@ -11,7 +11,7 @@ import { createStore } from './store.js';
 import { buildState } from './app.js';
 
 const store = createStore(path.resolve('data/giveaways.json'));
-// Scanning is on demand, so the dashboard's scanner tile reads "On demand"
+// Scanning is manual, so the dashboard's scanner tile reads "On demand"
 // instead of implying a background schedule.
 const state = buildState(store, { extra: { mode: 'static' } });
 
