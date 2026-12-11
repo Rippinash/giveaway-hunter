@@ -284,7 +284,6 @@ els.chipHidden.addEventListener('click', () => {
   load();
 });
 
-els.refreshBtn.addEventListener('click', () => load());
 
 els.main.addEventListener('click', async (e) => {
   const card = e.target.closest('.card');
