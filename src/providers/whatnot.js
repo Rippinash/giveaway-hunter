@@ -134,7 +134,7 @@ function sameWhatnotId(a, b) {
 // The shop feed describes listings, not the giveaway round currently running.
 // Join Whatnot's public auction topic and read the live round from its snapshot
 // (or from a giveaway_started event received immediately after joining).
-async function readActiveGiveaway(showId, {
+export async function readActiveGiveaway(showId, {
   WebSocketImpl = globalThis.WebSocket,
   timeoutMs = 2200,
   logger = console,
@@ -193,6 +193,20 @@ async function readActiveGiveaway(showId, {
               listingId: product.listingId ? String(product.listingId) : null,
               source: 'giveaway_started',
             });
+          }
+          return;
+        }
+        if (type === 'giveaway_entry_count_updated') {
+          // Whatnot sends the active giveaway's product ID with entry-count
+          // updates. This can identify a giveaway that was already running
+          // before this short-lived scan joined the room.
+          const productId = payload.productId ?? payload.product?.id ?? payload.giveaway?.productId;
+          if (productId != null && String(productId)) {
+            finish({
+              productId: String(productId),
+              source: 'giveaway_entry_count_updated',
+              entryCount: Number.isFinite(Number(payload.entryCount)) ? Number(payload.entryCount) : null,
+            }, 'entry_count_update');
           }
           return;
         }
