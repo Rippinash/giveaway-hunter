@@ -271,10 +271,14 @@ export function normalizeLiveStream(node) {
   };
 }
 
-function giveawayFromListing(node) {
+function giveawayFromListing(node, showId) {
   if (!node?.id) return null;
   const isGiveaway = String(node.transactionType ?? '').toUpperCase() === 'GIVEAWAY';
   if (!isGiveaway) return null;
+  // Only accept a published, active giveaway listing explicitly attached to
+  // this live show. The live shop can also expose seller-store inventory.
+  if (String(node.publicStatus ?? '').toUpperCase() !== 'ACTIVE') return null;
+  if (String(node.activeLivestreamId ?? '') !== String(showId)) return null;
   const props = node.transactionProps?.giveaway ?? {};
   return {
     id: String(node.id),
@@ -308,12 +312,12 @@ function giveawayFromNode(node) {
  * giveaways either as listings with transactionType GIVEAWAY (the prize title
  * is the listing title) or as credit giveaways in a giveaways section.
  */
-export function extractGiveaways(shopFeed) {
+export function extractGiveaways(shopFeed, showId) {
   const found = [];
   const consider = (node) => {
     if (!node) return;
     if (node.__typename === 'ListingNode') {
-      const g = giveawayFromListing(node);
+      const g = giveawayFromListing(node, showId);
       if (g) found.push(g);
     } else if (node.__typename === 'GiveawayNode') {
       const g = giveawayFromNode(node);
