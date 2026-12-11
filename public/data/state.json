@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-11T07:02:50.507Z",
+  "generatedAt": "2026-12-11T07:05:48.202Z",
   "brand": "Giveaway Hunter",
   "status": {
     "scanning": false,
     "provider": "whatnot-graphql",
-    "lastScanAt": "2026-12-11T06:59:50.485Z",
-    "lastScanOkAt": "2026-12-11T06:59:50.485Z",
+    "lastScanAt": "2026-12-11T07:05:48.073Z",
+    "lastScanOkAt": "2026-12-11T07:05:48.073Z",
     "lastScanError": null,
-    "scanCount": 31,
+    "scanCount": 32,
     "lastRunRequests": 130,
-    "lastRunCandidates": 124,
+    "lastRunCandidates": 122,
     "intervalSeconds": null,
     "staleAfterSeconds": 900,
     "isStale": false
