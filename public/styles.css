@@ -298,3 +298,6 @@ main { max-width: 1180px; margin: 0 auto; padding: 16px 16px 8px; }
   .stat-value { font-size: 17px; }
   .stat-value.small { font-size: 12px; }
 }
+
+.stale-warning { border-color: rgba(251, 191, 36, .55); background: rgba(120, 82, 20, .12); }
+.stale-warning h2 { color: #ffd27a; }
