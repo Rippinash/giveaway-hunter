@@ -100,6 +100,11 @@ query LiveShop($liveId: ID!, $first: Int) {
   }
 }`;
 
+const LIVE_SHOP_WITH_PRODUCT_ID = LIVE_SHOP.replace(
+  '... on ListingNode {\n    id\n    title',
+  '... on ListingNode {\n    id\n    productId\n    title',
+);
+
 const LIVESTREAM_BY_ID = `
 query LivestreamById($id: ID!) {
   liveStream(id: $id) {
@@ -132,6 +137,7 @@ function sameWhatnotId(a, b) {
 async function readActiveGiveaway(showId, {
   WebSocketImpl = globalThis.WebSocket,
   timeoutMs = 2200,
+  logger = console,
 } = {}) {
   if (!WebSocketImpl || !/^[a-f0-9-]{36}$/i.test(String(showId))) return null;
   return new Promise((resolve) => {
@@ -140,19 +146,21 @@ async function readActiveGiveaway(showId, {
     let socket;
     let timer;
     let finished = false;
-    const finish = (value) => {
+    const finish = (value, reason = 'finished') => {
       if (finished) return;
       finished = true;
       clearTimeout(timer);
+      logger.info?.(`[auction-ws] ${showId}: ${reason}; active=${Boolean(value?.productId || value?.listingId)}`);
       try { socket?.close(); } catch {}
       resolve(value?.productId || value?.listingId ? value : null);
     };
-    timer = setTimeout(() => finish(null), timeoutMs);
+    timer = setTimeout(() => finish(null, 'timeout'), timeoutMs);
     try {
       socket = new WebSocketImpl(PUBLIC_AUCTION_SOCKET);
       socket.onopen = () => {
+        logger.info?.(`[auction-ws] ${showId}: socket opened; joining topic`);
         try { socket.send(JSON.stringify([joinRef, joinRef, topic, 'phx_join', {}])); }
-        catch { finish(null); }
+        catch { finish(null, 'join_send_error'); }
       };
       socket.onmessage = (event) => {
         let frame;
@@ -165,9 +173,15 @@ async function readActiveGiveaway(showId, {
         if (!Array.isArray(frame) || frame.length !== 5 || frame[2] !== topic) return;
         const type = frame[3];
         const payload = frame[4] ?? {};
-        if (type === 'phx_reply' && frame[1] === joinRef && payload.status === 'ok') {
+        if (type === 'phx_reply' && frame[1] === joinRef) {
           const productId = payload.response?.livestream?.activeGiveawayLiveProductId;
-          if (productId) finish({ productId: String(productId), source: 'livestream_snapshot' });
+          logger.info?.(`[auction-ws] ${showId}: join reply status=${payload.status ?? 'missing'} activeProductId=${Boolean(productId)}`);
+          if (payload.status === 'ok' && productId) finish({ productId: String(productId), source: 'livestream_snapshot' }, 'snapshot');
+          else if (payload.status !== 'ok') finish(null, 'join_rejected');
+          return;
+        }
+        if (type === 'phx_error' || type === 'phx_close') {
+          finish(null, type);
           return;
         }
         if (type === 'giveaway_started') {
@@ -183,10 +197,10 @@ async function readActiveGiveaway(showId, {
         }
         if (type === 'giveaway_won') finish(null);
       };
-      socket.onerror = () => finish(null);
-      socket.onclose = () => { if (!finished) finish(null); };
+      socket.onerror = () => finish(null, 'socket_error');
+      socket.onclose = (event) => { if (!finished) finish(null, `socket_closed_${event?.code ?? 'unknown'}`); };
     } catch {
-      finish(null);
+      finish(null, 'socket_constructor_error');
     }
   });
 }
@@ -326,13 +340,22 @@ export function createWhatnotProvider({ fetchImpl = globalThis.fetch, endpoint =
      */
     async getShow(id) {
       const [shop, meta] = await Promise.all([
-        gql(LIVE_SHOP, { liveId: id, first: 24 }),
+        (async () => {
+          try {
+            return await gql(LIVE_SHOP_WITH_PRODUCT_ID, { liveId: id, first: 24 });
+          } catch (err) {
+            if (err?.code !== 'GRAPHQL') throw err;
+            logger.warn?.(`[whatnot] ListingNode.productId is unavailable; retrying base shop query: ${err.message}`);
+            return gql(LIVE_SHOP, { liveId: id, first: 24 });
+          }
+        })(),
         gql(LIVESTREAM_BY_ID, { id }).catch(() => ({})),
       ]);
       const stream = meta?.liveStream ? normalizeLiveStream(meta.liveStream) : null;
       const shopFeed = shop?.liveShop?.feed?.objects ?? null;
       const listedGiveaways = extractGiveaways(shopFeed, id);
-      const activeGiveaway = listedGiveaways.length ? await readActiveGiveaway(id) : null;
+      logger.info?.(`[whatnot] show ${id}: eligible shop giveaways=${listedGiveaways.length}; with productId=${listedGiveaways.filter((g) => g.productId).length}`);
+      const activeGiveaway = listedGiveaways.length ? await readActiveGiveaway(id, { logger }) : null;
       return { stream, shop: shopFeed, activeGiveaway };
     },
   };
@@ -367,6 +390,7 @@ function giveawayFromListing(node, showId) {
   const props = node.transactionProps?.giveaway ?? {};
   return {
     id: String(node.id),
+    productId: node.productId == null ? null : String(node.productId),
     title: String(node.title ?? '').trim(),
     kind: 'listing',
     buyerAppreciation: Boolean(props.buyerAppreciation),
@@ -436,5 +460,7 @@ export function extractGiveaways(shopFeed, showId, activeGiveaway) {
   // Fail closed: a missing/unmatched live round means no active giveaway card.
   if (!activeGiveaway?.productId && !activeGiveaway?.listingId) return [];
   const activeIds = [activeGiveaway.productId, activeGiveaway.listingId].filter(Boolean);
-  return unique.filter((g) => activeIds.some((activeId) => sameWhatnotId(g.id, activeId)));
+  return unique.filter((g) => activeIds.some((activeId) =>
+    sameWhatnotId(g.id, activeId) || sameWhatnotId(g.productId, activeId)
+  ));
 }
