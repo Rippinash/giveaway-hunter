@@ -1,0 +1,16 @@
+{
+  "name": "giveaway-hunter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Automatic discovery dashboard for live Whatnot giveaways",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "scan": "node src/scan-once.js",
+    "test": "node --test test/",
+    "doctor": "node src/doctor.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "express": "^4.19.2" }
+}

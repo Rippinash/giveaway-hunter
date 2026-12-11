@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: giveaway-hunter
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node src/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20.20.2
+      - key: SCAN_INTERVAL_SECONDS
+        value: 180
+      - key: MAX_REQUESTS_PER_SCAN
+        value: 90

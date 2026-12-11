@@ -1,0 +1,342 @@
+// Whatnot public GraphQL client.
+//
+// Whatnot's web app reads public browse data from
+// https://www.whatnot.com/services/graphql/ with no login, no cookies and no
+// API key. This client uses only that public, signed-out surface: live show
+// listings with viewer counts and a show's public shop feed. It never sends a
+// Whatnot password, session cookie or token, and it never performs any action
+// on a Whatnot account (no entry, bid, purchase or message).
+//
+// Zero cost, no quotas: that is what makes fully free continuous monitoring
+// possible without a paid data provider.
+
+const ENDPOINT = 'https://www.whatnot.com/services/graphql/';
+const ORIGIN = 'https://www.whatnot.com';
+
+const HEADERS = {
+  'Content-Type': 'application/json',
+  Accept: 'application/json',
+  Origin: ORIGIN,
+  Referer: `${ORIGIN}/`,
+  'User-Agent':
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+};
+
+const LS = `
+fragment LS on LiveStream {
+  id title status startTime endTime activeViewers
+  tags { label name }
+  livestreamCategories { label name }
+  user { username }
+}`;
+
+const SEARCH_LIVE = `
+query SearchLive($query: String!, $first: Int, $after: String) {
+  search(query: $query, vertical: LIVESTREAM) {
+    id
+    objects(first: $first, after: $after) {
+      totalCount
+      pageInfo { hasNextPage endCursor }
+      edges { node { __typename ... on FeedEntity { object { __typename ... on LiveStream { ...LS } } } } }
+    }
+  }
+}
+${LS}`;
+
+const FEED_LIVE = `
+query FeedLive($id: ID!, $first: Int) {
+  feed: getFeedFromOnboardingOption(id: $id) {
+    id
+    title
+    objects(first: $first) {
+      totalCount
+      edges { node { __typename ... on FeedEntity { object { __typename ... on LiveStream { ...LS } } } ... on Section { contents { edges { node { __typename ... on LiveStream { ...LS } } } } } } }
+    }
+  }
+}
+${LS}`;
+
+const GIVEAWAY_FIELDS = `
+  ... on ListingNode {
+    id
+    title
+    transactionType
+    publicStatus
+    activeLivestreamId
+    transactionProps { giveaway { buyerAppreciation onlyFollowers onlyDomestic } }
+    user { username }
+  }
+  ... on GiveawayNode {
+    id
+    eligibilityType
+    credit { amount { amount currency } }
+  }`;
+
+const LIVE_SHOP = `
+query LiveShop($liveId: ID!, $first: Int) {
+  liveShop(liveId: $liveId) {
+    feed {
+      objects(first: $first) {
+        totalCount
+        pageInfo { hasNextPage endCursor }
+        edges {
+          node {
+            __typename
+            ... on Section {
+              sectionType
+              title
+              contents {
+                totalCount
+                edges { node { __typename ${GIVEAWAY_FIELDS} } }
+              }
+            }
+            ... on FeedEntity {
+              object { __typename ${GIVEAWAY_FIELDS} }
+            }
+          }
+        }
+      }
+    }
+  }
+}`;
+
+const LIVESTREAM_BY_ID = `
+query LivestreamById($id: ID!) {
+  liveStream(id: $id) {
+    ...LS
+    description
+  }
+}
+${LS}`;
+
+let lastRequestAt = 0;
+let minGapMs = 120;
+
+function sleep(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+export class ProviderError extends Error {
+  constructor(message, { status = 0, retryable = false, code = 'PROVIDER_ERROR' } = {}) {
+    super(message);
+    this.name = 'ProviderError';
+    this.status = status;
+    this.retryable = retryable;
+    this.code = code;
+  }
+}
+
+async function throttle() {
+  const wait = lastRequestAt + minGapMs - Date.now();
+  if (wait > 0) await sleep(wait);
+  lastRequestAt = Date.now();
+}
+
+export function createWhatnotProvider({ fetchImpl = globalThis.fetch, endpoint = ENDPOINT, maxRetries = 3, logger = console, minGap = 120 } = {}) {
+  minGapMs = minGap;
+  let requests = 0;
+
+  async function gql(query, variables = {}) {
+    let lastError;
+    for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+      await throttle();
+      let res;
+      try {
+        res = await fetchImpl(endpoint, {
+          method: 'POST',
+          headers: HEADERS,
+          body: JSON.stringify({ query, variables }),
+        });
+      } catch (err) {
+        lastError = new ProviderError(`network error: ${err.message}`, { retryable: true, code: 'NETWORK' });
+        if (attempt < maxRetries) { await sleep(600 * 2 ** attempt); continue; }
+        throw lastError;
+      }
+
+      if (res.status === 429 || res.status >= 500) {
+        lastError = new ProviderError(`Whatnot ${res.status}`, { status: res.status, retryable: true, code: 'UPSTREAM' });
+        if (attempt < maxRetries) {
+          const retryAfter = Number.parseInt(res.headers?.get?.('retry-after') ?? '', 10);
+          await sleep(Number.isFinite(retryAfter) ? retryAfter * 1000 : 800 * 2 ** attempt);
+          continue;
+        }
+        throw lastError;
+      }
+      if (!res.ok) {
+        const text = await res.text().catch(() => '');
+        throw new ProviderError(`Whatnot ${res.status}: ${text.slice(0, 160)}`, { status: res.status, code: 'BAD_RESPONSE' });
+      }
+
+      const json = await res.json().catch(() => null);
+      if (json?.errors?.length) {
+        const message = json.errors.map((e) => e.message).join('; ').slice(0, 300);
+        // A schema change surfaces here instead of turning into silent empty data.
+        throw new ProviderError(`GraphQL error: ${message}`, { code: 'GRAPHQL', retryable: false });
+      }
+      requests += 1;
+      return json?.data ?? {};
+    }
+    throw lastError;
+  }
+
+  function collectStreams(objects) {
+    const out = [];
+    const edges = objects?.edges ?? [];
+    for (const edge of edges) {
+      const node = edge?.node;
+      if (!node) continue;
+      if (node.__typename === 'LiveStream') out.push(normalizeLiveStream(node));
+      else if (node.__typename === 'FeedEntity' && node.object?.__typename === 'LiveStream') out.push(normalizeLiveStream(node.object));
+      else if (node.__typename === 'Section') {
+        for (const inner of node?.contents?.edges ?? []) {
+          const n = inner?.node;
+          if (n?.__typename === 'LiveStream') out.push(normalizeLiveStream(n));
+          else if (n?.__typename === 'FeedEntity' && n.object?.__typename === 'LiveStream') out.push(normalizeLiveStream(n.object));
+        }
+      }
+    }
+    return out.filter(Boolean);
+  }
+
+  async function searchPage(query, first, after) {
+    const data = await gql(SEARCH_LIVE, { query, first, after: after ?? null });
+    const objects = data?.search?.objects;
+    return {
+      shows: collectStreams(objects),
+      total: objects?.totalCount ?? 0,
+      endCursor: objects?.pageInfo?.endCursor ?? null,
+      hasNextPage: Boolean(objects?.pageInfo?.hasNextPage),
+    };
+  }
+
+  return {
+    name: 'whatnot-graphql',
+    get requests() { return requests; },
+    /**
+     * Live shows for a keyword. Whatnot returns 24 per page; paginate with the
+     * cursor so coverage is not capped at one page.
+     */
+    async searchLiveShows({ query, first = 24, pages = 1 }) {
+      const all = [];
+      let after = null;
+      let total = 0;
+      let pagesFetched = 0;
+      for (let i = 0; i < Math.max(1, pages); i += 1) {
+        const page = await searchPage(query, first, after);
+        pagesFetched += 1;
+        total = page.total || total;
+        all.push(...page.shows);
+        if (!page.hasNextPage || !page.endCursor) break;
+        after = page.endCursor;
+      }
+      const seen = new Set();
+      const shows = all.filter((s) => (seen.has(s.id) ? false : seen.add(s.id)));
+      return { shows, total, pagesFetched };
+    },
+    async liveShowsForFeed({ id, first = 24 }) {
+      const data = await gql(FEED_LIVE, { id, first });
+      const objects = data?.feed?.objects;
+      return { shows: collectStreams(objects), total: objects?.totalCount ?? 0, title: data?.feed?.title ?? null };
+    },
+    /**
+     * One show: its public shop feed (giveaways included) plus its live status
+     * and viewer count. Two cheap public reads, no account involved.
+     */
+    async getShow(id) {
+      const [shop, meta] = await Promise.all([
+        gql(LIVE_SHOP, { liveId: id, first: 24 }),
+        gql(LIVESTREAM_BY_ID, { id }).catch(() => ({})),
+      ]);
+      const stream = meta?.liveStream ? normalizeLiveStream(meta.liveStream) : null;
+      return { stream, shop: shop?.liveShop?.feed?.objects ?? null };
+    },
+  };
+}
+
+export function normalizeLiveStream(node) {
+  if (!node?.id) return null;
+  const tags = (node.tags ?? []).map((t) => t?.label ?? t?.name ?? '').filter(Boolean);
+  const categories = (node.livestreamCategories ?? []).map((c) => c?.label ?? c?.name ?? '').filter(Boolean);
+  return {
+    id: String(node.id),
+    url: `${ORIGIN}/live/${node.id}`,
+    title: node.title ?? '',
+    status: node.status ?? '',
+    startTime: node.startTime ?? null,
+    endTime: node.endTime ?? null,
+    viewers: Number.isFinite(node.activeViewers) ? node.activeViewers : null,
+    tags: [...new Set([...tags, ...categories])],
+    seller: node.user?.username ?? '',
+    categories,
+  };
+}
+
+function giveawayFromListing(node) {
+  if (!node?.id) return null;
+  const isGiveaway = String(node.transactionType ?? '').toUpperCase() === 'GIVEAWAY';
+  if (!isGiveaway) return null;
+  const props = node.transactionProps?.giveaway ?? {};
+  return {
+    id: String(node.id),
+    title: String(node.title ?? '').trim(),
+    kind: 'listing',
+    buyerAppreciation: Boolean(props.buyerAppreciation),
+    onlyFollowers: Boolean(props.onlyFollowers),
+    onlyDomestic: Boolean(props.onlyDomestic),
+    credit: null,
+  };
+}
+
+function giveawayFromNode(node) {
+  if (!node?.id) return null;
+  const amount = node.credit?.amount ?? null;
+  const label = amount ? `${amount.amount} ${amount.currency} store credit` : 'Store credit giveaway';
+  return {
+    id: String(node.id),
+    title: label,
+    kind: 'credit',
+    buyerAppreciation: false,
+    onlyFollowers: false,
+    onlyDomestic: false,
+    eligibilityType: node.eligibilityType ?? null,
+    credit: amount,
+  };
+}
+
+/**
+ * Extract every giveaway from a show's public shop feed. Whatnot publishes
+ * giveaways either as listings with transactionType GIVEAWAY (the prize title
+ * is the listing title) or as credit giveaways in a giveaways section.
+ */
+export function extractGiveaways(shopFeed) {
+  const found = [];
+  const consider = (node) => {
+    if (!node) return;
+    if (node.__typename === 'ListingNode') {
+      const g = giveawayFromListing(node);
+      if (g) found.push(g);
+    } else if (node.__typename === 'GiveawayNode') {
+      const g = giveawayFromNode(node);
+      if (g) found.push(g);
+    }
+  };
+
+  for (const edge of shopFeed?.edges ?? []) {
+    const node = edge?.node;
+    if (!node) continue;
+    if (node.__typename === 'Section') {
+      for (const inner of node?.contents?.edges ?? []) consider(inner?.node);
+    } else if (node.__typename === 'FeedEntity') {
+      consider(node.object);
+    } else {
+      consider(node);
+    }
+  }
+
+  const seen = new Set();
+  return found.filter((g) => {
+    if (!g.id || seen.has(g.id)) return false;
+    seen.add(g.id);
+    return true;
+  });
+}
