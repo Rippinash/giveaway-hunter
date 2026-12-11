@@ -80,7 +80,7 @@ test('a newly discovered show with a giveaway becomes an active record', async (
   assert.equal(result.ok, true);
   assert.equal(result.newGiveaways, 1);
   const [record] = store.all().filter((r) => r.active);
-  assert.equal(record.id, 'show:s1');
+  assert.equal(record.id, 'giveaway:s1:l1');
   assert.equal(record.status, 'active');
   assert.equal(record.category, CATEGORY.POKEMON);
   assert.equal(record.viewers, 14);
@@ -112,7 +112,7 @@ test('a show is stored once no matter how many searches return it', async () => 
   await discovery.scan();
 
   assert.equal(store.all().length, 1);
-  assert.equal(store.all()[0].id, 'show:s1');
+  assert.equal(store.all()[0].id, 'giveaway:s1:l1');
 });
 
 test('firstDiscoveredAt is preserved across rescans', async () => {
@@ -125,11 +125,11 @@ test('firstDiscoveredAt is preserved across rescans', async () => {
   let nowMs = Date.parse('2026-03-01T00:00:00Z');
   const discovery = createDiscovery({ provider, store, logger: quiet, now: () => nowMs, config: { detailRefreshSeconds: 0 } });
   await discovery.scan();
-  const first = store.getGiveaway('show:s1').firstDiscoveredAt;
+  const first = store.getGiveaway('giveaway:s1:l1').firstDiscoveredAt;
 
   nowMs += 600_000;
   await discovery.scan();
-  assert.equal(store.getGiveaway('show:s1').firstDiscoveredAt, first);
+  assert.equal(store.getGiveaway('giveaway:s1:l1').firstDiscoveredAt, first);
 });
 
 test('viewer counts refresh from later scans without extra detail fetches', async () => {
@@ -142,11 +142,11 @@ test('viewer counts refresh from later scans without extra detail fetches', asyn
 
   const discovery = createDiscovery({ provider, store, logger: quiet, config: { detailRefreshSeconds: 999 } });
   await discovery.scan();
-  assert.equal(store.getGiveaway('show:s1').viewers, 120);
+  assert.equal(store.getGiveaway('giveaway:s1:l1').viewers, 120);
 
   viewers = 7;
   await discovery.scan();
-  assert.equal(store.getGiveaway('show:s1').viewers, 7);
+  assert.equal(store.getGiveaway('giveaway:s1:l1').viewers, 7);
 });
 
 test('a buyer appreciation giveaway is forced to BAG even when the prize is a gift card', async () => {
@@ -161,7 +161,7 @@ test('a buyer appreciation giveaway is forced to BAG even when the prize is a gi
 
   const discovery = createDiscovery({ provider, store, logger: quiet });
   await discovery.scan();
-  const record = store.getGiveaway('show:s1');
+  const record = store.getGiveaway('giveaway:s1:l1');
   assert.equal(record.category, CATEGORY.BAG);
   assert.equal(record.buyerAppreciation, true);
 });
@@ -180,13 +180,13 @@ test('a show that stops running giveaways is retired', async () => {
   let nowMs = Date.parse('2026-03-01T00:00:00Z');
   const discovery = createDiscovery({ provider, store, logger: quiet, now: () => nowMs, config: { detailRefreshSeconds: 0 } });
   await discovery.scan();
-  assert.equal(store.getGiveaway('show:s1').active, true);
+  assert.equal(store.getGiveaway('giveaway:s1:l1').active, true);
 
   hasGiveaway = false;
   nowMs += 60_000;
   await discovery.scan();
-  assert.equal(store.getGiveaway('show:s1').active, false);
-  assert.equal(store.getGiveaway('show:s1').status, 'ended');
+  assert.equal(store.getGiveaway('giveaway:s1:l1').active, false);
+  assert.equal(store.getGiveaway('giveaway:s1:l1').status, 'ended');
 });
 
 test('a giveaway that is no longer observed live is retired after the grace period', async () => {
@@ -206,17 +206,17 @@ test('a giveaway that is no longer observed live is retired after the grace peri
     config: { detailRefreshSeconds: 999, endedGraceSeconds: 60 },
   });
   await discovery.scan();
-  assert.equal(store.getGiveaway('show:s1').active, true);
+  assert.equal(store.getGiveaway('giveaway:s1:l1').active, true);
 
   results = [];
   nowMs += 30_000; // still inside the grace window
   await discovery.scan();
-  assert.equal(store.getGiveaway('show:s1').active, true);
+  assert.equal(store.getGiveaway('giveaway:s1:l1').active, true);
 
   nowMs += 120_000; // past the grace window
   const result = await discovery.scan();
   assert.equal(result.ended, 1);
-  assert.equal(store.getGiveaway('show:s1').active, false);
+  assert.equal(store.getGiveaway('giveaway:s1:l1').active, false);
 });
 
 test('scan metadata records a successful run', async () => {
@@ -231,7 +231,7 @@ test('scan metadata records a successful run', async () => {
   assert.ok(store.meta.lastScanOkAt);
   assert.equal(store.meta.lastScanError, null);
   assert.equal(store.meta.provider, 'fake');
-  assert.equal(store.getGiveaway('show:s1').category, CATEGORY.NEEDOH);
+  assert.equal(store.getGiveaway('giveaway:s1:l1').category, CATEGORY.NEEDOH);
 });
 
 test('a failing search does not abort the whole scan', async () => {
@@ -250,7 +250,7 @@ test('a failing search does not abort the whole scan', async () => {
   const discovery = createDiscovery({ provider, store, logger: quiet });
   const result = await discovery.scan();
   assert.equal(result.ok, true);
-  assert.equal(store.getGiveaway('show:s1').active, true);
+  assert.equal(store.getGiveaway('giveaway:s1:l1').active, true);
 });
 
 test('concurrent scans are rejected instead of double-fetching', async () => {
@@ -277,4 +277,37 @@ test('concurrent scans are rejected instead of double-fetching', async () => {
   assert.equal(second.reason, 'ALREADY_RUNNING');
   release();
   await first;
+});
+
+
+test('each giveaway on a show gets its own card and its own category', async () => {
+  const store = tmpStore();
+  const provider = fakeProvider({
+    search: () => [show('multi', 8, { title: 'Pokemon live show', tags: ['Pokemon'] })],
+    detail: (id) => ({
+      stream: show(id, 8, { title: 'Pokemon live show', tags: ['Pokemon'] }),
+      shop: shopFeed([
+        listing('buyer-1', '$25 Whatnot Gift Card', { bag: true }),
+        listing('gift-1', '$10 Whatnot Gift Card'),
+        listing('pokemon-1', 'FREE POKEMON BOOSTER PACK'),
+        listing('other-1', 'Mystery prize'),
+      ]),
+    }),
+  });
+  const discovery = createDiscovery({ provider, store, logger: quiet });
+  const result = await discovery.scan();
+  const active = store.all().filter((item) => item.active);
+  assert.equal(result.newGiveaways, 4);
+  assert.equal(active.length, 4);
+  assert.deepEqual(
+    active.map((item) => [item.giveawayId, item.category]).sort((a, b) => a[0].localeCompare(b[0])),
+    [
+      ['buyer-1', CATEGORY.BAG],
+      ['gift-1', CATEGORY.GIFTCARD],
+      ['other-1', CATEGORY.OTHER],
+      ['pokemon-1', CATEGORY.POKEMON],
+    ],
+  );
+  assert.equal(new Set(active.map((item) => item.id)).size, 4);
+  assert.ok(active.every((item) => item.giveawayCount === 1));
 });
