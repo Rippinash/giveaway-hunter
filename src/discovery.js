@@ -205,6 +205,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
 
       // The dashboard is a snapshot of this scan, not a rolling cache.
       // Anything not confirmed by a successful detail read in this scan is removed.
+      // Search sightings and stale cache entries never qualify as confirmation.
       let notRefreshed = 0;
       for (const record of store.all()) {
         if (record.active && record.lastConfirmedScanId !== scanId) {
