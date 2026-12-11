@@ -303,7 +303,7 @@ test('each giveaway on a show gets its own card and its own category', async () 
   assert.equal(result.newGiveaways, 1);
   assert.equal(active.length, 1);
   assert.deepEqual(active.map((item) => [item.giveawayId, item.category]), [['buyer-1', CATEGORY.BAG]]);
-  assert.equal(new Set(active.map((item) => item.id)).size, 4);
+  assert.equal(new Set(active.map((item) => item.id)).size, 1);
   assert.ok(active.every((item) => item.giveawayCount === 1));
 });
 
