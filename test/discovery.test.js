@@ -357,6 +357,15 @@ test('the active $5 gift card suppresses a listed but non-running buyer apprecia
   assert.deepEqual(active.map((item) => item.prize), ['$5 Whatnot Gift Card']);
 });
 
+test('matches an active WebSocket product ID to its distinct shop listing ID', () => {
+  const feed = shopFeed([
+    { ...listing('listing-123', '$5 Whatnot Gift Card'), productId: 'product-456' },
+    { ...listing('listing-789', 'Buyers Appreciation Giveaway'), productId: 'product-999' },
+  ]);
+  const active = extractGiveaways(feed, 's1', { productId: 'product-456' });
+  assert.deepEqual(active.map((item) => item.id), ['listing-123']);
+});
+
 test('store inventory and inactive giveaway listings are not treated as live giveaways', async () => {
   const store = tmpStore();
   const provider = fakeProvider({
