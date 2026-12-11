@@ -48,8 +48,9 @@ port, scan interval, or request budget.
 Useful commands:
 
 ```bash
-npm test      # ranking, classification and discovery-engine tests
-npm run scan  # one scan from the command line, prints what it found
+npm test       # ranking, classification and discovery-engine tests
+npm run scan   # one scan from the command line, prints what it found
+npm run export # write public/data/state.json for static hosting
 npm run doctor # checks the live data source and reports what it sees
 ```
 
@@ -88,10 +89,26 @@ application itself always talks to the real data source.
 
 ## Hosting
 
-The app is a single Node process plus a JSON data file in `data/`. Any always-on host
-works: a small VPS, a home server, or a platform with Node support. The repository
-includes a `Dockerfile` and a `render.yaml` blueprint for that purpose. Nothing in the
-app needs a paid data plan, because the data source is free and uncapped.
+This repository is deployed for free, with no accounts beyond GitHub:
+
+- `.github/workflows/scan.yml` runs the real discovery engine every five minutes on
+  GitHub's runners, then publishes the dashboard state and deploys the site.
+- The site is served by GitHub Pages from `public/`, at
+  `https://rippinash.github.io/giveaway-hunter/`.
+- Data lives in `data/giveaways.json` (scanner state) and `public/data/state.json`
+  (what the dashboard reads), both committed by the workflow so discovery continues
+  between runs. Nothing depends on your phone, your computer, or a browser tab.
+
+Because the source data is free and uncapped, this costs nothing and has no data
+limit. If you would rather run it on your own server, `npm start` serves the identical
+app with a live API, and a `Dockerfile` is included.
+
+### How the dashboard behaves in each mode
+
+On a hosted server the page reads `/api/state` and your "entered" and "hidden" marks
+are stored on the server. On static hosting it reads `data/state.json`, applies the
+same filters in the browser, and keeps your marks on your device. Either way a
+giveaway disappears from the list when Whatnot no longer reports it live.
 
 ## Layout
 
