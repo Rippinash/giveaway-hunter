@@ -1680,15 +1680,15 @@
         "Personal Shopping",
         "Sneakers"
       ],
-      "viewers": 128,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.528Z",
+      "viewers": 131,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.370Z",
       "lastSeenAt": "2026-12-11T05:49:13.528Z",
-      "lastUpdatedAt": "2026-12-11T05:34:16.520Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:16.520Z",
       "id": "giveaway:1963326f-4f7c-4ed2-845c-15b4641c2698:TGlzdGluZ05vZGU6Mjc0MDg2NTg2OQ==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDg2NTg2OQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "giftcard",
       "buyerAppreciation": false,
       "prize": "$5 Whatnot Gift Card",
@@ -1697,7 +1697,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:16.520Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:008c66d0-6614-4a17-a882-2fb4b8ed15ef:TGlzdGluZ05vZGU6Mjc0MTE0OTY0NA==": {
       "showId": "008c66d0-6614-4a17-a882-2fb4b8ed15ef",
@@ -1711,15 +1711,15 @@
         "$1 Starts",
         "Perfume & Cologne"
       ],
-      "viewers": 115,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.601Z",
+      "viewers": 120,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.399Z",
       "lastSeenAt": "2026-12-11T05:49:13.601Z",
-      "lastUpdatedAt": "2026-12-11T05:34:19.520Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:19.520Z",
       "id": "giveaway:008c66d0-6614-4a17-a882-2fb4b8ed15ef:TGlzdGluZ05vZGU6Mjc0MTE0OTY0NA==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTE0OTY0NA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "giftcard",
       "buyerAppreciation": false,
       "prize": "$10 Whatnot Gift Card",
@@ -1728,7 +1728,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:19.520Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:008c66d0-6614-4a17-a882-2fb4b8ed15ef:TGlzdGluZ05vZGU6Mjc0MTE0Nzk3NQ==": {
       "showId": "008c66d0-6614-4a17-a882-2fb4b8ed15ef",
@@ -1742,15 +1742,15 @@
         "$1 Starts",
         "Perfume & Cologne"
       ],
-      "viewers": 115,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.601Z",
+      "viewers": 120,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.400Z",
       "lastSeenAt": "2026-12-11T05:49:13.601Z",
-      "lastUpdatedAt": "2026-12-11T05:34:19.520Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:19.520Z",
       "id": "giveaway:008c66d0-6614-4a17-a882-2fb4b8ed15ef:TGlzdGluZ05vZGU6Mjc0MTE0Nzk3NQ==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTE0Nzk3NQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "giftcard",
       "buyerAppreciation": false,
       "prize": "$25 Whatnot Gift Card",
@@ -1759,7 +1759,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:19.520Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:1e07e69b-e388-4150-a8ee-47c27b924233:TGlzdGluZ05vZGU6Mjc0MTI1MTUwNQ==": {
       "showId": "1e07e69b-e388-4150-a8ee-47c27b924233",
@@ -1773,15 +1773,15 @@
         "$1 Starts",
         "Modern Watches"
       ],
-      "viewers": 138,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.602Z",
+      "viewers": 95,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.401Z",
       "lastSeenAt": "2026-12-11T05:49:13.602Z",
-      "lastUpdatedAt": "2026-12-11T05:34:19.868Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:19.868Z",
       "id": "giveaway:1e07e69b-e388-4150-a8ee-47c27b924233:TGlzdGluZ05vZGU6Mjc0MTI1MTUwNQ==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTI1MTUwNQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "giftcard",
       "buyerAppreciation": false,
       "prize": "$5 Whatnot Gift Card",
@@ -1790,7 +1790,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:19.868Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:99c7a2fd-632a-4b2a-b283-9b0d6f6ee199:TGlzdGluZ05vZGU6Mjc0MTAxODU2Mw==": {
       "showId": "99c7a2fd-632a-4b2a-b283-9b0d6f6ee199",
@@ -1804,15 +1804,15 @@
         "$1 Starts",
         "Candy & Snacks"
       ],
-      "viewers": 331,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.603Z",
+      "viewers": 347,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.402Z",
       "lastSeenAt": "2026-12-11T05:49:13.603Z",
-      "lastUpdatedAt": "2026-12-11T05:34:20.154Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:20.154Z",
       "id": "giveaway:99c7a2fd-632a-4b2a-b283-9b0d6f6ee199:TGlzdGluZ05vZGU6Mjc0MTAxODU2Mw==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTAxODU2Mw==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "giftcard",
       "buyerAppreciation": false,
       "prize": "$25 Amazon Gift Card",
@@ -1821,7 +1821,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:20.154Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:99c7a2fd-632a-4b2a-b283-9b0d6f6ee199:TGlzdGluZ05vZGU6Mjc0MTAyMzEwNg==": {
       "showId": "99c7a2fd-632a-4b2a-b283-9b0d6f6ee199",
@@ -1835,15 +1835,15 @@
         "$1 Starts",
         "Candy & Snacks"
       ],
-      "viewers": 331,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.604Z",
+      "viewers": 347,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.404Z",
       "lastSeenAt": "2026-12-11T05:49:13.604Z",
-      "lastUpdatedAt": "2026-12-11T05:34:20.154Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:20.154Z",
       "id": "giveaway:99c7a2fd-632a-4b2a-b283-9b0d6f6ee199:TGlzdGluZ05vZGU6Mjc0MTAyMzEwNg==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTAyMzEwNg==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "Buyers Giveaway",
@@ -1852,7 +1852,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:20.154Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:99c7a2fd-632a-4b2a-b283-9b0d6f6ee199:TGlzdGluZ05vZGU6Mjc0MTAyMDg2NQ==": {
       "showId": "99c7a2fd-632a-4b2a-b283-9b0d6f6ee199",
@@ -1866,15 +1866,15 @@
         "$1 Starts",
         "Candy & Snacks"
       ],
-      "viewers": 331,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.605Z",
+      "viewers": 347,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.404Z",
       "lastSeenAt": "2026-12-11T05:49:13.605Z",
-      "lastUpdatedAt": "2026-12-11T05:34:20.154Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:20.154Z",
       "id": "giveaway:99c7a2fd-632a-4b2a-b283-9b0d6f6ee199:TGlzdGluZ05vZGU6Mjc0MTAyMDg2NQ==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTAyMDg2NQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "Full Case Of Candy Giveaway",
@@ -1883,7 +1883,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:20.154Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:cce75145-e826-42cb-a8ab-5fbe5c1f6fcc:TGlzdGluZ05vZGU6Mjc0MDk1ODA2MQ==": {
       "showId": "cce75145-e826-42cb-a8ab-5fbe5c1f6fcc",
@@ -1897,15 +1897,15 @@
         "Pokemon 30th",
         "Pokémon Cards"
       ],
-      "viewers": 62,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.606Z",
+      "viewers": 76,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.405Z",
       "lastSeenAt": "2026-12-11T05:49:13.606Z",
-      "lastUpdatedAt": "2026-12-11T05:34:20.909Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:20.909Z",
       "id": "giveaway:cce75145-e826-42cb-a8ab-5fbe5c1f6fcc:TGlzdGluZ05vZGU6Mjc0MDk1ODA2MQ==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDk1ODA2MQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "pokemon",
       "buyerAppreciation": false,
       "prize": "Gem 4 booster pack",
@@ -1914,7 +1914,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:20.909Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:60237716-444e-474b-bfbf-8c624e7d6c14:TGlzdGluZ05vZGU6Mjc0MDk5MzI0Nw==": {
       "showId": "60237716-444e-474b-bfbf-8c624e7d6c14",
@@ -1928,15 +1928,15 @@
         "Pokémon",
         "Pokémon Cards"
       ],
-      "viewers": 9,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.607Z",
+      "viewers": 6,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.406Z",
       "lastSeenAt": "2026-12-11T05:49:13.607Z",
-      "lastUpdatedAt": "2026-12-11T05:34:21.269Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:21.269Z",
       "id": "giveaway:60237716-444e-474b-bfbf-8c624e7d6c14:TGlzdGluZ05vZGU6Mjc0MDk5MzI0Nw==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDk5MzI0Nw==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "pokemon",
       "buyerAppreciation": false,
       "prize": "CGC Druddigon Holo",
@@ -1945,7 +1945,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:21.269Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:e9ca5db3-a1d7-407a-90db-415c069518ee:TGlzdGluZ05vZGU6Mjc0MDkzNDQyMQ==": {
       "showId": "e9ca5db3-a1d7-407a-90db-415c069518ee",
@@ -1961,14 +1961,14 @@
         "Slime & Squishy Toys"
       ],
       "viewers": 50,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.608Z",
+      "viewersUpdatedAt": "2026-12-11T05:56:02.408Z",
       "lastSeenAt": "2026-12-11T05:49:13.608Z",
-      "lastUpdatedAt": "2026-12-11T05:34:23.018Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:23.018Z",
       "id": "giveaway:e9ca5db3-a1d7-407a-90db-415c069518ee:TGlzdGluZ05vZGU6Mjc0MDkzNDQyMQ==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDkzNDQyMQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "🥳🎁 Mystery Giveaway 💖",
@@ -1977,7 +1977,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:23.018Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:c00bf1ca-f03a-40cd-b8da-177b14fd5f54:TGlzdGluZ05vZGU6Mjc0MTAwNTU4MQ==": {
       "showId": "c00bf1ca-f03a-40cd-b8da-177b14fd5f54",
@@ -1991,15 +1991,15 @@
         "PYT",
         "Football Cards"
       ],
-      "viewers": 35,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.611Z",
+      "viewers": 42,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.412Z",
       "lastSeenAt": "2026-12-11T05:49:13.611Z",
-      "lastUpdatedAt": "2026-12-11T05:34:23.699Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:23.699Z",
       "id": "giveaway:c00bf1ca-f03a-40cd-b8da-177b14fd5f54:TGlzdGluZ05vZGU6Mjc0MTAwNTU4MQ==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTAwNTU4MQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "GIVVY",
@@ -2008,7 +2008,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:23.699Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:e4b02de4-88de-4992-bac5-f543adc6cb1d:TGlzdGluZ05vZGU6Mjc0MDk4NTExMg==": {
       "showId": "e4b02de4-88de-4992-bac5-f543adc6cb1d",
@@ -2022,15 +2022,15 @@
         "$1 Starts",
         "Football Cards"
       ],
-      "viewers": 16,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.612Z",
+      "viewers": 15,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.413Z",
       "lastSeenAt": "2026-12-11T05:49:13.612Z",
-      "lastUpdatedAt": "2026-12-11T05:34:24.091Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:24.091Z",
       "id": "giveaway:e4b02de4-88de-4992-bac5-f543adc6cb1d:TGlzdGluZ05vZGU6Mjc0MDk4NTExMg==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDk4NTExMg==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "FREE CARD ON SCREEN! BOOKMARK SHOWS!",
@@ -2039,7 +2039,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:24.091Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:e4b02de4-88de-4992-bac5-f543adc6cb1d:TGlzdGluZ05vZGU6Mjc0MDk2NzQwNw==": {
       "showId": "e4b02de4-88de-4992-bac5-f543adc6cb1d",
@@ -2053,15 +2053,15 @@
         "$1 Starts",
         "Football Cards"
       ],
-      "viewers": 16,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.613Z",
+      "viewers": 15,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.415Z",
       "lastSeenAt": "2026-12-11T05:49:13.613Z",
-      "lastUpdatedAt": "2026-12-11T05:34:24.091Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:24.091Z",
       "id": "giveaway:e4b02de4-88de-4992-bac5-f543adc6cb1d:TGlzdGluZ05vZGU6Mjc0MDk2NzQwNw==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDk2NzQwNw==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "FREE CARD OR PACK! BOOKMARK OUR SHOWS!",
@@ -2070,7 +2070,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:24.091Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:1be98594-6f9e-49bc-bcb4-aac96dddc8cd:TGlzdGluZ05vZGU6Mjc0MTE5MDczMg==": {
       "showId": "1be98594-6f9e-49bc-bcb4-aac96dddc8cd",
@@ -2084,15 +2084,15 @@
         "EB-05",
         "One Piece Cards"
       ],
-      "viewers": 49,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.614Z",
+      "viewers": 69,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.416Z",
       "lastSeenAt": "2026-12-11T05:49:13.614Z",
-      "lastUpdatedAt": "2026-12-11T05:34:24.464Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:24.464Z",
       "id": "giveaway:1be98594-6f9e-49bc-bcb4-aac96dddc8cd:TGlzdGluZ05vZGU6Mjc0MTE5MDczMg==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTE5MDczMg==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "giftcard",
       "buyerAppreciation": false,
       "prize": "$5 Whatnot Gift Card",
@@ -2101,7 +2101,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:24.464Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:1be98594-6f9e-49bc-bcb4-aac96dddc8cd:TGlzdGluZ05vZGU6Mjc0MTIzMjQ0Mw==": {
       "showId": "1be98594-6f9e-49bc-bcb4-aac96dddc8cd",
@@ -2115,15 +2115,15 @@
         "EB-05",
         "One Piece Cards"
       ],
-      "viewers": 49,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.615Z",
+      "viewers": 69,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.417Z",
       "lastSeenAt": "2026-12-11T05:49:13.615Z",
-      "lastUpdatedAt": "2026-12-11T05:34:24.464Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:24.464Z",
       "id": "giveaway:1be98594-6f9e-49bc-bcb4-aac96dddc8cd:TGlzdGluZ05vZGU6Mjc0MTIzMjQ0Mw==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTIzMjQ0Mw==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "$5 Whatnot Gift Card",
@@ -2132,7 +2132,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:24.464Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:1be98594-6f9e-49bc-bcb4-aac96dddc8cd:TGlzdGluZ05vZGU6Mjc0MTIzOTMwMQ==": {
       "showId": "1be98594-6f9e-49bc-bcb4-aac96dddc8cd",
@@ -2146,15 +2146,15 @@
         "EB-05",
         "One Piece Cards"
       ],
-      "viewers": 49,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.616Z",
+      "viewers": 69,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.418Z",
       "lastSeenAt": "2026-12-11T05:49:13.616Z",
-      "lastUpdatedAt": "2026-12-11T05:34:24.464Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:24.464Z",
       "id": "giveaway:1be98594-6f9e-49bc-bcb4-aac96dddc8cd:TGlzdGluZ05vZGU6Mjc0MTIzOTMwMQ==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTIzOTMwMQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "BUYERS GIVY!!!",
@@ -2163,7 +2163,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:24.464Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:1be98594-6f9e-49bc-bcb4-aac96dddc8cd:TGlzdGluZ05vZGU6Mjc0MTI0Mjc0Ng==": {
       "showId": "1be98594-6f9e-49bc-bcb4-aac96dddc8cd",
@@ -2177,15 +2177,15 @@
         "EB-05",
         "One Piece Cards"
       ],
-      "viewers": 49,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.617Z",
+      "viewers": 69,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.419Z",
       "lastSeenAt": "2026-12-11T05:49:13.617Z",
-      "lastUpdatedAt": "2026-12-11T05:34:24.464Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:24.464Z",
       "id": "giveaway:1be98594-6f9e-49bc-bcb4-aac96dddc8cd:TGlzdGluZ05vZGU6Mjc0MTI0Mjc0Ng==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTI0Mjc0Ng==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "ONE PIECE PACK!!!",
@@ -2194,7 +2194,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:24.464Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:deff00cb-d3ec-4b42-8c4c-adb5dc2e04d8:TGlzdGluZ05vZGU6Mjc0MTE5NTUyOQ==": {
       "showId": "deff00cb-d3ec-4b42-8c4c-adb5dc2e04d8",
@@ -2208,15 +2208,15 @@
         "$1 Starts",
         "Modern Comics"
       ],
-      "viewers": 139,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.618Z",
+      "viewers": 126,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.420Z",
       "lastSeenAt": "2026-12-11T05:49:13.618Z",
-      "lastUpdatedAt": "2026-12-11T05:34:24.824Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:24.824Z",
       "id": "giveaway:deff00cb-d3ec-4b42-8c4c-adb5dc2e04d8:TGlzdGluZ05vZGU6Mjc0MTE5NTUyOQ==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTE5NTUyOQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "giftcard",
       "buyerAppreciation": false,
       "prize": "$5 Whatnot Gift Card",
@@ -2225,7 +2225,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:24.824Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:2f4b8304-fad8-4042-b8bf-70db55d32332:TGlzdGluZ05vZGU6MjczOTYxMDk1NA==": {
       "showId": "2f4b8304-fad8-4042-b8bf-70db55d32332",
@@ -2239,15 +2239,15 @@
         "Gold",
         "Coins & Bullion"
       ],
-      "viewers": 30,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.619Z",
+      "viewers": 24,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.422Z",
       "lastSeenAt": "2026-12-11T05:49:13.619Z",
-      "lastUpdatedAt": "2026-12-11T05:34:25.794Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:25.794Z",
       "id": "giveaway:2f4b8304-fad8-4042-b8bf-70db55d32332:TGlzdGluZ05vZGU6MjczOTYxMDk1NA==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczOTYxMDk1NA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "Buyers Givvy",
@@ -2256,7 +2256,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:25.794Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:2f4b8304-fad8-4042-b8bf-70db55d32332:TGlzdGluZ05vZGU6MjczOTYwNjEyNg==": {
       "showId": "2f4b8304-fad8-4042-b8bf-70db55d32332",
@@ -2270,15 +2270,15 @@
         "Gold",
         "Coins & Bullion"
       ],
-      "viewers": 30,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.619Z",
+      "viewers": 24,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.423Z",
       "lastSeenAt": "2026-12-11T05:49:13.619Z",
-      "lastUpdatedAt": "2026-12-11T05:34:25.794Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:25.794Z",
       "id": "giveaway:2f4b8304-fad8-4042-b8bf-70db55d32332:TGlzdGluZ05vZGU6MjczOTYwNjEyNg==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczOTYwNjEyNg==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "Giveaways",
@@ -2287,7 +2287,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:25.794Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:4c3f0586-e267-4c3d-9e9c-21dba539387c:TGlzdGluZ05vZGU6Mjc0MDY2NTcwNw==": {
       "showId": "4c3f0586-e267-4c3d-9e9c-21dba539387c",
@@ -2301,15 +2301,15 @@
         "Moissanite",
         "Gold & Silver Jewelry"
       ],
-      "viewers": 54,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.620Z",
+      "viewers": 59,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.424Z",
       "lastSeenAt": "2026-12-11T05:49:13.620Z",
-      "lastUpdatedAt": "2026-12-11T05:34:26.172Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:26.172Z",
       "id": "giveaway:4c3f0586-e267-4c3d-9e9c-21dba539387c:TGlzdGluZ05vZGU6Mjc0MDY2NTcwNw==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDY2NTcwNw==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "$50 Whatnot Gift Card",
@@ -2318,7 +2318,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:26.172Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:4c3f0586-e267-4c3d-9e9c-21dba539387c:TGlzdGluZ05vZGU6Mjc0MDY2MTkwMw==": {
       "showId": "4c3f0586-e267-4c3d-9e9c-21dba539387c",
@@ -2332,15 +2332,15 @@
         "Moissanite",
         "Gold & Silver Jewelry"
       ],
-      "viewers": 54,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.621Z",
+      "viewers": 59,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.425Z",
       "lastSeenAt": "2026-12-11T05:49:13.621Z",
-      "lastUpdatedAt": "2026-12-11T05:34:26.172Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:26.172Z",
       "id": "giveaway:4c3f0586-e267-4c3d-9e9c-21dba539387c:TGlzdGluZ05vZGU6Mjc0MDY2MTkwMw==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDY2MTkwMw==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "MYSTER GIVEAWAY!",
@@ -2349,7 +2349,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:26.172Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:c7ace630-10f0-41c4-9c3c-aa3b3c67cff8:TGlzdGluZ05vZGU6MjczOTc5NTkwNw==": {
       "showId": "c7ace630-10f0-41c4-9c3c-aa3b3c67cff8",
@@ -2360,15 +2360,15 @@
       "tags": [
         "Pokémon Cards"
       ],
-      "viewers": 31,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.622Z",
+      "viewers": 21,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.426Z",
       "lastSeenAt": "2026-12-11T05:49:13.622Z",
-      "lastUpdatedAt": "2026-12-11T05:34:28.183Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:28.183Z",
       "id": "giveaway:c7ace630-10f0-41c4-9c3c-aa3b3c67cff8:TGlzdGluZ05vZGU6MjczOTc5NTkwNw==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczOTc5NTkwNw==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "Gem 7 Chinese pack",
@@ -2377,7 +2377,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:28.183Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:141a89b1-6269-4782-8458-65067726f60f:TGlzdGluZ05vZGU6Mjc0MDI1MjQzOQ==": {
       "showId": "141a89b1-6269-4782-8458-65067726f60f",
@@ -2391,15 +2391,15 @@
         "Pallet Pulls",
         "Women's Shoes"
       ],
-      "viewers": 79,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.623Z",
+      "viewers": 80,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.427Z",
       "lastSeenAt": "2026-12-11T05:49:13.623Z",
-      "lastUpdatedAt": "2026-12-11T05:34:28.532Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:28.532Z",
       "id": "giveaway:141a89b1-6269-4782-8458-65067726f60f:TGlzdGluZ05vZGU6Mjc0MDI1MjQzOQ==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDI1MjQzOQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "giftcard",
       "buyerAppreciation": false,
       "prize": "$5 Whatnot Gift Card",
@@ -2408,7 +2408,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:28.532Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:141a89b1-6269-4782-8458-65067726f60f:TGlzdGluZ05vZGU6Mjc0MDI1OTMxMA==": {
       "showId": "141a89b1-6269-4782-8458-65067726f60f",
@@ -2422,15 +2422,15 @@
         "Pallet Pulls",
         "Women's Shoes"
       ],
-      "viewers": 79,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.623Z",
+      "viewers": 80,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.428Z",
       "lastSeenAt": "2026-12-11T05:49:13.623Z",
-      "lastUpdatedAt": "2026-12-11T05:34:28.532Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:34:28.532Z",
       "id": "giveaway:141a89b1-6269-4782-8458-65067726f60f:TGlzdGluZ05vZGU6Mjc0MDI1OTMxMA==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDI1OTMxMA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "Buyers Giveaway",
@@ -2439,7 +2439,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:34:28.532Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:fda57dec-23cc-4781-9a5d-f3f98bb391c5:TGlzdGluZ05vZGU6Mjc0MDkyMzUyMA==": {
       "showId": "fda57dec-23cc-4781-9a5d-f3f98bb391c5",
@@ -2453,15 +2453,15 @@
         "Delta Reign",
         "Pokémon Cards"
       ],
-      "viewers": 13,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.624Z",
+      "viewers": 10,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.429Z",
       "lastSeenAt": "2026-12-11T05:49:13.624Z",
-      "lastUpdatedAt": "2026-12-11T05:37:50.671Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:37:50.671Z",
       "id": "giveaway:fda57dec-23cc-4781-9a5d-f3f98bb391c5:TGlzdGluZ05vZGU6Mjc0MDkyMzUyMA==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDkyMzUyMA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "GEM VOL 6 PACK🔥",
@@ -2470,7 +2470,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:37:50.671Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:fda57dec-23cc-4781-9a5d-f3f98bb391c5:TGlzdGluZ05vZGU6Mjc0MTEzMzA0NA==": {
       "showId": "fda57dec-23cc-4781-9a5d-f3f98bb391c5",
@@ -2484,15 +2484,15 @@
         "Delta Reign",
         "Pokémon Cards"
       ],
-      "viewers": 13,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.625Z",
+      "viewers": 10,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.430Z",
       "lastSeenAt": "2026-12-11T05:49:13.625Z",
-      "lastUpdatedAt": "2026-12-11T05:37:50.671Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:37:50.671Z",
       "id": "giveaway:fda57dec-23cc-4781-9a5d-f3f98bb391c5:TGlzdGluZ05vZGU6Mjc0MTEzMzA0NA==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTEzMzA0NA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "BOOKMARK ALL FUTURE SHOWS",
@@ -2501,7 +2501,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:37:50.671Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:6a22b0ae-c333-4776-bdac-ea1d165353e7:TGlzdGluZ05vZGU6Mjc0MTE2NTI2OA==": {
       "showId": "6a22b0ae-c333-4776-bdac-ea1d165353e7",
@@ -2515,15 +2515,15 @@
         "Vintage",
         "Modern Comics"
       ],
-      "viewers": 144,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.626Z",
+      "viewers": 164,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.431Z",
       "lastSeenAt": "2026-12-11T05:49:13.626Z",
-      "lastUpdatedAt": "2026-12-11T05:37:50.969Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:37:50.969Z",
       "id": "giveaway:6a22b0ae-c333-4776-bdac-ea1d165353e7:TGlzdGluZ05vZGU6Mjc0MTE2NTI2OA==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTE2NTI2OA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "giftcard",
       "buyerAppreciation": false,
       "prize": "$5 Whatnot Gift Card",
@@ -2532,7 +2532,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:37:50.969Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:ed2a5a18-f3e9-43d3-815b-25d3b69b1579:TGlzdGluZ05vZGU6Mjc0MDk1NTU4Nw==": {
       "showId": "ed2a5a18-f3e9-43d3-815b-25d3b69b1579",
@@ -2549,12 +2549,12 @@
       "viewers": 1,
       "viewersUpdatedAt": "2026-12-11T05:45:26.425Z",
       "lastSeenAt": "2026-12-11T05:45:26.425Z",
-      "lastUpdatedAt": "2026-12-11T05:37:53.599Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:37:53.599Z",
       "id": "giveaway:ed2a5a18-f3e9-43d3-815b-25d3b69b1579:TGlzdGluZ05vZGU6Mjc0MDk1NTU4Nw==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDk1NTU4Nw==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "EOS Buyers",
@@ -2563,7 +2563,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:37:53.599Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:ed2a5a18-f3e9-43d3-815b-25d3b69b1579:TGlzdGluZ05vZGU6Mjc0MDk1MzQxMA==": {
       "showId": "ed2a5a18-f3e9-43d3-815b-25d3b69b1579",
@@ -2580,12 +2580,12 @@
       "viewers": 1,
       "viewersUpdatedAt": "2026-12-11T05:45:26.426Z",
       "lastSeenAt": "2026-12-11T05:45:26.426Z",
-      "lastUpdatedAt": "2026-12-11T05:37:53.599Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:37:53.599Z",
       "id": "giveaway:ed2a5a18-f3e9-43d3-815b-25d3b69b1579:TGlzdGluZ05vZGU6Mjc0MDk1MzQxMA==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDk1MzQxMA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "Giveaway",
@@ -2594,7 +2594,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:37:53.599Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:201790fe-d9a5-4803-9b63-2919ce2653a4:TGlzdGluZ05vZGU6MjczODg3NzcyNA==": {
       "showId": "201790fe-d9a5-4803-9b63-2919ce2653a4",
@@ -2610,12 +2610,12 @@
       "viewers": 0,
       "viewersUpdatedAt": "2026-12-11T05:45:26.427Z",
       "lastSeenAt": "2026-12-11T05:45:26.427Z",
-      "lastUpdatedAt": "2026-12-11T05:37:55.938Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:37:55.938Z",
       "id": "giveaway:201790fe-d9a5-4803-9b63-2919ce2653a4:TGlzdGluZ05vZGU6MjczODg3NzcyNA==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczODg3NzcyNA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "giftcard",
       "buyerAppreciation": false,
       "prize": "$10 Whatnot Gift Card",
@@ -2624,7 +2624,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:37:55.938Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:201790fe-d9a5-4803-9b63-2919ce2653a4:TGlzdGluZ05vZGU6MjcwOTAyOTUxNQ==": {
       "showId": "201790fe-d9a5-4803-9b63-2919ce2653a4",
@@ -2640,12 +2640,12 @@
       "viewers": 0,
       "viewersUpdatedAt": "2026-12-11T05:45:26.428Z",
       "lastSeenAt": "2026-12-11T05:45:26.428Z",
-      "lastUpdatedAt": "2026-12-11T05:37:55.938Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:37:55.938Z",
       "id": "giveaway:201790fe-d9a5-4803-9b63-2919ce2653a4:TGlzdGluZ05vZGU6MjcwOTAyOTUxNQ==",
       "giveawayId": "TGlzdGluZ05vZGU6MjcwOTAyOTUxNQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "Buyer's Appreciation Giveaway #1",
@@ -2654,7 +2654,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:37:55.938Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:201790fe-d9a5-4803-9b63-2919ce2653a4:TGlzdGluZ05vZGU6MjcwOTAzMDYxNw==": {
       "showId": "201790fe-d9a5-4803-9b63-2919ce2653a4",
@@ -2670,12 +2670,12 @@
       "viewers": 0,
       "viewersUpdatedAt": "2026-12-11T05:45:26.429Z",
       "lastSeenAt": "2026-12-11T05:45:26.429Z",
-      "lastUpdatedAt": "2026-12-11T05:37:55.938Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:37:55.938Z",
       "id": "giveaway:201790fe-d9a5-4803-9b63-2919ce2653a4:TGlzdGluZ05vZGU6MjcwOTAzMDYxNw==",
       "giveawayId": "TGlzdGluZ05vZGU6MjcwOTAzMDYxNw==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "Buyer's Appreciation Giveaway #2",
@@ -2684,7 +2684,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:37:55.938Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:201790fe-d9a5-4803-9b63-2919ce2653a4:TGlzdGluZ05vZGU6MjcwOTAzMjAxMw==": {
       "showId": "201790fe-d9a5-4803-9b63-2919ce2653a4",
@@ -2700,12 +2700,12 @@
       "viewers": 0,
       "viewersUpdatedAt": "2026-12-11T05:45:26.429Z",
       "lastSeenAt": "2026-12-11T05:45:26.429Z",
-      "lastUpdatedAt": "2026-12-11T05:37:55.938Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:37:55.938Z",
       "id": "giveaway:201790fe-d9a5-4803-9b63-2919ce2653a4:TGlzdGluZ05vZGU6MjcwOTAzMjAxMw==",
       "giveawayId": "TGlzdGluZ05vZGU6MjcwOTAzMjAxMw==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "Buyer's Appreciation Giveaway #3 Bluslady Bundle",
@@ -2714,7 +2714,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:37:55.938Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:201790fe-d9a5-4803-9b63-2919ce2653a4:TGlzdGluZ05vZGU6MjcwOTAyODM3OA==": {
       "showId": "201790fe-d9a5-4803-9b63-2919ce2653a4",
@@ -2730,12 +2730,12 @@
       "viewers": 0,
       "viewersUpdatedAt": "2026-12-11T05:45:26.430Z",
       "lastSeenAt": "2026-12-11T05:45:26.430Z",
-      "lastUpdatedAt": "2026-12-11T05:37:55.938Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:37:55.938Z",
       "id": "giveaway:201790fe-d9a5-4803-9b63-2919ce2653a4:TGlzdGluZ05vZGU6MjcwOTAyODM3OA==",
       "giveawayId": "TGlzdGluZ05vZGU6MjcwOTAyODM3OA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "Followers Giveaway",
@@ -2744,7 +2744,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:37:55.938Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:201790fe-d9a5-4803-9b63-2919ce2653a4:TGlzdGluZ05vZGU6MjczOTk4ODc5MA==": {
       "showId": "201790fe-d9a5-4803-9b63-2919ce2653a4",
@@ -2760,12 +2760,12 @@
       "viewers": 0,
       "viewersUpdatedAt": "2026-12-11T05:45:26.430Z",
       "lastSeenAt": "2026-12-11T05:45:26.430Z",
-      "lastUpdatedAt": "2026-12-11T05:37:55.938Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:37:55.938Z",
       "id": "giveaway:201790fe-d9a5-4803-9b63-2919ce2653a4:TGlzdGluZ05vZGU6MjczOTk4ODc5MA==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczOTk4ODc5MA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "Raid Giveaway Physical",
@@ -2774,7 +2774,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:37:55.938Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:7c140431-8638-4802-b954-eb66d5032048:TGlzdGluZ05vZGU6MjczNzI4MjA0OA==": {
       "entered": false,
@@ -2790,15 +2790,15 @@
         "Pokémon",
         "Pokémon Cards"
       ],
-      "viewers": 120,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.530Z",
+      "viewers": 124,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.372Z",
       "lastSeenAt": "2026-12-11T05:49:13.530Z",
-      "lastUpdatedAt": "2026-12-11T05:45:26.774Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:26.774Z",
       "id": "giveaway:7c140431-8638-4802-b954-eb66d5032048:TGlzdGluZ05vZGU6MjczNzI4MjA0OA==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczNzI4MjA0OA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "pokemon",
       "buyerAppreciation": false,
       "prize": "[BOOKMARK ALL SHOWS] FREE POKEMON BOOSTER PACK #157",
@@ -2807,7 +2807,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:49.821Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:7c140431-8638-4802-b954-eb66d5032048:TGlzdGluZ05vZGU6MjczNzI4MjI2NQ==": {
       "entered": false,
@@ -2823,15 +2823,15 @@
         "Pokémon",
         "Pokémon Cards"
       ],
-      "viewers": 120,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.531Z",
+      "viewers": 124,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.374Z",
       "lastSeenAt": "2026-12-11T05:49:13.531Z",
-      "lastUpdatedAt": "2026-12-11T05:45:26.774Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:26.774Z",
       "id": "giveaway:7c140431-8638-4802-b954-eb66d5032048:TGlzdGluZ05vZGU6MjczNzI4MjI2NQ==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczNzI4MjI2NQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "pokemon",
       "buyerAppreciation": false,
       "prize": "[BOOKMARK ALL SHOWS] FREE POKEMON BOOSTER PACK #166",
@@ -2840,7 +2840,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:49.821Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:7c140431-8638-4802-b954-eb66d5032048:TGlzdGluZ05vZGU6MjczNzI4MjI5NQ==": {
       "entered": false,
@@ -2856,15 +2856,15 @@
         "Pokémon",
         "Pokémon Cards"
       ],
-      "viewers": 120,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.532Z",
+      "viewers": 124,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.375Z",
       "lastSeenAt": "2026-12-11T05:49:13.532Z",
-      "lastUpdatedAt": "2026-12-11T05:45:26.774Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:26.774Z",
       "id": "giveaway:7c140431-8638-4802-b954-eb66d5032048:TGlzdGluZ05vZGU6MjczNzI4MjI5NQ==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczNzI4MjI5NQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "pokemon",
       "buyerAppreciation": false,
       "prize": "[BOOKMARK ALL SHOWS] FREE POKEMON BOOSTER PACK #167",
@@ -2873,7 +2873,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:49.821Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:7c140431-8638-4802-b954-eb66d5032048:TGlzdGluZ05vZGU6MjczNzI4MjMxNA==": {
       "entered": false,
@@ -2889,15 +2889,15 @@
         "Pokémon",
         "Pokémon Cards"
       ],
-      "viewers": 120,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.533Z",
+      "viewers": 124,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.376Z",
       "lastSeenAt": "2026-12-11T05:49:13.533Z",
-      "lastUpdatedAt": "2026-12-11T05:45:26.774Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:26.774Z",
       "id": "giveaway:7c140431-8638-4802-b954-eb66d5032048:TGlzdGluZ05vZGU6MjczNzI4MjMxNA==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczNzI4MjMxNA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "pokemon",
       "buyerAppreciation": false,
       "prize": "[BOOKMARK ALL SHOWS] FREE POKEMON BOOSTER PACK #168",
@@ -2906,7 +2906,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:49.821Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:7c140431-8638-4802-b954-eb66d5032048:TGlzdGluZ05vZGU6MjczNzI4MjMzNg==": {
       "entered": false,
@@ -2922,15 +2922,15 @@
         "Pokémon",
         "Pokémon Cards"
       ],
-      "viewers": 120,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.579Z",
+      "viewers": 124,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.377Z",
       "lastSeenAt": "2026-12-11T05:49:13.579Z",
-      "lastUpdatedAt": "2026-12-11T05:45:26.774Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:26.774Z",
       "id": "giveaway:7c140431-8638-4802-b954-eb66d5032048:TGlzdGluZ05vZGU6MjczNzI4MjMzNg==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczNzI4MjMzNg==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "pokemon",
       "buyerAppreciation": false,
       "prize": "[BOOKMARK ALL SHOWS] FREE POKEMON BOOSTER PACK #169",
@@ -2939,7 +2939,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:49.821Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:7c140431-8638-4802-b954-eb66d5032048:TGlzdGluZ05vZGU6MjczNzI4MjM1Ng==": {
       "entered": false,
@@ -2955,15 +2955,15 @@
         "Pokémon",
         "Pokémon Cards"
       ],
-      "viewers": 120,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.581Z",
+      "viewers": 124,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.378Z",
       "lastSeenAt": "2026-12-11T05:49:13.581Z",
-      "lastUpdatedAt": "2026-12-11T05:45:26.774Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:26.774Z",
       "id": "giveaway:7c140431-8638-4802-b954-eb66d5032048:TGlzdGluZ05vZGU6MjczNzI4MjM1Ng==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczNzI4MjM1Ng==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "pokemon",
       "buyerAppreciation": false,
       "prize": "[BOOKMARK ALL SHOWS] FREE POKEMON BOOSTER PACK #170",
@@ -2972,7 +2972,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:49.821Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:7c140431-8638-4802-b954-eb66d5032048:TGlzdGluZ05vZGU6MjczNzI4MjM3Nw==": {
       "entered": false,
@@ -2988,15 +2988,15 @@
         "Pokémon",
         "Pokémon Cards"
       ],
-      "viewers": 120,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.582Z",
+      "viewers": 124,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.379Z",
       "lastSeenAt": "2026-12-11T05:49:13.581Z",
-      "lastUpdatedAt": "2026-12-11T05:45:26.774Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:26.774Z",
       "id": "giveaway:7c140431-8638-4802-b954-eb66d5032048:TGlzdGluZ05vZGU6MjczNzI4MjM3Nw==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczNzI4MjM3Nw==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "pokemon",
       "buyerAppreciation": false,
       "prize": "[BOOKMARK ALL SHOWS] FREE POKEMON BOOSTER PACK #171",
@@ -3005,7 +3005,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:49.821Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:7c140431-8638-4802-b954-eb66d5032048:TGlzdGluZ05vZGU6MjczNzI4MjQwOQ==": {
       "entered": false,
@@ -3021,15 +3021,15 @@
         "Pokémon",
         "Pokémon Cards"
       ],
-      "viewers": 120,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.582Z",
+      "viewers": 124,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.381Z",
       "lastSeenAt": "2026-12-11T05:49:13.582Z",
-      "lastUpdatedAt": "2026-12-11T05:45:26.774Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:26.774Z",
       "id": "giveaway:7c140431-8638-4802-b954-eb66d5032048:TGlzdGluZ05vZGU6MjczNzI4MjQwOQ==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczNzI4MjQwOQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "pokemon",
       "buyerAppreciation": false,
       "prize": "[BOOKMARK ALL SHOWS] FREE POKEMON BOOSTER PACK #172",
@@ -3038,7 +3038,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:49.821Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:7c140431-8638-4802-b954-eb66d5032048:TGlzdGluZ05vZGU6MjczNzI4MjQ0MA==": {
       "entered": false,
@@ -3054,15 +3054,15 @@
         "Pokémon",
         "Pokémon Cards"
       ],
-      "viewers": 120,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.585Z",
+      "viewers": 124,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.382Z",
       "lastSeenAt": "2026-12-11T05:49:13.585Z",
-      "lastUpdatedAt": "2026-12-11T05:45:26.774Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:26.774Z",
       "id": "giveaway:7c140431-8638-4802-b954-eb66d5032048:TGlzdGluZ05vZGU6MjczNzI4MjQ0MA==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczNzI4MjQ0MA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "pokemon",
       "buyerAppreciation": false,
       "prize": "[BOOKMARK ALL SHOWS] FREE POKEMON BOOSTER PACK #173",
@@ -3071,7 +3071,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:49.821Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:7c140431-8638-4802-b954-eb66d5032048:TGlzdGluZ05vZGU6MjczNzI4MjQ2OA==": {
       "entered": false,
@@ -3087,15 +3087,15 @@
         "Pokémon",
         "Pokémon Cards"
       ],
-      "viewers": 120,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.586Z",
+      "viewers": 124,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.383Z",
       "lastSeenAt": "2026-12-11T05:49:13.586Z",
-      "lastUpdatedAt": "2026-12-11T05:45:26.774Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:26.774Z",
       "id": "giveaway:7c140431-8638-4802-b954-eb66d5032048:TGlzdGluZ05vZGU6MjczNzI4MjQ2OA==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczNzI4MjQ2OA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "pokemon",
       "buyerAppreciation": false,
       "prize": "[BOOKMARK ALL SHOWS] FREE POKEMON BOOSTER PACK #174",
@@ -3104,7 +3104,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:49.821Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:1f4de30f-acc3-4c9b-bf4c-133ccf41c9b9:TGlzdGluZ05vZGU6MjczNjk4MDk1OQ==": {
       "entered": false,
@@ -3120,15 +3120,15 @@
         "Delta Reign",
         "Pokémon Cards"
       ],
-      "viewers": 128,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.587Z",
+      "viewers": 115,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.384Z",
       "lastSeenAt": "2026-12-11T05:49:13.587Z",
-      "lastUpdatedAt": "2026-12-11T05:45:27.139Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:27.139Z",
       "id": "giveaway:1f4de30f-acc3-4c9b-bf4c-133ccf41c9b9:TGlzdGluZ05vZGU6MjczNjk4MDk1OQ==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczNjk4MDk1OQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "pokemon",
       "buyerAppreciation": false,
       "prize": "[BOOKMARK ALL SHOWS] FREE RANDOM POKEMON BOOSTER PACK",
@@ -3137,7 +3137,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:50.533Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:7417e853-3e47-4df2-9da1-b50f20483fd9:TGlzdGluZ05vZGU6MjczOTY2MTA0NA==": {
       "entered": false,
@@ -3153,15 +3153,15 @@
         "Fashion Jewelry",
         "Women's Jewelry"
       ],
-      "viewers": 247,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.588Z",
+      "viewers": 253,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.385Z",
       "lastSeenAt": "2026-12-11T05:49:13.588Z",
-      "lastUpdatedAt": "2026-12-11T05:45:27.501Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:27.501Z",
       "id": "giveaway:7417e853-3e47-4df2-9da1-b50f20483fd9:TGlzdGluZ05vZGU6MjczOTY2MTA0NA==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczOTY2MTA0NA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "giftcard",
       "buyerAppreciation": false,
       "prize": "$5 Whatnot Gift Card",
@@ -3170,7 +3170,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:51.601Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:7417e853-3e47-4df2-9da1-b50f20483fd9:TGlzdGluZ05vZGU6MjcwNzQwOTM5MQ==": {
       "entered": false,
@@ -3186,15 +3186,15 @@
         "Fashion Jewelry",
         "Women's Jewelry"
       ],
-      "viewers": 247,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.589Z",
+      "viewers": 253,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.386Z",
       "lastSeenAt": "2026-12-11T05:49:13.589Z",
-      "lastUpdatedAt": "2026-12-11T05:45:27.501Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:27.501Z",
       "id": "giveaway:7417e853-3e47-4df2-9da1-b50f20483fd9:TGlzdGluZ05vZGU6MjcwNzQwOTM5MQ==",
       "giveawayId": "TGlzdGluZ05vZGU6MjcwNzQwOTM5MQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "ZBuyer Giveaway",
@@ -3203,7 +3203,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:51.601Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:18cf6616-08e5-4cc1-bc22-ce7d9e6c38bb:TGlzdGluZ05vZGU6MjczODM0ODIxMg==": {
       "entered": false,
@@ -3219,15 +3219,15 @@
         "Crystal",
         "Crystals & Gems"
       ],
-      "viewers": 118,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.591Z",
+      "viewers": 109,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.388Z",
       "lastSeenAt": "2026-12-11T05:49:13.590Z",
-      "lastUpdatedAt": "2026-12-11T05:45:27.855Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:27.855Z",
       "id": "giveaway:18cf6616-08e5-4cc1-bc22-ce7d9e6c38bb:TGlzdGluZ05vZGU6MjczODM0ODIxMg==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczODM0ODIxMg==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "BUYER GIVVY",
@@ -3236,7 +3236,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:51.844Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:18cf6616-08e5-4cc1-bc22-ce7d9e6c38bb:TGlzdGluZ05vZGU6MjczODM0NTMxMg==": {
       "entered": false,
@@ -3252,15 +3252,15 @@
         "Crystal",
         "Crystals & Gems"
       ],
-      "viewers": 118,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.591Z",
+      "viewers": 109,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.389Z",
       "lastSeenAt": "2026-12-11T05:49:13.591Z",
-      "lastUpdatedAt": "2026-12-11T05:45:27.855Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:27.855Z",
       "id": "giveaway:18cf6616-08e5-4cc1-bc22-ce7d9e6c38bb:TGlzdGluZ05vZGU6MjczODM0NTMxMg==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczODM0NTMxMg==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "FOLLOWER GIVVY",
@@ -3269,7 +3269,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:51.844Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:2df57420-d71e-46f1-8ec7-2ff7f6842e98:TGlzdGluZ05vZGU6Mjc0MDQ5MTkzMg==": {
       "entered": false,
@@ -3286,15 +3286,15 @@
         "Holiday Shopping",
         "Slime & Squishy Toys"
       ],
-      "viewers": 171,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.592Z",
+      "viewers": 172,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.390Z",
       "lastSeenAt": "2026-12-11T05:49:13.592Z",
-      "lastUpdatedAt": "2026-12-11T05:45:28.143Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:28.143Z",
       "id": "giveaway:2df57420-d71e-46f1-8ec7-2ff7f6842e98:TGlzdGluZ05vZGU6Mjc0MDQ5MTkzMg==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDQ5MTkzMg==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "giftcard",
       "buyerAppreciation": false,
       "prize": "$5 Whatnot Gift Card",
@@ -3303,7 +3303,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:52.508Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:b112f985-31c2-4321-bf14-9be950e1e9f3:TGlzdGluZ05vZGU6Mjc0MDExMjEzMQ==": {
       "entered": false,
@@ -3319,15 +3319,15 @@
         "Sudden Death",
         "Football Cards"
       ],
-      "viewers": 72,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.593Z",
+      "viewers": 65,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.391Z",
       "lastSeenAt": "2026-12-11T05:49:13.593Z",
-      "lastUpdatedAt": "2026-12-11T05:45:28.477Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:28.477Z",
       "id": "giveaway:b112f985-31c2-4321-bf14-9be950e1e9f3:TGlzdGluZ05vZGU6Mjc0MDExMjEzMQ==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDExMjEzMQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "$5 Whatnot Gift Card",
@@ -3336,7 +3336,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:53.542Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:b112f985-31c2-4321-bf14-9be950e1e9f3:TGlzdGluZ05vZGU6MjczOTU1ODQ4Ng==": {
       "entered": false,
@@ -3352,15 +3352,15 @@
         "Sudden Death",
         "Football Cards"
       ],
-      "viewers": 72,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.595Z",
+      "viewers": 65,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.392Z",
       "lastSeenAt": "2026-12-11T05:49:13.595Z",
-      "lastUpdatedAt": "2026-12-11T05:45:28.477Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:28.477Z",
       "id": "giveaway:b112f985-31c2-4321-bf14-9be950e1e9f3:TGlzdGluZ05vZGU6MjczOTU1ODQ4Ng==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczOTU1ODQ4Ng==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "FREE STUFF",
@@ -3369,7 +3369,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:53.542Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:b112f985-31c2-4321-bf14-9be950e1e9f3:TGlzdGluZ05vZGU6MjczOTU1Njc4Mw==": {
       "entered": false,
@@ -3385,15 +3385,15 @@
         "Sudden Death",
         "Football Cards"
       ],
-      "viewers": 72,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.596Z",
+      "viewers": 65,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.393Z",
       "lastSeenAt": "2026-12-11T05:49:13.596Z",
-      "lastUpdatedAt": "2026-12-11T05:45:28.477Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:28.477Z",
       "id": "giveaway:b112f985-31c2-4321-bf14-9be950e1e9f3:TGlzdGluZ05vZGU6MjczOTU1Njc4Mw==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczOTU1Njc4Mw==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "Z BUYERS",
@@ -3402,7 +3402,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:53.542Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:e53dd18e-9913-438a-a7ec-e4abc6bd8119:TGlzdGluZ05vZGU6MjczODg3Njg4OA==": {
       "entered": false,
@@ -3418,15 +3418,15 @@
         "$1 Starts",
         "Pokémon Cards"
       ],
-      "viewers": 58,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.597Z",
+      "viewers": 55,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.394Z",
       "lastSeenAt": "2026-12-11T05:49:13.597Z",
-      "lastUpdatedAt": "2026-12-11T05:45:28.725Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:28.725Z",
       "id": "giveaway:e53dd18e-9913-438a-a7ec-e4abc6bd8119:TGlzdGluZ05vZGU6MjczODg3Njg4OA==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczODg3Njg4OA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "pokemon",
       "buyerAppreciation": false,
       "prize": "[BOOKMARK ALL SHOWS] FREE POKEMON BOOSTER PACK",
@@ -3435,7 +3435,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:53.790Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:e53dd18e-9913-438a-a7ec-e4abc6bd8119:TGlzdGluZ05vZGU6MjczODg3ODgyNw==": {
       "entered": false,
@@ -3451,15 +3451,15 @@
         "$1 Starts",
         "Pokémon Cards"
       ],
-      "viewers": 58,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.598Z",
+      "viewers": 55,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.395Z",
       "lastSeenAt": "2026-12-11T05:49:13.598Z",
-      "lastUpdatedAt": "2026-12-11T05:45:28.725Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:28.725Z",
       "id": "giveaway:e53dd18e-9913-438a-a7ec-e4abc6bd8119:TGlzdGluZ05vZGU6MjczODg3ODgyNw==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczODg3ODgyNw==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "pokemon",
       "buyerAppreciation": false,
       "prize": "💎🔥BOOSTER PACK of 30th CELEBRATIONS 💎🔥",
@@ -3468,7 +3468,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:53.790Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:3ba38961-3bce-4369-8a0d-a44af8f2a262:TGlzdGluZ05vZGU6MjczOTI2Mzg1Ng==": {
       "entered": false,
@@ -3484,15 +3484,15 @@
         "Slabs",
         "Pokémon Cards"
       ],
-      "viewers": 128,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.599Z",
+      "viewers": 149,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.396Z",
       "lastSeenAt": "2026-12-11T05:49:13.599Z",
-      "lastUpdatedAt": "2026-12-11T05:45:29.107Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:29.107Z",
       "id": "giveaway:3ba38961-3bce-4369-8a0d-a44af8f2a262:TGlzdGluZ05vZGU6MjczOTI2Mzg1Ng==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczOTI2Mzg1Ng==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "Givey",
@@ -3501,7 +3501,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:54:55.077Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:fa6bb6ee-00e8-468b-9ec6-45bd38334dc4:TGlzdGluZ05vZGU6MjczODg4MjU4Ng==": {
       "entered": false,
@@ -3518,15 +3518,15 @@
         "Holiday Shopping",
         "Pokémon Cards"
       ],
-      "viewers": 22,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.611Z",
+      "viewers": 17,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.411Z",
       "lastSeenAt": "2026-12-11T05:49:13.611Z",
-      "lastUpdatedAt": "2026-12-11T05:45:29.395Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:29.395Z",
       "id": "giveaway:fa6bb6ee-00e8-468b-9ec6-45bd38334dc4:TGlzdGluZ05vZGU6MjczODg4MjU4Ng==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczODg4MjU4Ng==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "ENG PITCH BLACK PACK GIVVY!!!",
@@ -3535,7 +3535,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:55:57.552Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:5a7903fe-e584-4e81-94c6-62eb8d0fd7bc:TGlzdGluZ05vZGU6MjcyNTE1NDQzMg==": {
       "entered": false,
@@ -3554,12 +3554,12 @@
       "viewers": 0,
       "viewersUpdatedAt": "2026-12-11T05:45:29.742Z",
       "lastSeenAt": "2026-12-11T05:45:29.742Z",
-      "lastUpdatedAt": "2026-12-11T05:45:29.742Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:29.742Z",
       "id": "giveaway:5a7903fe-e584-4e81-94c6-62eb8d0fd7bc:TGlzdGluZ05vZGU6MjcyNTE1NDQzMg==",
       "giveawayId": "TGlzdGluZ05vZGU6MjcyNTE1NDQzMg==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "$5 Whatnot Gift Card",
@@ -3568,7 +3568,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:59:25.768Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:5a7903fe-e584-4e81-94c6-62eb8d0fd7bc:TGlzdGluZ05vZGU6Mjc0MTE1NjM1Nw==": {
       "entered": false,
@@ -3587,12 +3587,12 @@
       "viewers": 0,
       "viewersUpdatedAt": "2026-12-11T05:45:29.742Z",
       "lastSeenAt": "2026-12-11T05:45:29.742Z",
-      "lastUpdatedAt": "2026-12-11T05:45:29.742Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:29.742Z",
       "id": "giveaway:5a7903fe-e584-4e81-94c6-62eb8d0fd7bc:TGlzdGluZ05vZGU6Mjc0MTE1NjM1Nw==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTE1NjM1Nw==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "Random bag",
@@ -3601,7 +3601,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:59:25.768Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:5a7903fe-e584-4e81-94c6-62eb8d0fd7bc:TGlzdGluZ05vZGU6MjcyMjk2NTI3Mg==": {
       "entered": false,
@@ -3620,12 +3620,12 @@
       "viewers": 0,
       "viewersUpdatedAt": "2026-12-11T05:45:29.742Z",
       "lastSeenAt": "2026-12-11T05:45:29.742Z",
-      "lastUpdatedAt": "2026-12-11T05:45:29.742Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:29.742Z",
       "id": "giveaway:5a7903fe-e584-4e81-94c6-62eb8d0fd7bc:TGlzdGluZ05vZGU6MjcyMjk2NTI3Mg==",
       "giveawayId": "TGlzdGluZ05vZGU6MjcyMjk2NTI3Mg==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "Random tarot, etc.",
@@ -3634,7 +3634,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-10T23:59:25.768Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:18f7aebc-a200-4015-9092-678c6376dc22:TGlzdGluZ05vZGU6MjczOTUyOTcwMQ==": {
       "entered": false,
@@ -3651,15 +3651,15 @@
         "Pokémon Singles + Slabs",
         "Pokémon Cards"
       ],
-      "viewers": 228,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.634Z",
+      "viewers": 252,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.449Z",
       "lastSeenAt": "2026-12-11T05:49:13.634Z",
-      "lastUpdatedAt": "2026-12-11T05:45:29.983Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:29.983Z",
       "id": "giveaway:18f7aebc-a200-4015-9092-678c6376dc22:TGlzdGluZ05vZGU6MjczOTUyOTcwMQ==",
       "giveawayId": "TGlzdGluZ05vZGU6MjczOTUyOTcwMQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "pokemon",
       "buyerAppreciation": false,
       "prize": "2 BOOSTER PACKS!",
@@ -3668,7 +3668,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T00:02:37.788Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:da337ff6-d9e7-4f5c-aa02-2ab6236a4cac:TGlzdGluZ05vZGU6Mjc0MDgzMjcwOA==": {
       "entered": false,
@@ -3684,15 +3684,15 @@
         "Moissanite",
         "Gold & Silver Jewelry"
       ],
-      "viewers": 61,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.600Z",
+      "viewers": 45,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.398Z",
       "lastSeenAt": "2026-12-11T05:49:13.600Z",
-      "lastUpdatedAt": "2026-12-11T05:45:30.467Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:30.467Z",
       "id": "giveaway:da337ff6-d9e7-4f5c-aa02-2ab6236a4cac:TGlzdGluZ05vZGU6Mjc0MDgzMjcwOA==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDgzMjcwOA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "Giveaway",
@@ -3701,7 +3701,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T03:21:46.486Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:025fa4f8-42a1-4c39-8f3c-5799a11dc9fe:TGlzdGluZ05vZGU6Mjc0MDcxMjU2OQ==": {
       "entered": false,
@@ -3718,15 +3718,15 @@
         "Holiday Shopping",
         "Baby & Kids Toys"
       ],
-      "viewers": 147,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.609Z",
+      "viewers": 123,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.409Z",
       "lastSeenAt": "2026-12-11T05:49:13.609Z",
-      "lastUpdatedAt": "2026-12-11T05:45:30.695Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:30.695Z",
       "id": "giveaway:025fa4f8-42a1-4c39-8f3c-5799a11dc9fe:TGlzdGluZ05vZGU6Mjc0MDcxMjU2OQ==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDcxMjU2OQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "giftcard",
       "buyerAppreciation": false,
       "prize": "$5 Whatnot Gift Card",
@@ -3735,7 +3735,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T03:21:50.151Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:025fa4f8-42a1-4c39-8f3c-5799a11dc9fe:TGlzdGluZ05vZGU6Mjc0MDcxNTUyNw==": {
       "entered": false,
@@ -3752,15 +3752,15 @@
         "Holiday Shopping",
         "Baby & Kids Toys"
       ],
-      "viewers": 147,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.610Z",
+      "viewers": 123,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.410Z",
       "lastSeenAt": "2026-12-11T05:49:13.610Z",
-      "lastUpdatedAt": "2026-12-11T05:45:30.695Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:30.695Z",
       "id": "giveaway:025fa4f8-42a1-4c39-8f3c-5799a11dc9fe:TGlzdGluZ05vZGU6Mjc0MDcxNTUyNw==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDcxNTUyNw==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "Random item from Target! 🎯",
@@ -3769,7 +3769,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T03:21:50.151Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:c84fdd3c-5cb5-4277-9b09-4e1e2ff60f90:TGlzdGluZ05vZGU6Mjc0MDE4NjgxNw==": {
       "entered": false,
@@ -3785,15 +3785,15 @@
         "Holiday ",
         "Golf"
       ],
-      "viewers": 68,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.627Z",
+      "viewers": 64,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.432Z",
       "lastSeenAt": "2026-12-11T05:49:13.627Z",
-      "lastUpdatedAt": "2026-12-11T05:45:31.040Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:31.040Z",
       "id": "giveaway:c84fdd3c-5cb5-4277-9b09-4e1e2ff60f90:TGlzdGluZ05vZGU6Mjc0MDE4NjgxNw==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDE4NjgxNw==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "Final Buyer",
@@ -3802,7 +3802,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T03:21:51.803Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:c84fdd3c-5cb5-4277-9b09-4e1e2ff60f90:TGlzdGluZ05vZGU6Mjc0MDE0MjA5Ng==": {
       "entered": false,
@@ -3818,15 +3818,15 @@
         "Holiday ",
         "Golf"
       ],
-      "viewers": 68,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.628Z",
+      "viewers": 64,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.433Z",
       "lastSeenAt": "2026-12-11T05:49:13.628Z",
-      "lastUpdatedAt": "2026-12-11T05:45:31.040Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:31.040Z",
       "id": "giveaway:c84fdd3c-5cb5-4277-9b09-4e1e2ff60f90:TGlzdGluZ05vZGU6Mjc0MDE0MjA5Ng==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDE0MjA5Ng==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "Followers",
@@ -3835,7 +3835,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T03:21:51.803Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:6f7f53b4-e646-4f19-8ba7-02226b7e330c:TGlzdGluZ05vZGU6Mjc0MDI5OTMyNg==": {
       "entered": false,
@@ -3850,15 +3850,15 @@
         "EDC Gear",
         "Knives & EDC"
       ],
-      "viewers": 22,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.632Z",
+      "viewers": 26,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.438Z",
       "lastSeenAt": "2026-12-11T05:49:13.632Z",
-      "lastUpdatedAt": "2026-12-11T05:45:31.414Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:31.414Z",
       "id": "giveaway:6f7f53b4-e646-4f19-8ba7-02226b7e330c:TGlzdGluZ05vZGU6Mjc0MDI5OTMyNg==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDI5OTMyNg==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "Buyers givvy",
@@ -3867,7 +3867,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T03:23:43.302Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:6f7f53b4-e646-4f19-8ba7-02226b7e330c:TGlzdGluZ05vZGU6Mjc0MDI5MzQ2OA==": {
       "entered": false,
@@ -3882,15 +3882,15 @@
         "EDC Gear",
         "Knives & EDC"
       ],
-      "viewers": 22,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.633Z",
+      "viewers": 26,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.439Z",
       "lastSeenAt": "2026-12-11T05:49:13.633Z",
-      "lastUpdatedAt": "2026-12-11T05:45:31.414Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:31.414Z",
       "id": "giveaway:6f7f53b4-e646-4f19-8ba7-02226b7e330c:TGlzdGluZ05vZGU6Mjc0MDI5MzQ2OA==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDI5MzQ2OA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "Followers Givvy",
@@ -3899,7 +3899,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T03:23:43.302Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:5323743d-514c-4547-bc62-7021c4875657:TGlzdGluZ05vZGU6Mjc0MDcwNzk2NA==": {
       "entered": false,
@@ -3915,15 +3915,15 @@
         "Holiday Shopping",
         "Women's Activewear & Loungewear"
       ],
-      "viewers": 94,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.629Z",
+      "viewers": 96,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.434Z",
       "lastSeenAt": "2026-12-11T05:49:13.629Z",
-      "lastUpdatedAt": "2026-12-11T05:45:31.647Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:31.647Z",
       "id": "giveaway:5323743d-514c-4547-bc62-7021c4875657:TGlzdGluZ05vZGU6Mjc0MDcwNzk2NA==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDcwNzk2NA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "FBG",
@@ -3932,7 +3932,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T03:40:08.271Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:5323743d-514c-4547-bc62-7021c4875657:TGlzdGluZ05vZGU6Mjc0MDY5ODg5NA==": {
       "entered": false,
@@ -3948,15 +3948,15 @@
         "Holiday Shopping",
         "Women's Activewear & Loungewear"
       ],
-      "viewers": 94,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.629Z",
+      "viewers": 96,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.435Z",
       "lastSeenAt": "2026-12-11T05:49:13.629Z",
-      "lastUpdatedAt": "2026-12-11T05:45:31.647Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:31.647Z",
       "id": "giveaway:5323743d-514c-4547-bc62-7021c4875657:TGlzdGluZ05vZGU6Mjc0MDY5ODg5NA==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDY5ODg5NA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "Givvy",
@@ -3965,7 +3965,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T03:40:08.271Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:5323743d-514c-4547-bc62-7021c4875657:TGlzdGluZ05vZGU6Mjc0MDcxNjkwNA==": {
       "entered": false,
@@ -3981,15 +3981,15 @@
         "Holiday Shopping",
         "Women's Activewear & Loungewear"
       ],
-      "viewers": 94,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.630Z",
+      "viewers": 96,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.436Z",
       "lastSeenAt": "2026-12-11T05:49:13.630Z",
-      "lastUpdatedAt": "2026-12-11T05:45:31.647Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:31.647Z",
       "id": "giveaway:5323743d-514c-4547-bc62-7021c4875657:TGlzdGluZ05vZGU6Mjc0MDcxNjkwNA==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDcxNjkwNA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "bag",
       "buyerAppreciation": true,
       "prize": "Smell givvy",
@@ -3998,7 +3998,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T03:40:08.271Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:5323743d-514c-4547-bc62-7021c4875657:TGlzdGluZ05vZGU6Mjc0MDcyMzExNw==": {
       "entered": false,
@@ -4014,15 +4014,15 @@
         "Holiday Shopping",
         "Women's Activewear & Loungewear"
       ],
-      "viewers": 94,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.631Z",
+      "viewers": 96,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.437Z",
       "lastSeenAt": "2026-12-11T05:49:13.631Z",
-      "lastUpdatedAt": "2026-12-11T05:45:31.647Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:31.647Z",
       "id": "giveaway:5323743d-514c-4547-bc62-7021c4875657:TGlzdGluZ05vZGU6Mjc0MDcyMzExNw==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDcyMzExNw==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "VIP",
@@ -4031,7 +4031,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T03:40:08.271Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:b52951cb-7593-45bb-b6fb-8039091d140e:TGlzdGluZ05vZGU6Mjc0MDYzNDcwNw==": {
       "entered": false,
@@ -4045,15 +4045,15 @@
         "$1 Starts",
         "Football Cards"
       ],
-      "viewers": 50,
-      "viewersUpdatedAt": "2026-12-11T05:49:13.529Z",
+      "viewers": 63,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.371Z",
       "lastSeenAt": "2026-12-11T05:49:13.529Z",
-      "lastUpdatedAt": "2026-12-11T05:45:32.088Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.708Z",
       "lastDetailCheckAt": "2026-12-11T05:45:32.088Z",
       "id": "giveaway:b52951cb-7593-45bb-b6fb-8039091d140e:TGlzdGluZ05vZGU6Mjc0MDYzNDcwNw==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDYzNDcwNw==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "GIVEAWAY",
@@ -4062,7 +4062,7 @@
       ],
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T03:42:35.484Z",
-      "endedAt": null
+      "endedAt": "2026-12-11T05:56:19.708Z"
     },
     "giveaway:b898ce23-a61b-42f3-9491-e0d97643ba58:TGlzdGluZ05vZGU6Mjc0MDI0MDQyMA==": {
       "showId": "b898ce23-a61b-42f3-9491-e0d97643ba58",
@@ -4107,8 +4107,8 @@
         "Slabs",
         "Pokémon Cards"
       ],
-      "viewers": 1413,
-      "viewersUpdatedAt": "2026-12-11T05:49:22.635Z",
+      "viewers": 1610,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.440Z",
       "lastSeenAt": "2026-12-11T05:49:22.635Z",
       "lastUpdatedAt": "2026-12-11T05:49:22.635Z",
       "lastDetailCheckAt": "2026-12-11T05:49:22.635Z",
@@ -4138,8 +4138,8 @@
         "Sudden Death",
         "Pokémon Cards"
       ],
-      "viewers": 214,
-      "viewersUpdatedAt": "2026-12-11T05:49:23.381Z",
+      "viewers": 245,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.441Z",
       "lastSeenAt": "2026-12-11T05:49:23.381Z",
       "lastUpdatedAt": "2026-12-11T05:49:23.381Z",
       "lastDetailCheckAt": "2026-12-11T05:49:23.381Z",
@@ -4227,8 +4227,8 @@
         "Repacks",
         "Pokémon Cards"
       ],
-      "viewers": 108,
-      "viewersUpdatedAt": "2026-12-11T05:49:24.526Z",
+      "viewers": 106,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.443Z",
       "lastSeenAt": "2026-12-11T05:49:24.526Z",
       "lastUpdatedAt": "2026-12-11T05:49:24.526Z",
       "lastDetailCheckAt": "2026-12-11T05:49:24.526Z",
@@ -4258,8 +4258,8 @@
         "Repacks",
         "Pokémon Cards"
       ],
-      "viewers": 108,
-      "viewersUpdatedAt": "2026-12-11T05:49:24.526Z",
+      "viewers": 106,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.444Z",
       "lastSeenAt": "2026-12-11T05:49:24.526Z",
       "lastUpdatedAt": "2026-12-11T05:49:24.526Z",
       "lastDetailCheckAt": "2026-12-11T05:49:24.526Z",
@@ -4291,7 +4291,7 @@
         "Pokémon Cards"
       ],
       "viewers": 231,
-      "viewersUpdatedAt": "2026-12-11T05:49:24.840Z",
+      "viewersUpdatedAt": "2026-12-11T05:56:02.445Z",
       "lastSeenAt": "2026-12-11T05:49:24.840Z",
       "lastUpdatedAt": "2026-12-11T05:49:24.840Z",
       "lastDetailCheckAt": "2026-12-11T05:49:24.840Z",
@@ -4323,7 +4323,7 @@
         "Pokémon Cards"
       ],
       "viewers": 231,
-      "viewersUpdatedAt": "2026-12-11T05:49:24.840Z",
+      "viewersUpdatedAt": "2026-12-11T05:56:02.446Z",
       "lastSeenAt": "2026-12-11T05:49:24.840Z",
       "lastUpdatedAt": "2026-12-11T05:49:24.840Z",
       "lastDetailCheckAt": "2026-12-11T05:49:24.840Z",
@@ -4350,8 +4350,8 @@
       "tags": [
         "Pokémon Cards"
       ],
-      "viewers": 358,
-      "viewersUpdatedAt": "2026-12-11T05:49:25.273Z",
+      "viewers": 550,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.447Z",
       "lastSeenAt": "2026-12-11T05:49:25.273Z",
       "lastUpdatedAt": "2026-12-11T05:49:25.273Z",
       "lastDetailCheckAt": "2026-12-11T05:49:25.273Z",
@@ -4378,8 +4378,8 @@
       "tags": [
         "Pokémon Cards"
       ],
-      "viewers": 358,
-      "viewersUpdatedAt": "2026-12-11T05:49:25.273Z",
+      "viewers": 550,
+      "viewersUpdatedAt": "2026-12-11T05:56:02.448Z",
       "lastSeenAt": "2026-12-11T05:49:25.273Z",
       "lastUpdatedAt": "2026-12-11T05:49:25.273Z",
       "lastDetailCheckAt": "2026-12-11T05:49:25.273Z",
@@ -4396,17 +4396,1251 @@
       "giveawayCount": 1,
       "firstDiscoveredAt": "2026-12-11T05:49:25.273Z",
       "endedAt": null
+    },
+    "giveaway:a259d114-63f2-4ffa-a218-36c57ba8fe25:TGlzdGluZ05vZGU6MjczNDcyNjkyOQ==": {
+      "showId": "a259d114-63f2-4ffa-a218-36c57ba8fe25",
+      "url": "https://www.whatnot.com/live/a259d114-63f2-4ffa-a218-36c57ba8fe25",
+      "seller": "dealsndiscountz",
+      "showTitle": "🔥 $1 STARTS! SQUISHY TOYS & CRAZY DEALS 🎁 AMAZON GIFT CARD GIVEAWAYS! 💥",
+      "showStartTime": 1796968286465,
+      "tags": [
+        "Sudden Death",
+        "$1 Starts",
+        "Everyday Electronics"
+      ],
+      "viewers": 81,
+      "viewersUpdatedAt": "2026-12-11T05:56:07.083Z",
+      "lastSeenAt": "2026-12-11T05:56:07.083Z",
+      "lastUpdatedAt": "2026-12-11T05:56:07.083Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:07.083Z",
+      "id": "giveaway:a259d114-63f2-4ffa-a218-36c57ba8fe25:TGlzdGluZ05vZGU6MjczNDcyNjkyOQ==",
+      "giveawayId": "TGlzdGluZ05vZGU6MjczNDcyNjkyOQ==",
+      "status": "active",
+      "active": true,
+      "category": "giftcard",
+      "buyerAppreciation": false,
+      "prize": "$5 Whatnot Gift Card",
+      "prizeItems": [
+        "$5 Whatnot Gift Card"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:07.083Z",
+      "endedAt": null
+    },
+    "giveaway:a259d114-63f2-4ffa-a218-36c57ba8fe25:TGlzdGluZ05vZGU6MjczNDc0MjcyNQ==": {
+      "showId": "a259d114-63f2-4ffa-a218-36c57ba8fe25",
+      "url": "https://www.whatnot.com/live/a259d114-63f2-4ffa-a218-36c57ba8fe25",
+      "seller": "dealsndiscountz",
+      "showTitle": "🔥 $1 STARTS! SQUISHY TOYS & CRAZY DEALS 🎁 AMAZON GIFT CARD GIVEAWAYS! 💥",
+      "showStartTime": 1796968286465,
+      "tags": [
+        "Sudden Death",
+        "$1 Starts",
+        "Everyday Electronics"
+      ],
+      "viewers": 81,
+      "viewersUpdatedAt": "2026-12-11T05:56:07.083Z",
+      "lastSeenAt": "2026-12-11T05:56:07.083Z",
+      "lastUpdatedAt": "2026-12-11T05:56:07.083Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:07.083Z",
+      "id": "giveaway:a259d114-63f2-4ffa-a218-36c57ba8fe25:TGlzdGluZ05vZGU6MjczNDc0MjcyNQ==",
+      "giveawayId": "TGlzdGluZ05vZGU6MjczNDc0MjcyNQ==",
+      "status": "active",
+      "active": true,
+      "category": "giftcard",
+      "buyerAppreciation": false,
+      "prize": "$20 Amazon Gift Card Giveaway (Dec 9 Show)",
+      "prizeItems": [
+        "$20 Amazon Gift Card Giveaway (Dec 9 Show)"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:07.083Z",
+      "endedAt": null
+    },
+    "giveaway:54f8d02e-ab90-4eb1-8195-93ceb85bdc48:TGlzdGluZ05vZGU6MjczODcwOTkyMQ==": {
+      "showId": "54f8d02e-ab90-4eb1-8195-93ceb85bdc48",
+      "url": "https://www.whatnot.com/live/54f8d02e-ab90-4eb1-8195-93ceb85bdc48",
+      "seller": "hustlehubbreak",
+      "showTitle": "🎉🥳 $1 RAPID FIRE 30TH UPCS 🎉",
+      "showStartTime": 1796958322133,
+      "tags": [
+        "$1 Starts",
+        "Sudden Death",
+        "Pokemon 30th",
+        "Pokémon Cards"
+      ],
+      "viewers": 175,
+      "viewersUpdatedAt": "2026-12-11T05:56:10.473Z",
+      "lastSeenAt": "2026-12-11T05:56:10.473Z",
+      "lastUpdatedAt": "2026-12-11T05:56:10.473Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:10.473Z",
+      "id": "giveaway:54f8d02e-ab90-4eb1-8195-93ceb85bdc48:TGlzdGluZ05vZGU6MjczODcwOTkyMQ==",
+      "giveawayId": "TGlzdGluZ05vZGU6MjczODcwOTkyMQ==",
+      "status": "active",
+      "active": true,
+      "category": "pokemon",
+      "buyerAppreciation": false,
+      "prize": "🌈FREE 30TH CELEBRATION BOOSTER PACK🌈",
+      "prizeItems": [
+        "🌈FREE 30TH CELEBRATION BOOSTER PACK🌈"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:10.473Z",
+      "endedAt": null
+    },
+    "giveaway:86d4f85a-0038-45d8-b0b9-19c8d022ad43:TGlzdGluZ05vZGU6Mjc0MTI3MDYwMg==": {
+      "showId": "86d4f85a-0038-45d8-b0b9-19c8d022ad43",
+      "url": "https://www.whatnot.com/live/86d4f85a-0038-45d8-b0b9-19c8d022ad43",
+      "seller": "vortexbreaks",
+      "showTitle": "FREE BOOSTER BOXES+$1 BOXES W/TREY! 🥳‼️",
+      "showStartTime": 1796958724876,
+      "tags": [
+        "$1 Starts",
+        "Vintage",
+        "Sudden Death",
+        "Pokémon Singles + Slabs",
+        "Pokémon Cards"
+      ],
+      "viewers": 493,
+      "viewersUpdatedAt": "2026-12-11T05:56:10.784Z",
+      "lastSeenAt": "2026-12-11T05:56:10.784Z",
+      "lastUpdatedAt": "2026-12-11T05:56:10.784Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:10.784Z",
+      "id": "giveaway:86d4f85a-0038-45d8-b0b9-19c8d022ad43:TGlzdGluZ05vZGU6Mjc0MTI3MDYwMg==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTI3MDYwMg==",
+      "status": "active",
+      "active": true,
+      "category": "other",
+      "buyerAppreciation": false,
+      "prize": "2 FREE BOXES ONE GIVVY!",
+      "prizeItems": [
+        "2 FREE BOXES ONE GIVVY!"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:10.784Z",
+      "endedAt": null
+    },
+    "giveaway:86d4f85a-0038-45d8-b0b9-19c8d022ad43:TGlzdGluZ05vZGU6Mjc0MDY5MzAzNw==": {
+      "showId": "86d4f85a-0038-45d8-b0b9-19c8d022ad43",
+      "url": "https://www.whatnot.com/live/86d4f85a-0038-45d8-b0b9-19c8d022ad43",
+      "seller": "vortexbreaks",
+      "showTitle": "FREE BOOSTER BOXES+$1 BOXES W/TREY! 🥳‼️",
+      "showStartTime": 1796958724876,
+      "tags": [
+        "$1 Starts",
+        "Vintage",
+        "Sudden Death",
+        "Pokémon Singles + Slabs",
+        "Pokémon Cards"
+      ],
+      "viewers": 493,
+      "viewersUpdatedAt": "2026-12-11T05:56:10.784Z",
+      "lastSeenAt": "2026-12-11T05:56:10.784Z",
+      "lastUpdatedAt": "2026-12-11T05:56:10.784Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:10.784Z",
+      "id": "giveaway:86d4f85a-0038-45d8-b0b9-19c8d022ad43:TGlzdGluZ05vZGU6Mjc0MDY5MzAzNw==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDY5MzAzNw==",
+      "status": "active",
+      "active": true,
+      "category": "pokemon",
+      "buyerAppreciation": false,
+      "prize": "FREE BOOSTER PACK!",
+      "prizeItems": [
+        "FREE BOOSTER PACK!"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:10.784Z",
+      "endedAt": null
+    },
+    "giveaway:86d4f85a-0038-45d8-b0b9-19c8d022ad43:TGlzdGluZ05vZGU6Mjc0MTMwODY5OQ==": {
+      "showId": "86d4f85a-0038-45d8-b0b9-19c8d022ad43",
+      "url": "https://www.whatnot.com/live/86d4f85a-0038-45d8-b0b9-19c8d022ad43",
+      "seller": "vortexbreaks",
+      "showTitle": "FREE BOOSTER BOXES+$1 BOXES W/TREY! 🥳‼️",
+      "showStartTime": 1796958724876,
+      "tags": [
+        "$1 Starts",
+        "Vintage",
+        "Sudden Death",
+        "Pokémon Singles + Slabs",
+        "Pokémon Cards"
+      ],
+      "viewers": 493,
+      "viewersUpdatedAt": "2026-12-11T05:56:10.784Z",
+      "lastSeenAt": "2026-12-11T05:56:10.784Z",
+      "lastUpdatedAt": "2026-12-11T05:56:10.784Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:10.784Z",
+      "id": "giveaway:86d4f85a-0038-45d8-b0b9-19c8d022ad43:TGlzdGluZ05vZGU6Mjc0MTMwODY5OQ==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTMwODY5OQ==",
+      "status": "active",
+      "active": true,
+      "category": "bag",
+      "buyerAppreciation": true,
+      "prize": "z FREE BOOSTER BOX! z",
+      "prizeItems": [
+        "z FREE BOOSTER BOX! z"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:10.784Z",
+      "endedAt": null
+    },
+    "giveaway:aa38cb0d-112d-41ee-8eff-b784b9f44d86:TGlzdGluZ05vZGU6Mjc0MTMwNjI4MA==": {
+      "showId": "aa38cb0d-112d-41ee-8eff-b784b9f44d86",
+      "url": "https://www.whatnot.com/live/aa38cb0d-112d-41ee-8eff-b784b9f44d86",
+      "seller": "kayspokeshop",
+      "showTitle": "🦋$1 Starts RTYH 30th Celebration w/ Kiara 🦋",
+      "showStartTime": 1796968307370,
+      "tags": [
+        "$1 Starts",
+        "Pokémon",
+        "Rip Till You Hit",
+        "Pokémon Cards"
+      ],
+      "viewers": 58,
+      "viewersUpdatedAt": "2026-12-11T05:56:11.023Z",
+      "lastSeenAt": "2026-12-11T05:56:11.023Z",
+      "lastUpdatedAt": "2026-12-11T05:56:11.023Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:11.023Z",
+      "id": "giveaway:aa38cb0d-112d-41ee-8eff-b784b9f44d86:TGlzdGluZ05vZGU6Mjc0MTMwNjI4MA==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTMwNjI4MA==",
+      "status": "active",
+      "active": true,
+      "category": "other",
+      "buyerAppreciation": false,
+      "prize": "FREE PACK GEM 6",
+      "prizeItems": [
+        "FREE PACK GEM 6"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:11.023Z",
+      "endedAt": null
+    },
+    "giveaway:2762cc33-5613-4a0e-948b-8506ec3857e7:TGlzdGluZ05vZGU6Mjc0MTE4MjQ5NQ==": {
+      "showId": "2762cc33-5613-4a0e-948b-8506ec3857e7",
+      "url": "https://www.whatnot.com/live/2762cc33-5613-4a0e-948b-8506ec3857e7",
+      "seller": "fluffcardhouse",
+      "showTitle": "🫡$1 START RTYH 30TH CELEBRATION W/DEVON🫡",
+      "showStartTime": 1796965667184,
+      "tags": [
+        "Pokémon",
+        "$1 Starts",
+        "Rip Till You Hit",
+        "Pokémon Cards"
+      ],
+      "viewers": 373,
+      "viewersUpdatedAt": "2026-12-11T05:56:11.299Z",
+      "lastSeenAt": "2026-12-11T05:56:11.299Z",
+      "lastUpdatedAt": "2026-12-11T05:56:11.299Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:11.299Z",
+      "id": "giveaway:2762cc33-5613-4a0e-948b-8506ec3857e7:TGlzdGluZ05vZGU6Mjc0MTE4MjQ5NQ==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTE4MjQ5NQ==",
+      "status": "active",
+      "active": true,
+      "category": "other",
+      "buyerAppreciation": false,
+      "prize": "Free pack",
+      "prizeItems": [
+        "Free pack"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:11.299Z",
+      "endedAt": null
+    },
+    "giveaway:7f290d5f-083e-4498-a5bd-680bf537beac:TGlzdGluZ05vZGU6Mjc0MDgwMjQ3Mw==": {
+      "showId": "7f290d5f-083e-4498-a5bd-680bf537beac",
+      "url": "https://www.whatnot.com/live/7f290d5f-083e-4498-a5bd-680bf537beac",
+      "seller": "pullchemy",
+      "showTitle": "🏆MASSIVE EVO SKIES EXTRAVABANGZAAAA 🏆",
+      "showStartTime": 1796959852229,
+      "tags": [
+        "$1 Starts",
+        "Pokemon 30th",
+        "Pokemon 151",
+        "Pokémon Cards"
+      ],
+      "viewers": 124,
+      "viewersUpdatedAt": "2026-12-11T05:56:12.202Z",
+      "lastSeenAt": "2026-12-11T05:56:12.202Z",
+      "lastUpdatedAt": "2026-12-11T05:56:12.202Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:12.202Z",
+      "id": "giveaway:7f290d5f-083e-4498-a5bd-680bf537beac:TGlzdGluZ05vZGU6Mjc0MDgwMjQ3Mw==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDgwMjQ3Mw==",
+      "status": "active",
+      "active": true,
+      "category": "giftcard",
+      "buyerAppreciation": false,
+      "prize": "$10 Whatnot Gift Card",
+      "prizeItems": [
+        "$10 Whatnot Gift Card"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:12.202Z",
+      "endedAt": null
+    },
+    "giveaway:57c96c08-3c79-4324-a3cb-03735dcea619:TGlzdGluZ05vZGU6Mjc0MTE1NTU2NQ==": {
+      "showId": "57c96c08-3c79-4324-a3cb-03735dcea619",
+      "url": "https://www.whatnot.com/live/57c96c08-3c79-4324-a3cb-03735dcea619",
+      "seller": "pokebeachtcg",
+      "showTitle": "💎GUARANTEED HEAVY FOSSIL PACKS + FELT HAT + TEAM UP PACK ETC- GIVVYS EVERY 5 MINS💎",
+      "showStartTime": 1796952306711,
+      "tags": [
+        "Pokémon",
+        "Grails",
+        "Raw Cards",
+        "Pokémon Cards"
+      ],
+      "viewers": 172,
+      "viewersUpdatedAt": "2026-12-11T05:56:12.520Z",
+      "lastSeenAt": "2026-12-11T05:56:12.520Z",
+      "lastUpdatedAt": "2026-12-11T05:56:12.520Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:12.520Z",
+      "id": "giveaway:57c96c08-3c79-4324-a3cb-03735dcea619:TGlzdGluZ05vZGU6Mjc0MTE1NTU2NQ==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTE1NTU2NQ==",
+      "status": "active",
+      "active": true,
+      "category": "giftcard",
+      "buyerAppreciation": false,
+      "prize": "$10 Whatnot Gift Card",
+      "prizeItems": [
+        "$10 Whatnot Gift Card"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:12.520Z",
+      "endedAt": null
+    },
+    "giveaway:57c96c08-3c79-4324-a3cb-03735dcea619:TGlzdGluZ05vZGU6Mjc0MDczNTcyNA==": {
+      "showId": "57c96c08-3c79-4324-a3cb-03735dcea619",
+      "url": "https://www.whatnot.com/live/57c96c08-3c79-4324-a3cb-03735dcea619",
+      "seller": "pokebeachtcg",
+      "showTitle": "💎GUARANTEED HEAVY FOSSIL PACKS + FELT HAT + TEAM UP PACK ETC- GIVVYS EVERY 5 MINS💎",
+      "showStartTime": 1796952306711,
+      "tags": [
+        "Pokémon",
+        "Grails",
+        "Raw Cards",
+        "Pokémon Cards"
+      ],
+      "viewers": 172,
+      "viewersUpdatedAt": "2026-12-11T05:56:12.520Z",
+      "lastSeenAt": "2026-12-11T05:56:12.520Z",
+      "lastUpdatedAt": "2026-12-11T05:56:12.520Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:12.520Z",
+      "id": "giveaway:57c96c08-3c79-4324-a3cb-03735dcea619:TGlzdGluZ05vZGU6Mjc0MDczNTcyNA==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDczNTcyNA==",
+      "status": "active",
+      "active": true,
+      "category": "pokemon",
+      "buyerAppreciation": false,
+      "prize": "30TH CELEBRATION BOOSTER PACK",
+      "prizeItems": [
+        "30TH CELEBRATION BOOSTER PACK"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:12.520Z",
+      "endedAt": null
+    },
+    "giveaway:57c96c08-3c79-4324-a3cb-03735dcea619:TGlzdGluZ05vZGU6Mjc0MDM2Nzc5NA==": {
+      "showId": "57c96c08-3c79-4324-a3cb-03735dcea619",
+      "url": "https://www.whatnot.com/live/57c96c08-3c79-4324-a3cb-03735dcea619",
+      "seller": "pokebeachtcg",
+      "showTitle": "💎GUARANTEED HEAVY FOSSIL PACKS + FELT HAT + TEAM UP PACK ETC- GIVVYS EVERY 5 MINS💎",
+      "showStartTime": 1796952306711,
+      "tags": [
+        "Pokémon",
+        "Grails",
+        "Raw Cards",
+        "Pokémon Cards"
+      ],
+      "viewers": 172,
+      "viewersUpdatedAt": "2026-12-11T05:56:12.520Z",
+      "lastSeenAt": "2026-12-11T05:56:12.520Z",
+      "lastUpdatedAt": "2026-12-11T05:56:12.520Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:12.520Z",
+      "id": "giveaway:57c96c08-3c79-4324-a3cb-03735dcea619:TGlzdGluZ05vZGU6Mjc0MDM2Nzc5NA==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDM2Nzc5NA==",
+      "status": "active",
+      "active": true,
+      "category": "pokemon",
+      "buyerAppreciation": false,
+      "prize": "30TH CELEBRATION ELITE TRAINER BOX",
+      "prizeItems": [
+        "30TH CELEBRATION ELITE TRAINER BOX"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:12.520Z",
+      "endedAt": null
+    },
+    "giveaway:57c96c08-3c79-4324-a3cb-03735dcea619:TGlzdGluZ05vZGU6Mjc0MTE0NDI4Mg==": {
+      "showId": "57c96c08-3c79-4324-a3cb-03735dcea619",
+      "url": "https://www.whatnot.com/live/57c96c08-3c79-4324-a3cb-03735dcea619",
+      "seller": "pokebeachtcg",
+      "showTitle": "💎GUARANTEED HEAVY FOSSIL PACKS + FELT HAT + TEAM UP PACK ETC- GIVVYS EVERY 5 MINS💎",
+      "showStartTime": 1796952306711,
+      "tags": [
+        "Pokémon",
+        "Grails",
+        "Raw Cards",
+        "Pokémon Cards"
+      ],
+      "viewers": 172,
+      "viewersUpdatedAt": "2026-12-11T05:56:12.520Z",
+      "lastSeenAt": "2026-12-11T05:56:12.520Z",
+      "lastUpdatedAt": "2026-12-11T05:56:12.520Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:12.520Z",
+      "id": "giveaway:57c96c08-3c79-4324-a3cb-03735dcea619:TGlzdGluZ05vZGU6Mjc0MTE0NDI4Mg==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTE0NDI4Mg==",
+      "status": "active",
+      "active": true,
+      "category": "other",
+      "buyerAppreciation": false,
+      "prize": "DELTA REIGN PACK",
+      "prizeItems": [
+        "DELTA REIGN PACK"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:12.520Z",
+      "endedAt": null
+    },
+    "giveaway:d5abaa17-2490-48f2-b3c6-4c4079678cfa:TGlzdGluZ05vZGU6MjcyNDE2NDk3NA==": {
+      "showId": "d5abaa17-2490-48f2-b3c6-4c4079678cfa",
+      "url": "https://www.whatnot.com/live/d5abaa17-2490-48f2-b3c6-4c4079678cfa",
+      "seller": "fastbreaktradingnyc",
+      "showTitle": "[2] GRAIL SINGLE SURPRISE‼️",
+      "showStartTime": 1796953791305,
+      "tags": [
+        "$1 Starts",
+        "Sudden Death",
+        "Pokémon",
+        "Pokémon Cards"
+      ],
+      "viewers": 181,
+      "viewersUpdatedAt": "2026-12-11T05:56:12.813Z",
+      "lastSeenAt": "2026-12-11T05:56:12.813Z",
+      "lastUpdatedAt": "2026-12-11T05:56:12.813Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:12.813Z",
+      "id": "giveaway:d5abaa17-2490-48f2-b3c6-4c4079678cfa:TGlzdGluZ05vZGU6MjcyNDE2NDk3NA==",
+      "giveawayId": "TGlzdGluZ05vZGU6MjcyNDE2NDk3NA==",
+      "status": "active",
+      "active": true,
+      "category": "other",
+      "buyerAppreciation": false,
+      "prize": "FREE 30TH CELEBRATION PACK‼️BOOKMARK ALL SHOWS‼️",
+      "prizeItems": [
+        "FREE 30TH CELEBRATION PACK‼️BOOKMARK ALL SHOWS‼️"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:12.813Z",
+      "endedAt": null
+    },
+    "giveaway:d5abaa17-2490-48f2-b3c6-4c4079678cfa:TGlzdGluZ05vZGU6MjcyNTQzMTkwOA==": {
+      "showId": "d5abaa17-2490-48f2-b3c6-4c4079678cfa",
+      "url": "https://www.whatnot.com/live/d5abaa17-2490-48f2-b3c6-4c4079678cfa",
+      "seller": "fastbreaktradingnyc",
+      "showTitle": "[2] GRAIL SINGLE SURPRISE‼️",
+      "showStartTime": 1796953791305,
+      "tags": [
+        "$1 Starts",
+        "Sudden Death",
+        "Pokémon",
+        "Pokémon Cards"
+      ],
+      "viewers": 181,
+      "viewersUpdatedAt": "2026-12-11T05:56:12.813Z",
+      "lastSeenAt": "2026-12-11T05:56:12.813Z",
+      "lastUpdatedAt": "2026-12-11T05:56:12.813Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:12.813Z",
+      "id": "giveaway:d5abaa17-2490-48f2-b3c6-4c4079678cfa:TGlzdGluZ05vZGU6MjcyNTQzMTkwOA==",
+      "giveawayId": "TGlzdGluZ05vZGU6MjcyNTQzMTkwOA==",
+      "status": "active",
+      "active": true,
+      "category": "other",
+      "buyerAppreciation": false,
+      "prize": "Free First Partner 30th Celebration Box‼️ BOOKMARK ALL SHOWS‼️",
+      "prizeItems": [
+        "Free First Partner 30th Celebration Box‼️ BOOKMARK ALL SHOWS‼️"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:12.813Z",
+      "endedAt": null
+    },
+    "giveaway:2bcdf346-3497-4846-a677-bccf5c2af6d3:TGlzdGluZ05vZGU6MjczOTMwMDcwNA==": {
+      "showId": "2bcdf346-3497-4846-a677-bccf5c2af6d3",
+      "url": "https://www.whatnot.com/live/2bcdf346-3497-4846-a677-bccf5c2af6d3",
+      "seller": "tcgevolutions",
+      "showTitle": "🥳Rip Till You Hit 🍾 W/ Chef",
+      "showStartTime": 1796940039235,
+      "tags": [
+        "Vintage",
+        "Pokémon",
+        "Rip Till You Hit",
+        "Pokémon Cards"
+      ],
+      "viewers": 69,
+      "viewersUpdatedAt": "2026-12-11T05:56:13.127Z",
+      "lastSeenAt": "2026-12-11T05:56:13.127Z",
+      "lastUpdatedAt": "2026-12-11T05:56:13.127Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:13.127Z",
+      "id": "giveaway:2bcdf346-3497-4846-a677-bccf5c2af6d3:TGlzdGluZ05vZGU6MjczOTMwMDcwNA==",
+      "giveawayId": "TGlzdGluZ05vZGU6MjczOTMwMDcwNA==",
+      "status": "active",
+      "active": true,
+      "category": "pokemon",
+      "buyerAppreciation": false,
+      "prize": "A Random Korean or Chinese Booster Pack",
+      "prizeItems": [
+        "A Random Korean or Chinese Booster Pack"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:13.127Z",
+      "endedAt": null
+    },
+    "giveaway:cc6b6637-d310-4696-b9af-01c436da9467:TGlzdGluZ05vZGU6MjczNDc0NTY0OA==": {
+      "showId": "cc6b6637-d310-4696-b9af-01c436da9467",
+      "url": "https://www.whatnot.com/live/cc6b6637-d310-4696-b9af-01c436da9467",
+      "seller": "traders_shop",
+      "showTitle": "$1 START RIP TILL YOU HIT 30TH 🔥FREE PACKS🔥",
+      "showStartTime": 1796856148612,
+      "tags": [
+        "$1 Starts",
+        "Pokemon 30th",
+        "Pokémon Cards"
+      ],
+      "viewers": 111,
+      "viewersUpdatedAt": "2026-12-11T05:56:13.622Z",
+      "lastSeenAt": "2026-12-11T05:56:13.622Z",
+      "lastUpdatedAt": "2026-12-11T05:56:13.622Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:13.622Z",
+      "id": "giveaway:cc6b6637-d310-4696-b9af-01c436da9467:TGlzdGluZ05vZGU6MjczNDc0NTY0OA==",
+      "giveawayId": "TGlzdGluZ05vZGU6MjczNDc0NTY0OA==",
+      "status": "active",
+      "active": true,
+      "category": "other",
+      "buyerAppreciation": false,
+      "prize": "Random Pack",
+      "prizeItems": [
+        "Random Pack"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:13.622Z",
+      "endedAt": null
+    },
+    "giveaway:43c1f7b9-95b3-44ba-a070-4d918d311d28:TGlzdGluZ05vZGU6Mjc0MDM0NzU2NA==": {
+      "showId": "43c1f7b9-95b3-44ba-a070-4d918d311d28",
+      "url": "https://www.whatnot.com/live/43c1f7b9-95b3-44ba-a070-4d918d311d28",
+      "seller": "avantwood",
+      "showTitle": "THE LUXURY VAULT IS OPEN 🔥 WATCHES, WALLETS & MORE 🔥 $1 STARTS",
+      "showStartTime": 1796955852735,
+      "tags": [
+        "$1 Starts",
+        "Luxury",
+        "Handcrafted",
+        "Everyday Electronics"
+      ],
+      "viewers": 206,
+      "viewersUpdatedAt": "2026-12-11T05:56:14.234Z",
+      "lastSeenAt": "2026-12-11T05:56:14.234Z",
+      "lastUpdatedAt": "2026-12-11T05:56:14.234Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:14.234Z",
+      "id": "giveaway:43c1f7b9-95b3-44ba-a070-4d918d311d28:TGlzdGluZ05vZGU6Mjc0MDM0NzU2NA==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDM0NzU2NA==",
+      "status": "active",
+      "active": true,
+      "category": "other",
+      "buyerAppreciation": false,
+      "prize": "$135 LUXURY WALLET GIVEAWAY",
+      "prizeItems": [
+        "$135 LUXURY WALLET GIVEAWAY"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:14.234Z",
+      "endedAt": null
+    },
+    "giveaway:10f1f77a-bb9d-45fb-b68c-25084f5ab0b1:TGlzdGluZ05vZGU6MjczOTcxMTg1MQ==": {
+      "showId": "10f1f77a-bb9d-45fb-b68c-25084f5ab0b1",
+      "url": "https://www.whatnot.com/live/10f1f77a-bb9d-45fb-b68c-25084f5ab0b1",
+      "seller": "pokeynpulls",
+      "showTitle": "1,000+ rapid fire singles 👨🏼‍🤝‍👨🏿🦭 3 free packs & more 😱🕴🏼",
+      "showStartTime": 1796945694527,
+      "tags": [
+        "$1 Starts",
+        "Sudden Death",
+        "Pokémon",
+        "Pokémon Cards"
+      ],
+      "viewers": 214,
+      "viewersUpdatedAt": "2026-12-11T05:56:14.521Z",
+      "lastSeenAt": "2026-12-11T05:56:14.521Z",
+      "lastUpdatedAt": "2026-12-11T05:56:14.521Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:14.521Z",
+      "id": "giveaway:10f1f77a-bb9d-45fb-b68c-25084f5ab0b1:TGlzdGluZ05vZGU6MjczOTcxMTg1MQ==",
+      "giveawayId": "TGlzdGluZ05vZGU6MjczOTcxMTg1MQ==",
+      "status": "active",
+      "active": true,
+      "category": "giftcard",
+      "buyerAppreciation": false,
+      "prize": "$5 Whatnot Gift Card",
+      "prizeItems": [
+        "$5 Whatnot Gift Card"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:14.521Z",
+      "endedAt": null
+    },
+    "giveaway:10f1f77a-bb9d-45fb-b68c-25084f5ab0b1:TGlzdGluZ05vZGU6MjczOTcxMzE2Ng==": {
+      "showId": "10f1f77a-bb9d-45fb-b68c-25084f5ab0b1",
+      "url": "https://www.whatnot.com/live/10f1f77a-bb9d-45fb-b68c-25084f5ab0b1",
+      "seller": "pokeynpulls",
+      "showTitle": "1,000+ rapid fire singles 👨🏼‍🤝‍👨🏿🦭 3 free packs & more 😱🕴🏼",
+      "showStartTime": 1796945694527,
+      "tags": [
+        "$1 Starts",
+        "Sudden Death",
+        "Pokémon",
+        "Pokémon Cards"
+      ],
+      "viewers": 214,
+      "viewersUpdatedAt": "2026-12-11T05:56:14.521Z",
+      "lastSeenAt": "2026-12-11T05:56:14.521Z",
+      "lastUpdatedAt": "2026-12-11T05:56:14.521Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:14.521Z",
+      "id": "giveaway:10f1f77a-bb9d-45fb-b68c-25084f5ab0b1:TGlzdGluZ05vZGU6MjczOTcxMzE2Ng==",
+      "giveawayId": "TGlzdGluZ05vZGU6MjczOTcxMzE2Ng==",
+      "status": "active",
+      "active": true,
+      "category": "pokemon",
+      "buyerAppreciation": false,
+      "prize": "3x Booster Packs",
+      "prizeItems": [
+        "3x Booster Packs"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:14.521Z",
+      "endedAt": null
+    },
+    "giveaway:fd653cf5-8e17-42ab-bee9-e6ca2ae0578f:TGlzdGluZ05vZGU6Mjc0MDUzMTIyMA==": {
+      "showId": "fd653cf5-8e17-42ab-bee9-e6ca2ae0578f",
+      "url": "https://www.whatnot.com/live/fd653cf5-8e17-42ab-bee9-e6ca2ae0578f",
+      "seller": "sopheeon",
+      "showTitle": "$1 STARTS FIRE SINGLES TONITE ONLY 🔥",
+      "showStartTime": 1796956211208,
+      "tags": [
+        "Pokémon",
+        "Sudden Death",
+        "$1 Starts",
+        "Pokémon Cards"
+      ],
+      "viewers": 207,
+      "viewersUpdatedAt": "2026-12-11T05:56:14.809Z",
+      "lastSeenAt": "2026-12-11T05:56:14.809Z",
+      "lastUpdatedAt": "2026-12-11T05:56:14.809Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:14.809Z",
+      "id": "giveaway:fd653cf5-8e17-42ab-bee9-e6ca2ae0578f:TGlzdGluZ05vZGU6Mjc0MDUzMTIyMA==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDUzMTIyMA==",
+      "status": "active",
+      "active": true,
+      "category": "other",
+      "buyerAppreciation": false,
+      "prize": "FREE PACK GIVEY!!",
+      "prizeItems": [
+        "FREE PACK GIVEY!!"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:14.809Z",
+      "endedAt": null
+    },
+    "giveaway:fd653cf5-8e17-42ab-bee9-e6ca2ae0578f:TGlzdGluZ05vZGU6Mjc0MDUzNDQ2OQ==": {
+      "showId": "fd653cf5-8e17-42ab-bee9-e6ca2ae0578f",
+      "url": "https://www.whatnot.com/live/fd653cf5-8e17-42ab-bee9-e6ca2ae0578f",
+      "seller": "sopheeon",
+      "showTitle": "$1 STARTS FIRE SINGLES TONITE ONLY 🔥",
+      "showStartTime": 1796956211208,
+      "tags": [
+        "Pokémon",
+        "Sudden Death",
+        "$1 Starts",
+        "Pokémon Cards"
+      ],
+      "viewers": 207,
+      "viewersUpdatedAt": "2026-12-11T05:56:14.809Z",
+      "lastSeenAt": "2026-12-11T05:56:14.809Z",
+      "lastUpdatedAt": "2026-12-11T05:56:14.809Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:14.809Z",
+      "id": "giveaway:fd653cf5-8e17-42ab-bee9-e6ca2ae0578f:TGlzdGluZ05vZGU6Mjc0MDUzNDQ2OQ==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDUzNDQ2OQ==",
+      "status": "active",
+      "active": true,
+      "category": "other",
+      "buyerAppreciation": false,
+      "prize": "MASSIVE POKE SINGLE GIVEY",
+      "prizeItems": [
+        "MASSIVE POKE SINGLE GIVEY"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:14.809Z",
+      "endedAt": null
+    },
+    "giveaway:5a2eef66-ca68-419e-b69c-d5871e4dcae0:TGlzdGluZ05vZGU6Mjc0MDYzMDI2OQ==": {
+      "showId": "5a2eef66-ca68-419e-b69c-d5871e4dcae0",
+      "url": "https://www.whatnot.com/live/5a2eef66-ca68-419e-b69c-d5871e4dcae0",
+      "seller": "bleachertcg",
+      "showTitle": "🌟 GOLD Graded SLABS 🌟 + 108 PACKS (ASCENDED HEROES + MEGA + DELTA) CHARACTER BREAK W/ ADAM 🌟",
+      "showStartTime": 1796957192223,
+      "tags": [
+        "Pokémon",
+        "Ascended Heroes",
+        "Slabs",
+        "Pokémon Cards"
+      ],
+      "viewers": 91,
+      "viewersUpdatedAt": "2026-12-11T05:56:15.357Z",
+      "lastSeenAt": "2026-12-11T05:56:15.357Z",
+      "lastUpdatedAt": "2026-12-11T05:56:15.357Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:15.357Z",
+      "id": "giveaway:5a2eef66-ca68-419e-b69c-d5871e4dcae0:TGlzdGluZ05vZGU6Mjc0MDYzMDI2OQ==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDYzMDI2OQ==",
+      "status": "active",
+      "active": true,
+      "category": "giftcard",
+      "buyerAppreciation": false,
+      "prize": "$5 Whatnot Gift Card",
+      "prizeItems": [
+        "$5 Whatnot Gift Card"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:15.357Z",
+      "endedAt": null
+    },
+    "giveaway:5a2eef66-ca68-419e-b69c-d5871e4dcae0:TGlzdGluZ05vZGU6Mjc0MDY0NjIyNA==": {
+      "showId": "5a2eef66-ca68-419e-b69c-d5871e4dcae0",
+      "url": "https://www.whatnot.com/live/5a2eef66-ca68-419e-b69c-d5871e4dcae0",
+      "seller": "bleachertcg",
+      "showTitle": "🌟 GOLD Graded SLABS 🌟 + 108 PACKS (ASCENDED HEROES + MEGA + DELTA) CHARACTER BREAK W/ ADAM 🌟",
+      "showStartTime": 1796957192223,
+      "tags": [
+        "Pokémon",
+        "Ascended Heroes",
+        "Slabs",
+        "Pokémon Cards"
+      ],
+      "viewers": 91,
+      "viewersUpdatedAt": "2026-12-11T05:56:15.357Z",
+      "lastSeenAt": "2026-12-11T05:56:15.357Z",
+      "lastUpdatedAt": "2026-12-11T05:56:15.357Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:15.357Z",
+      "id": "giveaway:5a2eef66-ca68-419e-b69c-d5871e4dcae0:TGlzdGluZ05vZGU6Mjc0MDY0NjIyNA==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDY0NjIyNA==",
+      "status": "active",
+      "active": true,
+      "category": "bag",
+      "buyerAppreciation": true,
+      "prize": "Buyers GIVVY",
+      "prizeItems": [
+        "Buyers GIVVY"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:15.357Z",
+      "endedAt": null
+    },
+    "giveaway:f302af47-5fd1-48a3-b02d-442c85b772f9:TGlzdGluZ05vZGU6Mjc0MDc3NTE0MQ==": {
+      "showId": "f302af47-5fd1-48a3-b02d-442c85b772f9",
+      "url": "https://www.whatnot.com/live/f302af47-5fd1-48a3-b02d-442c85b772f9",
+      "seller": "fluffcardhouse_intl",
+      "showTitle": "$1 START RTYH CHINESE GEM 7 W/MATT",
+      "showStartTime": 1796958899649,
+      "tags": [
+        "Pokémon",
+        "$1 Starts",
+        "Rip Till You Hit",
+        "Pokémon Cards"
+      ],
+      "viewers": 109,
+      "viewersUpdatedAt": "2026-12-11T05:56:15.572Z",
+      "lastSeenAt": "2026-12-11T05:56:15.572Z",
+      "lastUpdatedAt": "2026-12-11T05:56:15.572Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:15.572Z",
+      "id": "giveaway:f302af47-5fd1-48a3-b02d-442c85b772f9:TGlzdGluZ05vZGU6Mjc0MDc3NTE0MQ==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDc3NTE0MQ==",
+      "status": "active",
+      "active": true,
+      "category": "other",
+      "buyerAppreciation": false,
+      "prize": "Free pack",
+      "prizeItems": [
+        "Free pack"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:15.572Z",
+      "endedAt": null
+    },
+    "giveaway:3ebaaf3e-7003-4247-a673-711ce0d96620:TGlzdGluZ05vZGU6Mjc0MDY0NzEyOQ==": {
+      "showId": "3ebaaf3e-7003-4247-a673-711ce0d96620",
+      "url": "https://www.whatnot.com/live/3ebaaf3e-7003-4247-a673-711ce0d96620",
+      "seller": "ziptcg",
+      "showTitle": "🔥$1 SUPRISE SET🧨 UPC's‼️BIGGEST SHOW YET‼️",
+      "showStartTime": 1796957628329,
+      "tags": [
+        "Pokemon 30th",
+        "$1 Starts",
+        "Sudden Death",
+        "Pokémon Cards"
+      ],
+      "viewers": 50,
+      "viewersUpdatedAt": "2026-12-11T05:56:16.442Z",
+      "lastSeenAt": "2026-12-11T05:56:16.442Z",
+      "lastUpdatedAt": "2026-12-11T05:56:16.442Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:16.442Z",
+      "id": "giveaway:3ebaaf3e-7003-4247-a673-711ce0d96620:TGlzdGluZ05vZGU6Mjc0MDY0NzEyOQ==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDY0NzEyOQ==",
+      "status": "active",
+      "active": true,
+      "category": "pokemon",
+      "buyerAppreciation": false,
+      "prize": "FREE POKEMON PACK RANDOM",
+      "prizeItems": [
+        "FREE POKEMON PACK RANDOM"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:16.442Z",
+      "endedAt": null
+    },
+    "giveaway:3ebaaf3e-7003-4247-a673-711ce0d96620:TGlzdGluZ05vZGU6Mjc0MDY1MTA4OQ==": {
+      "showId": "3ebaaf3e-7003-4247-a673-711ce0d96620",
+      "url": "https://www.whatnot.com/live/3ebaaf3e-7003-4247-a673-711ce0d96620",
+      "seller": "ziptcg",
+      "showTitle": "🔥$1 SUPRISE SET🧨 UPC's‼️BIGGEST SHOW YET‼️",
+      "showStartTime": 1796957628329,
+      "tags": [
+        "Pokemon 30th",
+        "$1 Starts",
+        "Sudden Death",
+        "Pokémon Cards"
+      ],
+      "viewers": 50,
+      "viewersUpdatedAt": "2026-12-11T05:56:16.442Z",
+      "lastSeenAt": "2026-12-11T05:56:16.442Z",
+      "lastUpdatedAt": "2026-12-11T05:56:16.442Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:16.442Z",
+      "id": "giveaway:3ebaaf3e-7003-4247-a673-711ce0d96620:TGlzdGluZ05vZGU6Mjc0MDY1MTA4OQ==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDY1MTA4OQ==",
+      "status": "active",
+      "active": true,
+      "category": "bag",
+      "buyerAppreciation": true,
+      "prize": "FREE POKEMON SLAB",
+      "prizeItems": [
+        "FREE POKEMON SLAB"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:16.442Z",
+      "endedAt": null
+    },
+    "giveaway:3584b0b9-1fba-4f1a-8769-536e6ae4ac3f:TGlzdGluZ05vZGU6MjczOTg3MTA0MQ==": {
+      "showId": "3584b0b9-1fba-4f1a-8769-536e6ae4ac3f",
+      "url": "https://www.whatnot.com/live/3584b0b9-1fba-4f1a-8769-536e6ae4ac3f",
+      "seller": "prismpokeshop",
+      "showTitle": "🌎AROUND THE WORLD RTYH w/ Major GIVVYS🌎",
+      "showStartTime": 1796952985074,
+      "tags": [
+        "$1 Starts",
+        "Rip Till You Hit",
+        "Pokémon Cards"
+      ],
+      "viewers": 221,
+      "viewersUpdatedAt": "2026-12-11T05:56:16.935Z",
+      "lastSeenAt": "2026-12-11T05:56:16.935Z",
+      "lastUpdatedAt": "2026-12-11T05:56:16.935Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:16.935Z",
+      "id": "giveaway:3584b0b9-1fba-4f1a-8769-536e6ae4ac3f:TGlzdGluZ05vZGU6MjczOTg3MTA0MQ==",
+      "giveawayId": "TGlzdGluZ05vZGU6MjczOTg3MTA0MQ==",
+      "status": "active",
+      "active": true,
+      "category": "pokemon",
+      "buyerAppreciation": false,
+      "prize": "Pitch Black Booster Pack",
+      "prizeItems": [
+        "Pitch Black Booster Pack"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:16.935Z",
+      "endedAt": null
+    },
+    "giveaway:c6f2b62e-a1ef-45f6-8832-1935bd0c4497:TGlzdGluZ05vZGU6MjczNTE4Nzc0NQ==": {
+      "showId": "c6f2b62e-a1ef-45f6-8832-1935bd0c4497",
+      "url": "https://www.whatnot.com/live/c6f2b62e-a1ef-45f6-8832-1935bd0c4497",
+      "seller": "antipokemonpokemonclub",
+      "showTitle": "💎 MASSIVE SLAB SHOW!! 4 CASE HITS!! BUBBLE MEW CHARIZARDS SYLVEON 💎",
+      "showStartTime": 1796968081021,
+      "tags": [
+        "Slabs",
+        "Pokémon",
+        "Graded Cards",
+        "Pokémon Cards"
+      ],
+      "viewers": 100,
+      "viewersUpdatedAt": "2026-12-11T05:56:17.183Z",
+      "lastSeenAt": "2026-12-11T05:56:17.183Z",
+      "lastUpdatedAt": "2026-12-11T05:56:17.183Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:17.183Z",
+      "id": "giveaway:c6f2b62e-a1ef-45f6-8832-1935bd0c4497:TGlzdGluZ05vZGU6MjczNTE4Nzc0NQ==",
+      "giveawayId": "TGlzdGluZ05vZGU6MjczNTE4Nzc0NQ==",
+      "status": "active",
+      "active": true,
+      "category": "giftcard",
+      "buyerAppreciation": false,
+      "prize": "$5 Whatnot Gift Card",
+      "prizeItems": [
+        "$5 Whatnot Gift Card"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:17.183Z",
+      "endedAt": null
+    },
+    "giveaway:c6f2b62e-a1ef-45f6-8832-1935bd0c4497:TGlzdGluZ05vZGU6Mjc0MDY0NDk5NQ==": {
+      "showId": "c6f2b62e-a1ef-45f6-8832-1935bd0c4497",
+      "url": "https://www.whatnot.com/live/c6f2b62e-a1ef-45f6-8832-1935bd0c4497",
+      "seller": "antipokemonpokemonclub",
+      "showTitle": "💎 MASSIVE SLAB SHOW!! 4 CASE HITS!! BUBBLE MEW CHARIZARDS SYLVEON 💎",
+      "showStartTime": 1796968081021,
+      "tags": [
+        "Slabs",
+        "Pokémon",
+        "Graded Cards",
+        "Pokémon Cards"
+      ],
+      "viewers": 100,
+      "viewersUpdatedAt": "2026-12-11T05:56:17.183Z",
+      "lastSeenAt": "2026-12-11T05:56:17.183Z",
+      "lastUpdatedAt": "2026-12-11T05:56:17.183Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:17.183Z",
+      "id": "giveaway:c6f2b62e-a1ef-45f6-8832-1935bd0c4497:TGlzdGluZ05vZGU6Mjc0MDY0NDk5NQ==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDY0NDk5NQ==",
+      "status": "active",
+      "active": true,
+      "category": "giftcard",
+      "buyerAppreciation": false,
+      "prize": "$5 Whatnot Gift Card",
+      "prizeItems": [
+        "$5 Whatnot Gift Card"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:17.183Z",
+      "endedAt": null
+    },
+    "giveaway:3a9a0e0c-c9ee-4674-9c39-29202e7a0862:TGlzdGluZ05vZGU6Mjc0MDAyOTUyNg==": {
+      "showId": "3a9a0e0c-c9ee-4674-9c39-29202e7a0862",
+      "url": "https://www.whatnot.com/live/3a9a0e0c-c9ee-4674-9c39-29202e7a0862",
+      "seller": "fitslasneakers",
+      "showTitle": "🔥 $1 STREETWEAR SUDDEN DEATH + WHATNOT GIFT CARD GIVYS 🎁",
+      "showStartTime": 1796961610750,
+      "tags": [
+        "$1 Starts",
+        "Sudden Death",
+        "Streetwear"
+      ],
+      "viewers": 124,
+      "viewersUpdatedAt": "2026-12-11T05:56:17.454Z",
+      "lastSeenAt": "2026-12-11T05:56:17.454Z",
+      "lastUpdatedAt": "2026-12-11T05:56:17.454Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:17.454Z",
+      "id": "giveaway:3a9a0e0c-c9ee-4674-9c39-29202e7a0862:TGlzdGluZ05vZGU6Mjc0MDAyOTUyNg==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDAyOTUyNg==",
+      "status": "active",
+      "active": true,
+      "category": "giftcard",
+      "buyerAppreciation": false,
+      "prize": "$5 Whatnot Gift Card",
+      "prizeItems": [
+        "$5 Whatnot Gift Card"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:17.454Z",
+      "endedAt": null
+    },
+    "giveaway:3a9a0e0c-c9ee-4674-9c39-29202e7a0862:TGlzdGluZ05vZGU6Mjc0MDc4MzM1OQ==": {
+      "showId": "3a9a0e0c-c9ee-4674-9c39-29202e7a0862",
+      "url": "https://www.whatnot.com/live/3a9a0e0c-c9ee-4674-9c39-29202e7a0862",
+      "seller": "fitslasneakers",
+      "showTitle": "🔥 $1 STREETWEAR SUDDEN DEATH + WHATNOT GIFT CARD GIVYS 🎁",
+      "showStartTime": 1796961610750,
+      "tags": [
+        "$1 Starts",
+        "Sudden Death",
+        "Streetwear"
+      ],
+      "viewers": 124,
+      "viewersUpdatedAt": "2026-12-11T05:56:17.454Z",
+      "lastSeenAt": "2026-12-11T05:56:17.454Z",
+      "lastUpdatedAt": "2026-12-11T05:56:17.454Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:17.454Z",
+      "id": "giveaway:3a9a0e0c-c9ee-4674-9c39-29202e7a0862:TGlzdGluZ05vZGU6Mjc0MDc4MzM1OQ==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDc4MzM1OQ==",
+      "status": "active",
+      "active": true,
+      "category": "giftcard",
+      "buyerAppreciation": false,
+      "prize": "$5 Whatnot Gift Card",
+      "prizeItems": [
+        "$5 Whatnot Gift Card"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:17.454Z",
+      "endedAt": null
+    },
+    "giveaway:3a9a0e0c-c9ee-4674-9c39-29202e7a0862:TGlzdGluZ05vZGU6Mjc0MDc4MzM3Ng==": {
+      "showId": "3a9a0e0c-c9ee-4674-9c39-29202e7a0862",
+      "url": "https://www.whatnot.com/live/3a9a0e0c-c9ee-4674-9c39-29202e7a0862",
+      "seller": "fitslasneakers",
+      "showTitle": "🔥 $1 STREETWEAR SUDDEN DEATH + WHATNOT GIFT CARD GIVYS 🎁",
+      "showStartTime": 1796961610750,
+      "tags": [
+        "$1 Starts",
+        "Sudden Death",
+        "Streetwear"
+      ],
+      "viewers": 124,
+      "viewersUpdatedAt": "2026-12-11T05:56:17.454Z",
+      "lastSeenAt": "2026-12-11T05:56:17.454Z",
+      "lastUpdatedAt": "2026-12-11T05:56:17.454Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:17.454Z",
+      "id": "giveaway:3a9a0e0c-c9ee-4674-9c39-29202e7a0862:TGlzdGluZ05vZGU6Mjc0MDc4MzM3Ng==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDc4MzM3Ng==",
+      "status": "active",
+      "active": true,
+      "category": "giftcard",
+      "buyerAppreciation": false,
+      "prize": "$25 Whatnot Gift Card",
+      "prizeItems": [
+        "$25 Whatnot Gift Card"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:17.454Z",
+      "endedAt": null
+    },
+    "giveaway:3a9a0e0c-c9ee-4674-9c39-29202e7a0862:TGlzdGluZ05vZGU6MjU3NjEwOTA3NA==": {
+      "showId": "3a9a0e0c-c9ee-4674-9c39-29202e7a0862",
+      "url": "https://www.whatnot.com/live/3a9a0e0c-c9ee-4674-9c39-29202e7a0862",
+      "seller": "fitslasneakers",
+      "showTitle": "🔥 $1 STREETWEAR SUDDEN DEATH + WHATNOT GIFT CARD GIVYS 🎁",
+      "showStartTime": 1796961610750,
+      "tags": [
+        "$1 Starts",
+        "Sudden Death",
+        "Streetwear"
+      ],
+      "viewers": 124,
+      "viewersUpdatedAt": "2026-12-11T05:56:17.454Z",
+      "lastSeenAt": "2026-12-11T05:56:17.454Z",
+      "lastUpdatedAt": "2026-12-11T05:56:17.454Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:17.454Z",
+      "id": "giveaway:3a9a0e0c-c9ee-4674-9c39-29202e7a0862:TGlzdGluZ05vZGU6MjU3NjEwOTA3NA==",
+      "giveawayId": "TGlzdGluZ05vZGU6MjU3NjEwOTA3NA==",
+      "status": "active",
+      "active": true,
+      "category": "other",
+      "buyerAppreciation": false,
+      "prize": "FITS LA CHRISTMAS AIR FRESHENER",
+      "prizeItems": [
+        "FITS LA CHRISTMAS AIR FRESHENER"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:17.454Z",
+      "endedAt": null
+    },
+    "giveaway:77914dac-6b65-4354-8baa-da911f596d16:TGlzdGluZ05vZGU6Mjc0MDcwMjQ1Nw==": {
+      "showId": "77914dac-6b65-4354-8baa-da911f596d16",
+      "url": "https://www.whatnot.com/live/77914dac-6b65-4354-8baa-da911f596d16",
+      "seller": "getitwhileitshot936",
+      "showTitle": "🔥Pack Rips,Free-giveaways,Singles,Games,Slabs & Fan Art🔥",
+      "showStartTime": 1796958105958,
+      "tags": [
+        "Pokémon",
+        "Slabs",
+        "Raw Cards",
+        "Pokémon Cards"
+      ],
+      "viewers": 24,
+      "viewersUpdatedAt": "2026-12-11T05:56:17.799Z",
+      "lastSeenAt": "2026-12-11T05:56:17.799Z",
+      "lastUpdatedAt": "2026-12-11T05:56:17.799Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:17.799Z",
+      "id": "giveaway:77914dac-6b65-4354-8baa-da911f596d16:TGlzdGluZ05vZGU6Mjc0MDcwMjQ1Nw==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDcwMjQ1Nw==",
+      "status": "active",
+      "active": true,
+      "category": "other",
+      "buyerAppreciation": false,
+      "prize": "Free giveaway",
+      "prizeItems": [
+        "Free giveaway"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:17.799Z",
+      "endedAt": null
+    },
+    "giveaway:5c217125-1b07-4161-be5c-44d250d13d66:TGlzdGluZ05vZGU6Mjc0MTAwNDEyOA==": {
+      "showId": "5c217125-1b07-4161-be5c-44d250d13d66",
+      "url": "https://www.whatnot.com/live/5c217125-1b07-4161-be5c-44d250d13d66",
+      "seller": "allamericanthrifts",
+      "showTitle": "💎30th Celebrations Character Break 💎 GIVEAWAYS ALL STREAM 🔥",
+      "showStartTime": 1796963201047,
+      "tags": [
+        "$1 Starts",
+        "Pokemon 30th",
+        "Ascended Heroes",
+        "Pokémon Cards"
+      ],
+      "viewers": 13,
+      "viewersUpdatedAt": "2026-12-11T05:56:18.133Z",
+      "lastSeenAt": "2026-12-11T05:56:18.133Z",
+      "lastUpdatedAt": "2026-12-11T05:56:18.133Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:18.133Z",
+      "id": "giveaway:5c217125-1b07-4161-be5c-44d250d13d66:TGlzdGluZ05vZGU6Mjc0MTAwNDEyOA==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTAwNDEyOA==",
+      "status": "active",
+      "active": true,
+      "category": "bag",
+      "buyerAppreciation": true,
+      "prize": "BUYERS GIVY",
+      "prizeItems": [
+        "BUYERS GIVY"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:18.133Z",
+      "endedAt": null
+    },
+    "giveaway:5c217125-1b07-4161-be5c-44d250d13d66:TGlzdGluZ05vZGU6Mjc0MTAwMTE3OQ==": {
+      "showId": "5c217125-1b07-4161-be5c-44d250d13d66",
+      "url": "https://www.whatnot.com/live/5c217125-1b07-4161-be5c-44d250d13d66",
+      "seller": "allamericanthrifts",
+      "showTitle": "💎30th Celebrations Character Break 💎 GIVEAWAYS ALL STREAM 🔥",
+      "showStartTime": 1796963201047,
+      "tags": [
+        "$1 Starts",
+        "Pokemon 30th",
+        "Ascended Heroes",
+        "Pokémon Cards"
+      ],
+      "viewers": 13,
+      "viewersUpdatedAt": "2026-12-11T05:56:18.133Z",
+      "lastSeenAt": "2026-12-11T05:56:18.133Z",
+      "lastUpdatedAt": "2026-12-11T05:56:18.133Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:18.133Z",
+      "id": "giveaway:5c217125-1b07-4161-be5c-44d250d13d66:TGlzdGluZ05vZGU6Mjc0MTAwMTE3OQ==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTAwMTE3OQ==",
+      "status": "active",
+      "active": true,
+      "category": "other",
+      "buyerAppreciation": false,
+      "prize": "RANDOM GIVEAWAY",
+      "prizeItems": [
+        "RANDOM GIVEAWAY"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:18.133Z",
+      "endedAt": null
+    },
+    "giveaway:0ec07baf-0ffc-4e49-9ab1-d8f9424323f8:TGlzdGluZ05vZGU6MjczOTc0NDU3MA==": {
+      "showId": "0ec07baf-0ffc-4e49-9ab1-d8f9424323f8",
+      "url": "https://www.whatnot.com/live/0ec07baf-0ffc-4e49-9ab1-d8f9424323f8",
+      "seller": "bestanonymousdeals",
+      "showTitle": "🎄 CHRISTMAS MADNESS 🎁 ONLY 25 SPINS! HUGE GRAILS 🔥 MAX SHIPPING + GIVEAWAYS",
+      "showStartTime": 1796960722517,
+      "tags": [
+        "Pokémon",
+        "Vintage",
+        "Pokemon 30th",
+        "Holiday Shopping",
+        "Pokémon Cards"
+      ],
+      "viewers": 26,
+      "viewersUpdatedAt": "2026-12-11T05:56:18.728Z",
+      "lastSeenAt": "2026-12-11T05:56:18.728Z",
+      "lastUpdatedAt": "2026-12-11T05:56:18.728Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:18.728Z",
+      "id": "giveaway:0ec07baf-0ffc-4e49-9ab1-d8f9424323f8:TGlzdGluZ05vZGU6MjczOTc0NDU3MA==",
+      "giveawayId": "TGlzdGluZ05vZGU6MjczOTc0NDU3MA==",
+      "status": "active",
+      "active": true,
+      "category": "other",
+      "buyerAppreciation": false,
+      "prize": "Free Giveaway🎉🔥🎉",
+      "prizeItems": [
+        "Free Giveaway🎉🔥🎉"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:18.728Z",
+      "endedAt": null
+    },
+    "giveaway:6a8d0229-64df-4fec-b2d9-e9d9f765975c:TGlzdGluZ05vZGU6Mjc0MDk1OTk1MQ==": {
+      "showId": "6a8d0229-64df-4fec-b2d9-e9d9f765975c",
+      "url": "https://www.whatnot.com/live/6a8d0229-64df-4fec-b2d9-e9d9f765975c",
+      "seller": "helixgrails",
+      "showTitle": "GRAILS AND SLABS + CONSTANT GIVEAWAYS - ZARDS, PIKACHU, EEVEELUTIONS & MORE SURPRISE SET ‼️🔥",
+      "showStartTime": 1796962147012,
+      "tags": [
+        "Pokemon 30th",
+        "Pokémon Cards"
+      ],
+      "viewers": 10,
+      "viewersUpdatedAt": "2026-12-11T05:56:19.111Z",
+      "lastSeenAt": "2026-12-11T05:56:19.111Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.111Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:19.111Z",
+      "id": "giveaway:6a8d0229-64df-4fec-b2d9-e9d9f765975c:TGlzdGluZ05vZGU6Mjc0MDk1OTk1MQ==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MDk1OTk1MQ==",
+      "status": "active",
+      "active": true,
+      "category": "other",
+      "buyerAppreciation": false,
+      "prize": "[BOOKMARK SHOWS] FREE RANDOM CARD",
+      "prizeItems": [
+        "[BOOKMARK SHOWS] FREE RANDOM CARD"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:19.111Z",
+      "endedAt": null
+    },
+    "giveaway:a9005e73-f2a1-4434-a8bf-3962e61c6d07:TGlzdGluZ05vZGU6Mjc0MTI2MzYzMA==": {
+      "showId": "a9005e73-f2a1-4434-a8bf-3962e61c6d07",
+      "url": "https://www.whatnot.com/live/a9005e73-f2a1-4434-a8bf-3962e61c6d07",
+      "seller": "pokecannons",
+      "showTitle": "LATE NIGHT $2 SINGLES SUDDEN DEATH 💀 W/ GIVEAWAYS 🎉",
+      "showStartTime": 1796967194843,
+      "tags": [
+        "Sudden Death",
+        "Graded Cards",
+        "Vintage",
+        "Pokémon Cards"
+      ],
+      "viewers": 18,
+      "viewersUpdatedAt": "2026-12-11T05:56:19.707Z",
+      "lastSeenAt": "2026-12-11T05:56:19.707Z",
+      "lastUpdatedAt": "2026-12-11T05:56:19.707Z",
+      "lastDetailCheckAt": "2026-12-11T05:56:19.707Z",
+      "id": "giveaway:a9005e73-f2a1-4434-a8bf-3962e61c6d07:TGlzdGluZ05vZGU6Mjc0MTI2MzYzMA==",
+      "giveawayId": "TGlzdGluZ05vZGU6Mjc0MTI2MzYzMA==",
+      "status": "active",
+      "active": true,
+      "category": "pokemon",
+      "buyerAppreciation": false,
+      "prize": "RANDOM POKEMON FIRE",
+      "prizeItems": [
+        "RANDOM POKEMON FIRE"
+      ],
+      "giveawayCount": 1,
+      "firstDiscoveredAt": "2026-12-11T05:56:19.707Z",
+      "endedAt": null
     }
   },
   "meta": {
-    "lastScanAt": "2026-12-11T05:49:25.578Z",
-    "lastScanOkAt": "2026-12-11T05:49:25.578Z",
+    "lastScanAt": "2026-12-11T05:56:19.809Z",
+    "lastScanOkAt": "2026-12-11T05:56:19.809Z",
     "lastScanError": null,
-    "scanCount": 21,
+    "scanCount": 22,
     "creditsToday": 0,
     "creditsDay": null,
     "provider": "whatnot-graphql",
-    "lastRunRequests": 80,
-    "lastRunCandidates": 134
+    "lastRunRequests": 130,
+    "lastRunCandidates": 131
   }
 }
