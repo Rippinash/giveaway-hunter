@@ -44,7 +44,8 @@ jobs:
       - name: Test
         run: npm test
 
-      - name: Scan live giveaways
+      - name: Scan live giveaways (only on explicit Scan request)
+        if: github.event_name == 'workflow_dispatch'
         run: node src/scan-once.js
         continue-on-error: true
 
