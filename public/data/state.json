@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T06:34:16.112Z",
+  "generatedAt": "2026-12-11T06:41:04.254Z",
   "brand": "Giveaway Hunter",
   "status": {
     "scanning": false,
@@ -12,7 +12,7 @@
     "lastRunCandidates": 132,
     "intervalSeconds": null,
     "staleAfterSeconds": 900,
-    "isStale": false
+    "isStale": true
   },
   "totals": {
     "active": 38,
