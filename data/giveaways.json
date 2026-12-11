@@ -7520,14 +7520,14 @@
     }
   },
   "meta": {
-    "lastScanAt": "2026-12-11T07:06:55.914Z",
-    "lastScanOkAt": "2026-12-11T07:06:55.914Z",
+    "lastScanAt": "2026-12-11T07:07:49.083Z",
+    "lastScanOkAt": "2026-12-11T07:07:49.083Z",
     "lastScanError": null,
-    "scanCount": 33,
+    "scanCount": 34,
     "creditsToday": 0,
     "creditsDay": null,
     "provider": "whatnot-graphql",
     "lastRunRequests": 130,
-    "lastRunCandidates": 123
+    "lastRunCandidates": 122
   }
 }
