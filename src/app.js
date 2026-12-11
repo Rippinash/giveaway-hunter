@@ -58,7 +58,7 @@ export function buildState(store, { discovery, extra = {} } = {}) {
       scanCount: meta.scanCount ?? 0,
       lastRunRequests: meta.lastRunRequests ?? null,
       lastRunCandidates: meta.lastRunCandidates ?? null,
-      intervalSeconds: discovery?.config ? extra.intervalSeconds ?? null : null,
+      intervalSeconds: extra.intervalSeconds ?? null,
     },
     totals: {
       active: ranked.length,

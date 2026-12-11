@@ -3,9 +3,59 @@ const state = {
   unentered: false,
   showHidden: false,
   data: null,
+  raw: null, // full state when running from static hosting
   loading: true,
   error: null,
 };
+
+// Marking giveaways is a personal, local convenience. When the app runs on a
+// hosted server it is stored there; on static hosting it stays on the device.
+const MARKS_KEY = 'giveaway-hunter-marks-v1';
+
+function readMarks() {
+  try {
+    return JSON.parse(localStorage.getItem(MARKS_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function writeMark(id, patch) {
+  const marks = readMarks();
+  marks[id] = { ...(marks[id] || {}), ...patch };
+  try {
+    localStorage.setItem(MARKS_KEY, JSON.stringify(marks));
+  } catch {
+    /* storage unavailable: the toggle still applies for this view */
+  }
+}
+
+function filterLocally(data) {
+  const marks = readMarks();
+  const q = state.q.trim().toLowerCase();
+  let total = 0;
+  const groups = (data.groups || []).map((group) => {
+    const items = (group.items || [])
+      .map((item) => ({ ...item, ...(marks[item.id] || {}) }))
+      .filter((item) => (state.showHidden ? true : !item.hidden))
+      .filter((item) => (state.unentered ? !item.entered : true))
+      .filter(
+        (item) =>
+          !q ||
+          [item.prize, item.showTitle, item.seller, item.categoryLabel]
+            .join(' ')
+            .toLowerCase()
+            .includes(q),
+      );
+    total += items.length;
+    return { ...group, items, count: items.length };
+  });
+  return {
+    ...data,
+    groups,
+    totals: { ...(data.totals || {}), active: total },
+  };
+}
 
 const els = {
   main: document.getElementById('main'),
@@ -177,17 +227,30 @@ async function load() {
   if (state.q) params.set('q', state.q);
   if (state.unentered) params.set('unentered', '1');
   if (state.showHidden) params.set('hidden', '1');
+
+  // Hosted server first: it filters and stores marks for us. On static hosting
+  // there is no API, so the same state is read from a published JSON file and
+  // filtered in the browser.
   try {
     const res = await fetch(`/api/state?${params.toString()}`, { headers: { Accept: 'application/json' } });
     if (!res.ok) throw new Error(`Server returned ${res.status}`);
     state.data = await res.json();
+    state.raw = null;
     state.error = null;
-    state.loading = false;
-    render();
-  } catch (err) {
-    state.error = err.message;
-    if (!state.data) render();
+  } catch (apiError) {
+    try {
+      const res = await fetch('./data/state.json', { cache: 'no-store', headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(`Data file returned ${res.status}`);
+      state.raw = await res.json();
+      state.data = filterLocally(state.raw);
+      state.error = null;
+    } catch {
+      state.error = apiError.message;
+    }
   }
+
+  state.loading = false;
+  render();
 }
 
 let searchTimer = null;
@@ -222,26 +285,39 @@ els.main.addEventListener('click', async (e) => {
     const btn = e.target.closest('.entered-btn');
     const next = btn.getAttribute('aria-pressed') !== 'true';
     btn.setAttribute('aria-pressed', String(next));
-    btn.textContent = next ? 'Entered ✓' : 'Mark entered';
+    btn.textContent = next ? 'Entered \u2713' : 'Mark entered';
     card.classList.toggle('is-entered', next);
-    await fetch(`/api/giveaways/${encodeURIComponent(id)}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ entered: next }),
-    }).catch(() => {});
-    if (state.unentered && next) load();
+    await setMark(id, { entered: next });
+    if (state.raw) {
+      state.data = filterLocally(state.raw);
+      render();
+    } else if (state.unentered && next) load();
   }
 
   if (e.target.closest('.hide-btn')) {
     card.classList.add('is-hidden');
-    await fetch(`/api/giveaways/${encodeURIComponent(id)}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ hidden: true }),
-    }).catch(() => {});
-    if (!state.showHidden) load();
+    await setMark(id, { hidden: true });
+    if (state.raw) {
+      state.data = filterLocally(state.raw);
+      render();
+    } else if (!state.showHidden) load();
   }
 });
+
+async function setMark(id, patch) {
+  try {
+    const res = await fetch(`/api/giveaways/${encodeURIComponent(id)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(patch),
+    });
+    if (!res.ok) throw new Error(`Server returned ${res.status}`);
+    return;
+  } catch {
+    // No server (static hosting): keep the mark on this device.
+    writeMark(id, patch);
+  }
+}
 
 load();
 setInterval(load, 30000);

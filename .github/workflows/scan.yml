@@ -1,0 +1,77 @@
+name: Scan and publish
+
+# Runs the real discovery engine in the cloud on a schedule, publishes the
+# resulting dashboard state, and deploys the site. No accounts, keys or servers
+# beyond this repository: the data source is Whatnot's free public endpoint and
+# the hosting is free for this repository.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/scan.yml'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: scan-and-publish
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install
+        run: npm ci --omit=dev
+
+      - name: Test
+        run: npm test
+
+      - name: Scan live giveaways
+        run: node src/scan-once.js
+        continue-on-error: true
+
+      - name: Publish dashboard state
+        run: node src/export-static.js
+
+      - name: Commit state
+        run: |
+          git config user.name "giveaway-hunter[bot]"
+          git config user.email "giveaway-hunter@users.noreply.github.com"
+          git add data/giveaways.json public/data/state.json
+          if git diff --staged --quiet; then
+            echo "No state change."
+          else
+            git commit -m "Update giveaway data [skip ci]"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: scan
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,6 +1,6 @@
 node_modules/
 .env
-data/*.json
+data/giveaways.json.tmp
 data/*.tmp
 npm-debug.log*
 .DS_Store
