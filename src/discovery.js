@@ -166,7 +166,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
         }
       }
       const refreshByShow = new Map();
-      for (const record of records.filter((r) => r.active)) {
+      for (const record of records.filter((r) => r.active && candidates.has(r.showId))) {
         const age = (now() - Date.parse(record.lastDetailCheckAt ?? 0)) / 1000;
         if (age >= cfg.detailRefreshSeconds) {
           const current = refreshByShow.get(record.showId);
