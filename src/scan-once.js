@@ -11,9 +11,9 @@ const discovery = createDiscovery({
   provider,
   store,
   config: {
-    maxRequestsPerScan: intEnv('MAX_REQUESTS_PER_SCAN', 90),
-    maxDetailFetches: intEnv('MAX_DETAIL_FETCHES', 35),
-    endedGraceSeconds: intEnv('ENDED_GRACE_SECONDS', 1200),
+    maxRequestsPerScan: intEnv('MAX_REQUESTS_PER_SCAN', 130),
+    maxDetailFetches: intEnv('MAX_DETAIL_FETCHES', 60),
+    endedGraceSeconds: intEnv('ENDED_GRACE_SECONDS', 600),
   },
 });
 const result = await discovery.scan();
