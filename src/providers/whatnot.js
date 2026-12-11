@@ -331,7 +331,7 @@ export function createWhatnotProvider({ fetchImpl = globalThis.fetch, endpoint =
       ]);
       const stream = meta?.liveStream ? normalizeLiveStream(meta.liveStream) : null;
       const shopFeed = shop?.liveShop?.feed?.objects ?? null;
-      const listedGiveaways = extractGiveaways(shopFeed, id, { productId: '__candidate_probe__', listingId: '__candidate_probe__' });
+      const listedGiveaways = extractGiveaways(shopFeed, id);
       const activeGiveaway = listedGiveaways.length ? await readActiveGiveaway(id) : null;
       return { stream, shop: shopFeed, activeGiveaway };
     },
@@ -397,7 +397,7 @@ function giveawayFromNode(node) {
  * giveaways either as listings with transactionType GIVEAWAY (the prize title
  * is the listing title) or as credit giveaways in a giveaways section.
  */
-export function extractGiveaways(shopFeed, showId, activeGiveaway = null) {
+export function extractGiveaways(shopFeed, showId, activeGiveaway) {
   const found = [];
   const consider = (node, allowCredit = false) => {
     if (!node) return;
@@ -424,14 +424,17 @@ export function extractGiveaways(shopFeed, showId, activeGiveaway = null) {
     }
   }
 
-  // Fail closed: never promote every active shop listing to a running giveaway.
-  // The current round must match the public auction feed's active product/listing ID.
-  if (!activeGiveaway?.productId && !activeGiveaway?.listingId) return [];
-  const activeIds = [activeGiveaway.productId, activeGiveaway.listingId].filter(Boolean);
   const seen = new Set();
-  return found.filter((g) => {
+  const unique = found.filter((g) => {
     if (!g.id || seen.has(g.id)) return false;
     seen.add(g.id);
-    return activeIds.some((activeId) => sameWhatnotId(g.id, activeId));
+    return true;
   });
+  // Without a third argument this function only inventories possible listings
+  // for diagnostics. Discovery always supplies the public-feed active round.
+  if (activeGiveaway === undefined) return unique;
+  // Fail closed: a missing/unmatched live round means no active giveaway card.
+  if (!activeGiveaway?.productId && !activeGiveaway?.listingId) return [];
+  const activeIds = [activeGiveaway.productId, activeGiveaway.listingId].filter(Boolean);
+  return unique.filter((g) => activeIds.some((activeId) => sameWhatnotId(g.id, activeId)));
 }
