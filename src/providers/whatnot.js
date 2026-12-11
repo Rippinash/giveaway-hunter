@@ -109,6 +109,88 @@ query LivestreamById($id: ID!) {
 }
 ${LS}`;
 
+
+const PUBLIC_AUCTION_SOCKET = 'wss://www.whatnot.com/services/auction/socket/websocket?vsn=2.0.0&client_type=web&client_layer=nextjs&locale=en-US';
+
+function comparableGlobalId(value) {
+  const raw = String(value ?? '');
+  try {
+    const decoded = Buffer.from(raw, 'base64').toString('utf8');
+    if (/^[A-Za-z]+:/.test(decoded)) return decoded.slice(decoded.indexOf(':') + 1);
+  } catch {}
+  return raw;
+}
+
+function sameWhatnotId(a, b) {
+  if (a == null || b == null) return false;
+  return String(a) === String(b) || comparableGlobalId(a) === comparableGlobalId(b);
+}
+
+// The shop feed describes listings, not the giveaway round currently running.
+// Join Whatnot's public auction topic and read the live round from its snapshot
+// (or from a giveaway_started event received immediately after joining).
+async function readActiveGiveaway(showId, {
+  WebSocketImpl = globalThis.WebSocket,
+  timeoutMs = 2200,
+} = {}) {
+  if (!WebSocketImpl || !/^[a-f0-9-]{36}$/i.test(String(showId))) return null;
+  return new Promise((resolve) => {
+    const topic = `public_auction:${showId}`;
+    const joinRef = '1';
+    let socket;
+    let timer;
+    let finished = false;
+    const finish = (value) => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      try { socket?.close(); } catch {}
+      resolve(value?.productId || value?.listingId ? value : null);
+    };
+    timer = setTimeout(() => finish(null), timeoutMs);
+    try {
+      socket = new WebSocketImpl(PUBLIC_AUCTION_SOCKET);
+      socket.onopen = () => {
+        try { socket.send(JSON.stringify([joinRef, joinRef, topic, 'phx_join', {}])); }
+        catch { finish(null); }
+      };
+      socket.onmessage = (event) => {
+        let frame;
+        try {
+          const raw = typeof event.data === 'string'
+            ? event.data
+            : Buffer.isBuffer(event.data) ? event.data.toString('utf8') : String(event.data);
+          frame = JSON.parse(raw);
+        } catch { return; }
+        if (!Array.isArray(frame) || frame.length !== 5 || frame[2] !== topic) return;
+        const type = frame[3];
+        const payload = frame[4] ?? {};
+        if (type === 'phx_reply' && frame[1] === joinRef && payload.status === 'ok') {
+          const productId = payload.response?.livestream?.activeGiveawayLiveProductId;
+          if (productId) finish({ productId: String(productId), source: 'livestream_snapshot' });
+          return;
+        }
+        if (type === 'giveaway_started') {
+          const product = payload.product ?? {};
+          if (product.id || product.listingId) {
+            finish({
+              productId: product.id ? String(product.id) : null,
+              listingId: product.listingId ? String(product.listingId) : null,
+              source: 'giveaway_started',
+            });
+          }
+          return;
+        }
+        if (type === 'giveaway_won') finish(null);
+      };
+      socket.onerror = () => finish(null);
+      socket.onclose = () => { if (!finished) finish(null); };
+    } catch {
+      finish(null);
+    }
+  });
+}
+
 let lastRequestAt = 0;
 let minGapMs = 120;
 
@@ -248,7 +330,10 @@ export function createWhatnotProvider({ fetchImpl = globalThis.fetch, endpoint =
         gql(LIVESTREAM_BY_ID, { id }).catch(() => ({})),
       ]);
       const stream = meta?.liveStream ? normalizeLiveStream(meta.liveStream) : null;
-      return { stream, shop: shop?.liveShop?.feed?.objects ?? null };
+      const shopFeed = shop?.liveShop?.feed?.objects ?? null;
+      const listedGiveaways = extractGiveaways(shopFeed, id, { productId: '__candidate_probe__', listingId: '__candidate_probe__' });
+      const activeGiveaway = listedGiveaways.length ? await readActiveGiveaway(id) : null;
+      return { stream, shop: shopFeed, activeGiveaway };
     },
   };
 }
@@ -312,7 +397,7 @@ function giveawayFromNode(node) {
  * giveaways either as listings with transactionType GIVEAWAY (the prize title
  * is the listing title) or as credit giveaways in a giveaways section.
  */
-export function extractGiveaways(shopFeed, showId) {
+export function extractGiveaways(shopFeed, showId, activeGiveaway = null) {
   const found = [];
   const consider = (node, allowCredit = false) => {
     if (!node) return;
@@ -339,10 +424,14 @@ export function extractGiveaways(shopFeed, showId) {
     }
   }
 
+  // Fail closed: never promote every active shop listing to a running giveaway.
+  // The current round must match the public auction feed's active product/listing ID.
+  if (!activeGiveaway?.productId && !activeGiveaway?.listingId) return [];
+  const activeIds = [activeGiveaway.productId, activeGiveaway.listingId].filter(Boolean);
   const seen = new Set();
   return found.filter((g) => {
     if (!g.id || seen.has(g.id)) return false;
     seen.add(g.id);
-    return true;
+    return activeIds.some((activeId) => sameWhatnotId(g.id, activeId));
   });
 }
