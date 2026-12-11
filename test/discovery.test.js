@@ -19,12 +19,14 @@ function tmpStore() {
   return createStore(path.join(dir, 'giveaways.json'));
 }
 
-function listing(id, title, { bag = false } = {}) {
+function listing(id, title, { bag = false, showId = 's1', publicStatus = 'ACTIVE' } = {}) {
   return {
     __typename: 'ListingNode',
     id,
     title,
     transactionType: 'GIVEAWAY',
+    publicStatus,
+    activeLivestreamId: showId,
     transactionProps: { giveaway: { buyerAppreciation: bag } },
   };
 }
@@ -287,10 +289,10 @@ test('each giveaway on a show gets its own card and its own category', async () 
     detail: (id) => ({
       stream: show(id, 8, { title: 'Pokemon live show', tags: ['Pokemon'] }),
       shop: shopFeed([
-        listing('buyer-1', '$25 Whatnot Gift Card', { bag: true }),
-        listing('gift-1', '$10 Whatnot Gift Card'),
-        listing('pokemon-1', 'FREE POKEMON BOOSTER PACK'),
-        listing('other-1', 'Mystery prize'),
+        listing('buyer-1', '$25 Whatnot Gift Card', { bag: true, showId: 'multi' }),
+        listing('gift-1', '$10 Whatnot Gift Card', { showId: 'multi' }),
+        listing('pokemon-1', 'FREE POKEMON BOOSTER PACK', { showId: 'multi' }),
+        listing('other-1', 'Mystery prize', { showId: 'multi' }),
       ]),
     }),
   });
@@ -329,7 +331,7 @@ test('legacy combined cards are refreshed before individual cards when scan budg
     search: () => [show('legacy', 4), show('other', 8)],
     detail: (id) => ({
       stream: show(id, id === 'legacy' ? 4 : 8),
-      shop: shopFeed([listing(id === 'legacy' ? 'new-one' : 'existing', id === 'legacy' ? 'New individual prize' : 'Existing prize')]),
+      shop: shopFeed([listing(id === 'legacy' ? 'new-one' : 'existing', id === 'legacy' ? 'New individual prize' : 'Existing prize', { showId: id })]),
     }),
   });
   const discovery = createDiscovery({
@@ -339,4 +341,44 @@ test('legacy combined cards are refreshed before individual cards when scan budg
   await discovery.scan();
   assert.equal(store.getGiveaway('show:legacy'), null);
   assert.ok(store.getGiveaway('giveaway:legacy:new-one')?.active);
+});
+
+
+test('store inventory and inactive giveaway listings are not treated as live giveaways', async () => {
+  const store = tmpStore();
+  const provider = fakeProvider({
+    search: () => [show('s1', 8)],
+    detail: (id) => ({
+      stream: show(id, 8),
+      shop: shopFeed([
+        listing('active', 'Live giveaway', { showId: id }),
+        listing('inactive', 'Ended giveaway', { showId: id, publicStatus: 'INACTIVE' }),
+        listing('store', 'Store-only giveaway', { showId: 'another-show' }),
+      ]),
+    }),
+  });
+  const discovery = createDiscovery({ provider, store, logger: quiet });
+  await discovery.scan();
+  const active = store.all().filter((item) => item.active);
+  assert.deepEqual(active.map((item) => item.giveawayId), ['active']);
+});
+
+test('a search result does not keep an unchecked old giveaway fresh', async () => {
+  const store = tmpStore();
+  const old = '2026-03-01T00:00:00.000Z';
+  store.putGiveaway({
+    id: 'giveaway:s1:old', showId: 's1', giveawayId: 'old', prize: 'Old prize',
+    active: true, status: 'active', lastSeenAt: old, lastDetailCheckAt: old,
+    firstDiscoveredAt: old,
+  });
+  const provider = fakeProvider({
+    search: () => [show('s1', 8)],
+    detail: () => ({ stream: show('s1', 8), shop: shopFeed([]) }),
+  });
+  const discovery = createDiscovery({
+    provider, store, logger: quiet, now: () => Date.parse('2026-03-01T00:30:00Z'),
+    config: { maxRequestsPerScan: 2, maxDetailFetches: 0, endedGraceSeconds: 600 },
+  });
+  await discovery.scan();
+  assert.equal(store.getGiveaway('giveaway:s1:old').active, false);
 });
