@@ -314,12 +314,12 @@ function giveawayFromNode(node) {
  */
 export function extractGiveaways(shopFeed, showId) {
   const found = [];
-  const consider = (node) => {
+  const consider = (node, allowCredit = false) => {
     if (!node) return;
     if (node.__typename === 'ListingNode') {
       const g = giveawayFromListing(node, showId);
       if (g) found.push(g);
-    } else if (node.__typename === 'GiveawayNode') {
+    } else if (node.__typename === 'GiveawayNode' && allowCredit) {
       const g = giveawayFromNode(node);
       if (g) found.push(g);
     }
@@ -329,7 +329,9 @@ export function extractGiveaways(shopFeed, showId) {
     const node = edge?.node;
     if (!node) continue;
     if (node.__typename === 'Section') {
-      for (const inner of node?.contents?.edges ?? []) consider(inner?.node);
+      const sectionLabel = `${node.sectionType ?? ''} ${node.title ?? ''}`.toUpperCase();
+      const allowCredit = sectionLabel.includes('GIVEAWAY');
+      for (const inner of node?.contents?.edges ?? []) consider(inner?.node, allowCredit);
     } else if (node.__typename === 'FeedEntity') {
       consider(node.object);
     } else {
