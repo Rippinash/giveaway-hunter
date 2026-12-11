@@ -20,7 +20,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
     queries: ['giveaway', 'buyer appreciation', 'gift card giveaway', 'pokemon giveaway', 'needoh giveaway'],
     pagesPerQuery: 2, maxRequestsPerScan: 90, maxDetailFetches: 35,
     discoveryShare: 0.45, endedGraceSeconds: 1200,
-    detailRefreshSeconds: 240, recheckNoGiveawaySeconds: 900, ...config,
+    detailRefreshSeconds: 0, recheckNoGiveawaySeconds: 900, ...config,
   };
   const stats = {
     running: false, lastRunAt: null, lastRunMs: null, lastRunRequests: null,
@@ -175,7 +175,13 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
         }
       }
       for (const showId of refreshByShow.keys()) {
-        if (!queueByShow.has(showId)) queueByShow.set(showId, { showId, fallback: null, priority: 1 });
+        if (!queueByShow.has(showId)) {
+          const record = refreshByShow.get(showId);
+          // Migrate old combined show cards before spending the limited detail budget
+          // on already-individual records.
+          const priority = record?.id?.startsWith('show:') ? -1 : 1;
+          queueByShow.set(showId, { showId, fallback: null, priority });
+        }
       }
 
       const queue = [...queueByShow.values()].sort((a, b) => a.priority - b.priority);
