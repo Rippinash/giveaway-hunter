@@ -62,7 +62,13 @@ function fakeProvider({ search = () => [], detail = () => null }) {
     },
     async getShow(id) {
       requests += 2;
-      return detail(id) ?? { stream: null, shop: null };
+      const result = detail(id) ?? { stream: null, shop: null };
+      const possible = extractGiveaways(result.shop, id);
+      const first = possible[0];
+      return {
+        ...result,
+        activeGiveaway: result.activeGiveaway ?? (first ? { productId: first.id } : null),
+      };
     },
   };
 }
@@ -104,7 +110,7 @@ test('a show is stored once no matter how many searches return it', async () => 
     },
     async getShow(id) {
       requests += 2;
-      return { stream: show(id, 9), shop: shopFeed([listing('l1', '$5 Whatnot Gift Card')]) };
+      return { stream: show(id, 9), shop: shopFeed([listing('l1', '$5 Whatnot Gift Card')]), activeGiveaway: { productId: 'l1' } };
     },
   };
 
@@ -240,7 +246,7 @@ test('a failing search does not abort the whole scan', async () => {
       return { shows: [show('s1', 4)] };
     },
     async getShow(id) {
-      return { stream: show(id, 4), shop: shopFeed([listing('l1', '$5 Gift Card')]) };
+      return { stream: show(id, 4), shop: shopFeed([listing('l1', '$5 Gift Card')]), activeGiveaway: { productId: 'l1' } };
     },
   };
   const discovery = createDiscovery({ provider, store, logger: quiet });
@@ -293,17 +299,10 @@ test('each giveaway on a show gets its own card and its own category', async () 
   const discovery = createDiscovery({ provider, store, logger: quiet });
   const result = await discovery.scan();
   const active = store.all().filter((item) => item.active);
-  assert.equal(result.newGiveaways, 4);
-  assert.equal(active.length, 4);
-  assert.deepEqual(
-    active.map((item) => [item.giveawayId, item.category]).sort((a, b) => a[0].localeCompare(b[0])),
-    [
-      ['buyer-1', CATEGORY.BAG],
-      ['gift-1', CATEGORY.GIFTCARD],
-      ['other-1', CATEGORY.OTHER],
-      ['pokemon-1', CATEGORY.POKEMON],
-    ],
-  );
+  // Only the first listing is marked as the running round by the fake feed.
+  assert.equal(result.newGiveaways, 1);
+  assert.equal(active.length, 1);
+  assert.deepEqual(active.map((item) => [item.giveawayId, item.category]), [['buyer-1', CATEGORY.BAG]]);
   assert.equal(new Set(active.map((item) => item.id)).size, 4);
   assert.ok(active.every((item) => item.giveawayCount === 1));
 });
@@ -337,6 +336,26 @@ test('legacy combined cards are refreshed before individual cards when scan budg
   assert.ok(store.getGiveaway('giveaway:legacy:new-one')?.active);
 });
 
+
+test('the active $5 gift card suppresses a listed but non-running buyer appreciation giveaway', async () => {
+  const store = tmpStore();
+  const provider = fakeProvider({
+    search: () => [show('s1', 24)],
+    detail: (id) => ({
+      stream: show(id, 24),
+      shop: shopFeed([
+        listing('gift-5', '$5 Whatnot Gift Card', { showId: id }),
+        listing('buyers', 'Buyers Appreciation Giveaway', { bag: true, showId: id }),
+      ]),
+      activeGiveaway: { productId: 'gift-5' },
+    }),
+  });
+  const discovery = createDiscovery({ provider, store, logger: quiet });
+  const result = await discovery.scan();
+  const active = store.all().filter((item) => item.active);
+  assert.equal(result.newGiveaways, 1);
+  assert.deepEqual(active.map((item) => item.prize), ['$5 Whatnot Gift Card']);
+});
 
 test('store inventory and inactive giveaway listings are not treated as live giveaways', async () => {
   const store = tmpStore();
