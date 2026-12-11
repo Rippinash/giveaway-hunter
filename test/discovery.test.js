@@ -311,3 +311,32 @@ test('each giveaway on a show gets its own card and its own category', async () 
   assert.equal(new Set(active.map((item) => item.id)).size, 4);
   assert.ok(active.every((item) => item.giveawayCount === 1));
 });
+
+
+test('legacy combined cards are refreshed before individual cards when scan budget is tight', async () => {
+  const store = tmpStore();
+  const at = '2026-03-01T00:00:00.000Z';
+  store.putGiveaway({
+    id: 'show:legacy', showId: 'legacy', prize: 'Old combined prizes',
+    active: true, status: 'active', lastSeenAt: at, firstDiscoveredAt: at,
+  });
+  store.putGiveaway({
+    id: 'giveaway:other:existing', showId: 'other', giveawayId: 'existing',
+    prize: 'Existing prize', active: true, status: 'active',
+    lastSeenAt: at, lastDetailCheckAt: at, firstDiscoveredAt: at,
+  });
+  const provider = fakeProvider({
+    search: () => [show('legacy', 4), show('other', 8)],
+    detail: (id) => ({
+      stream: show(id, id === 'legacy' ? 4 : 8),
+      shop: shopFeed([listing(id === 'legacy' ? 'new-one' : 'existing', id === 'legacy' ? 'New individual prize' : 'Existing prize')]),
+    }),
+  });
+  const discovery = createDiscovery({
+    provider, store, logger: quiet, now: () => Date.parse('2026-03-01T00:01:00Z'),
+    config: { maxRequestsPerScan: 4, discoveryShare: 0.45, maxDetailFetches: 1 },
+  });
+  await discovery.scan();
+  assert.equal(store.getGiveaway('show:legacy'), null);
+  assert.ok(store.getGiveaway('giveaway:legacy:new-one')?.active);
+});
