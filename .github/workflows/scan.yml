@@ -1,12 +1,14 @@
 name: Scan and publish
 
-# Runs the real discovery engine in the cloud on a schedule, publishes the
-# resulting dashboard state, and deploys the site. No accounts, keys or servers
-# beyond this repository: the data source is Whatnot's free public endpoint and
-# the hosting is free for this repository.
+# Runs the real discovery engine in the cloud when you ask it to, publishes the
+# resulting dashboard state, and deploys the site. No servers, no keys stored in
+# the repository: the data source is Whatnot's free public endpoint and the
+# hosting is free for this repository.
+#
+# Scanning is on demand. The Scan button in the app starts this workflow, so the
+# scan happens in the cloud rather than on your phone, and the published data is
+# whatever the last scan found.
 on:
-  schedule:
-    - cron: '*/5 * * * *'
   workflow_dispatch:
   push:
     branches: [main]

@@ -122,6 +122,71 @@ h1, h2, h3 { margin: 0; font-weight: 650; letter-spacing: -0.01em; }
 .chip.icon { width: 40px; padding: 0; display: grid; place-items: center; }
 .chip.icon svg { width: 17px; height: 17px; }
 .chip.icon.spinning svg { animation: spin .8s linear infinite; }
+
+/* Scan control: the one action that does real work, so it reads as primary. */
+.chip.scan {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  font-weight: 650;
+  color: #1a1206;
+  background: linear-gradient(180deg, #ffc65c, var(--bag));
+  border-color: transparent;
+  white-space: nowrap;
+}
+.chip.scan:hover { background: linear-gradient(180deg, #ffd27a, #f7ae38); color: #1a1206; }
+.chip.scan svg { width: 16px; height: 16px; }
+.chip.scan.spinning svg { animation: spin .8s linear infinite; }
+.chip.scan:disabled { opacity: .75; cursor: progress; }
+
+/* One-time key sheet */
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(4, 7, 13, 0.72);
+  backdrop-filter: blur(3px);
+}
+.sheet[hidden] { display: none; }
+.sheet-card {
+  width: min(440px, 100%);
+  max-height: 86vh;
+  overflow: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.sheet-card h2 { margin: 0 0 8px; font-size: 17px; }
+.sheet-note { margin: 0 0 14px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.steps { margin: 0 0 16px; padding-left: 20px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.steps strong { color: var(--text); }
+.steps a { color: #ffcf7a; }
+.sheet-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 13px;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.sheet-card input:focus { outline: 2px solid rgba(245, 165, 36, 0.6); outline-offset: 1px; }
+.sheet-error { margin: 10px 0 0; font-size: 12.5px; color: #ff9a8c; }
+.sheet-error[hidden] { display: none; }
+.sheet-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+.btn { border-radius: 11px; padding: 11px 16px; font-size: 13.5px; font-weight: 650; cursor: pointer; border: 1px solid transparent; }
+.btn.ghost { background: transparent; border-color: var(--line); color: var(--text); }
+.btn.primary { background: linear-gradient(180deg, #ffc65c, var(--bag)); color: #1a1206; }
+@media (max-width: 420px) {
+  .chip.scan { padding: 9px 12px; }
+}
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------- main ---------- */

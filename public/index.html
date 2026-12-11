@@ -56,8 +56,9 @@
     <div class="chips" role="group" aria-label="Filters">
       <button class="chip" id="chipUnentered" type="button" aria-pressed="false">Unentered</button>
       <button class="chip" id="chipHidden" type="button" aria-pressed="false">Show hidden</button>
-      <button class="chip icon" id="refreshBtn" type="button" title="Refresh now" aria-label="Refresh now">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+      <button class="chip scan" id="scanBtn" type="button" title="Scan Whatnot for live giveaways">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+        <span id="scanBtnLabel">Scan now</span>
       </button>
     </div>
   </div>
@@ -74,6 +75,26 @@
   <p>Discovery reads Whatnot's public live-show data. Giveaway Hunter never enters giveaways, bids, buys, or messages anyone on your account.</p>
   <p class="foot-links"><a href="https://www.whatnot.com" target="_blank" rel="noopener noreferrer">whatnot.com</a> · <span id="footStatus">—</span></p>
 </footer>
+
+<div class="sheet" id="keySheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="keyTitle">
+    <h2 id="keyTitle">Add your scan key</h2>
+    <p class="sheet-note">Giveaway Hunter starts a scan through your own GitHub account, so it needs a key you create once. It is saved only on this device and can only start scans of this app.</p>
+    <ol class="steps">
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub token settings</a>.</li>
+      <li>Name it <strong>Giveaway Hunter</strong> and set an expiry you are comfortable with.</li>
+      <li>Under repository access choose <strong>Only select repositories</strong> and pick <strong>giveaway-hunter</strong>.</li>
+      <li>In permissions, set <strong>Actions</strong> to <strong>Read and write</strong>. Nothing else is needed.</li>
+      <li>Generate the token, copy it, and paste it below.</li>
+    </ol>
+    <input id="keyInput" type="password" inputmode="text" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="Scan key" />
+    <p class="sheet-error" id="keyError" hidden></p>
+    <div class="sheet-actions">
+      <button class="btn ghost" id="keyCancel" type="button">Cancel</button>
+      <button class="btn primary" id="keySave" type="button">Save and scan</button>
+    </div>
+  </div>
+</div>
 
 <template id="sectionTpl">
   <section class="cat-section">

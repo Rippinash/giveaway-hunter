@@ -4,6 +4,8 @@ const state = {
   showHidden: false,
   data: null,
   raw: null, // full state when running from static hosting
+  mode: 'server', // 'server' when a live API answers, 'static' otherwise
+  scanning: false,
   loading: true,
   error: null,
 };
@@ -62,7 +64,13 @@ const els = {
   search: document.getElementById('search'),
   chipUnentered: document.getElementById('chipUnentered'),
   chipHidden: document.getElementById('chipHidden'),
-  refreshBtn: document.getElementById('refreshBtn'),
+  scanBtn: document.getElementById('scanBtn'),
+  scanBtnLabel: document.getElementById('scanBtnLabel'),
+  keySheet: document.getElementById('keySheet'),
+  keyInput: document.getElementById('keyInput'),
+  keySave: document.getElementById('keySave'),
+  keyCancel: document.getElementById('keyCancel'),
+  keyError: document.getElementById('keyError'),
   statusDot: document.getElementById('statusDot'),
   statusText: document.getElementById('statusText'),
   totalCount: document.getElementById('totalCount'),
@@ -203,20 +211,20 @@ function render() {
   if (status.scanning) {
     els.statusDot.className = 'status-dot scanning';
     els.statusText.textContent = 'Scanning Whatnot…';
-    els.refreshBtn.classList.add('spinning');
+    els.scanBtn.classList.add('spinning');
   } else if (status.lastScanError) {
     els.statusDot.className = 'status-dot err';
     els.statusText.textContent = 'Scanner error';
-    els.refreshBtn.classList.remove('spinning');
+    els.scanBtn.classList.remove('spinning');
   } else if (status.lastScanOkAt) {
     els.statusDot.className = 'status-dot ok';
-    els.statusText.textContent = 'Live monitoring';
-    els.refreshBtn.classList.remove('spinning');
+    els.statusText.textContent = 'Up to date';
+    els.scanBtn.classList.remove('spinning');
   }
 
   els.nextScan.textContent = status.intervalSeconds
     ? `Every ${Math.round(status.intervalSeconds / 60)} min`
-    : 'Active';
+    : 'On demand';
   els.footStatus.textContent = status.lastScanAt
     ? `Scanner last ran ${clockTime(status.lastScanAt)} · ${status.scanCount ?? 0} scans`
     : 'Waiting for first scan';
@@ -236,6 +244,7 @@ async function load() {
     if (!res.ok) throw new Error(`Server returned ${res.status}`);
     state.data = await res.json();
     state.raw = null;
+    state.mode = 'server';
     state.error = null;
   } catch (apiError) {
     try {
@@ -243,6 +252,7 @@ async function load() {
       if (!res.ok) throw new Error(`Data file returned ${res.status}`);
       state.raw = await res.json();
       state.data = filterLocally(state.raw);
+      state.mode = 'static';
       state.error = null;
     } catch {
       state.error = apiError.message;
@@ -318,6 +328,192 @@ async function setMark(id, patch) {
     writeMark(id, patch);
   }
 }
+
+// --- Manual scanning -------------------------------------------------------
+// The dashboard itself cannot query Whatnot from a browser: the endpoint sends
+// no cross-origin permission. So a scan is started where it can run — the
+// hosted server when there is one, or this project's own GitHub workflow, using
+// a key the user creates once and which never leaves their device.
+const SCAN_KEY_STORAGE = 'giveaway-hunter-scan-key';
+const REPO = 'Rippinash/giveaway-hunter';
+const WORKFLOW_FILE = 'scan.yml';
+const SCAN_POLL_MS = 5000;
+const SCAN_TIMEOUT_MS = 240000;
+
+function getScanKey() {
+  try {
+    return localStorage.getItem(SCAN_KEY_STORAGE) || '';
+  } catch {
+    return '';
+  }
+}
+
+function setScanKey(value) {
+  try {
+    if (value) localStorage.setItem(SCAN_KEY_STORAGE, value);
+    else localStorage.removeItem(SCAN_KEY_STORAGE);
+  } catch {
+    /* storage blocked: the key lasts for this session only */
+  }
+}
+
+function setScanning(on, message) {
+  state.scanning = on;
+  els.scanBtn.classList.toggle('spinning', on);
+  els.scanBtn.disabled = on;
+  els.scanBtnLabel.textContent = on ? 'Scanning' : 'Scan now';
+  if (on) {
+    els.statusDot.className = 'status-dot scanning';
+    els.statusText.textContent = message || 'Scanning Whatnot…';
+  }
+}
+
+function showKeySheet(message) {
+  els.keyError.hidden = !message;
+  els.keyError.textContent = message || '';
+  els.keySheet.hidden = false;
+  els.keyInput.value = '';
+  els.keyInput.focus();
+}
+
+function hideKeySheet() {
+  els.keySheet.hidden = true;
+  els.keyError.hidden = true;
+}
+
+function currentScanStamp() {
+  return state.data?.status?.lastScanOkAt ?? null;
+}
+
+async function startServerScan() {
+  const res = await fetch('/api/scan', { method: 'POST', headers: { Accept: 'application/json' } });
+  if (!res.ok) throw new Error(`Server returned ${res.status}`);
+  const result = await res.json();
+  if (result && result.ok === false) {
+    throw new Error(result.message || 'The scan did not finish.');
+  }
+}
+
+async function startGithubScan(key) {
+  const res = await fetch(
+    `https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW_FILE}/dispatches`,
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${key}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ ref: 'main' }),
+    },
+  );
+  if (res.status === 204) return;
+  if (res.status === 401) throw new Error('That key was not accepted. Copy the whole token and try again.');
+  if (res.status === 403 || res.status === 404) {
+    throw new Error('That key cannot start scans. It needs Actions set to Read and write on this repository.');
+  }
+  throw new Error(`GitHub returned ${res.status}.`);
+}
+
+async function waitForFreshData(baseline) {
+  const startedAt = Date.now();
+  while (Date.now() - startedAt < SCAN_TIMEOUT_MS) {
+    await new Promise((resolve) => setTimeout(resolve, SCAN_POLL_MS));
+    try {
+      const res = await fetch(`./data/state.json?ts=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) continue;
+      const data = await res.json();
+      const stamp = data?.status?.lastScanOkAt ?? null;
+      if (stamp && stamp !== baseline) return data;
+    } catch {
+      /* keep waiting: the deploy may still be running */
+    }
+  }
+  return null;
+}
+
+async function runScan() {
+  if (state.scanning) return;
+
+  if (state.mode === 'server') {
+    setScanning(true);
+    try {
+      await startServerScan();
+      await load();
+      setScanning(false);
+      els.statusDot.className = 'status-dot ok';
+      els.statusText.textContent = 'Scan complete';
+    } catch (err) {
+      setScanning(false);
+      els.statusDot.className = 'status-dot err';
+      els.statusText.textContent = err.message;
+    }
+    return;
+  }
+
+  const key = getScanKey();
+  if (!key) {
+    showKeySheet('');
+    return;
+  }
+
+  const baseline = currentScanStamp();
+  setScanning(true, 'Scanning Whatnot…');
+  try {
+    await startGithubScan(key);
+  } catch (err) {
+    setScanning(false);
+    els.statusDot.className = 'status-dot err';
+    els.statusText.textContent = 'Scan could not start';
+    if (/key|token|Actions/i.test(err.message)) showKeySheet(err.message);
+    return;
+  }
+
+  els.statusText.textContent = 'Scanning Whatnot… this takes about a minute';
+  const fresh = await waitForFreshData(baseline);
+  if (fresh) {
+    state.raw = fresh;
+    state.data = filterLocally(fresh);
+    state.error = null;
+    setScanning(false);
+    render();
+    els.statusDot.className = 'status-dot ok';
+    els.statusText.textContent = 'Scan complete';
+  } else {
+    setScanning(false);
+    render();
+    els.statusDot.className = 'status-dot err';
+    els.statusText.textContent = 'Scan is still running — check again shortly';
+  }
+}
+
+els.scanBtn.addEventListener('click', runScan);
+
+els.keySave.addEventListener('click', async () => {
+  const value = els.keyInput.value.trim();
+  if (!value) {
+    els.keyError.hidden = false;
+    els.keyError.textContent = 'Paste the key you created first.';
+    return;
+  }
+  setScanKey(value);
+  hideKeySheet();
+  await runScan();
+});
+
+els.keyCancel.addEventListener('click', hideKeySheet);
+els.keyInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    els.keySave.click();
+  }
+});
+els.keySheet.addEventListener('click', (e) => {
+  if (e.target === els.keySheet) hideKeySheet();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !els.keySheet.hidden) hideKeySheet();
+});
 
 load();
 setInterval(load, 30000);

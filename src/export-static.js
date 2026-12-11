@@ -11,9 +11,9 @@ import { createStore } from './store.js';
 import { buildState } from './app.js';
 
 const store = createStore(path.resolve('data/giveaways.json'));
-// The scheduled scanner runs every five minutes; tell the dashboard so its
-// "scanner" tile shows the real cadence instead of a blank.
-const state = buildState(store, { extra: { mode: 'static', intervalSeconds: 300 } });
+// Scanning is on demand, so the dashboard's scanner tile reads "On demand"
+// instead of implying a background schedule.
+const state = buildState(store, { extra: { mode: 'static' } });
 
 const outDir = path.resolve('public', 'data');
 fs.mkdirSync(outDir, { recursive: true });

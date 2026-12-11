@@ -1,15 +1,18 @@
 # Giveaway Hunter
 
-An automatic discovery dashboard for live Whatnot giveaways. It scans Whatnot's
-public live-show data on its own, classifies each giveaway, and ranks them the way
-you asked for: buyer giveaways first, then gift cards, Pokémon, NeeDoh, and
-everything else — lowest current viewer count first inside each category.
+An automatic discovery dashboard for live Whatnot giveaways. Press Scan and it
+searches Whatnot's public live-show data itself, classifies every giveaway, and ranks
+them the way you asked for: buyer giveaways first, then gift cards, Pokémon, NeeDoh,
+and everything else — lowest current viewer count first inside each category.
+
+You never type in a giveaway, a seller, or a viewer count. The only thing you press is
+Scan.
 
 There is no manual entry anywhere. Nothing is entered, bid on, bought, or sent.
 
 ## What it does
 
-- Discovers live shows running giveaways by itself, on a loop, on the server.
+- Discovers live shows running giveaways by itself when you press Scan.
 - Reads each show's public giveaway listings and the real `activeViewers` count.
 - Classifies every giveaway into one of five categories with deterministic rules.
 - Ranks within each category by the lowest current viewer count, ties broken by the
@@ -91,13 +94,29 @@ application itself always talks to the real data source.
 
 This repository is deployed for free, with no accounts beyond GitHub:
 
-- `.github/workflows/scan.yml` runs the real discovery engine every five minutes on
-  GitHub's runners, then publishes the dashboard state and deploys the site.
+- `.github/workflows/scan.yml` runs the real discovery engine on GitHub's runners when
+  the app asks it to, then publishes the dashboard state and deploys the site.
 - The site is served by GitHub Pages from `public/`, at
   `https://rippinash.github.io/giveaway-hunter/`.
 - Data lives in `data/giveaways.json` (scanner state) and `public/data/state.json`
-  (what the dashboard reads), both committed by the workflow so discovery continues
-  between runs. Nothing depends on your phone, your computer, or a browser tab.
+  (what the dashboard reads), both committed by the workflow so each scan builds on
+  the last one. Nothing depends on a browser tab staying open.
+
+### The Scan button
+
+Scanning happens in the cloud, never in the phone's browser: Whatnot sends no
+cross-origin permission, so a browser cannot query it directly. Pressing Scan starts
+the workflow with a key you create once.
+
+Create it at
+[GitHub token settings](https://github.com/settings/personal-access-tokens/new): name
+it anything, give it access to only this repository, and set **Actions** to **Read and
+write** — nothing else. Paste it into the app when it asks. The key is stored in your
+browser on that device, is never written into the repository, and can only start scans
+of this app. Delete it any time from the same settings page.
+
+If you run the app with `npm start` instead, Scan calls the local server directly and
+no key is needed.
 
 Because the source data is free and uncapped, this costs nothing and has no data
 limit. If you would rather run it on your own server, `npm start` serves the identical
