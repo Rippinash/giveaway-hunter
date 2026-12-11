@@ -175,7 +175,8 @@ async function readActiveGiveaway(showId, {
         const payload = frame[4] ?? {};
         if (type === 'phx_reply' && frame[1] === joinRef) {
           const productId = payload.response?.livestream?.activeGiveawayLiveProductId;
-          logger.info?.(`[auction-ws] ${showId}: join reply status=${payload.status ?? 'missing'} activeProductId=${Boolean(productId)}`);
+          const replyDetail = JSON.stringify(payload.response ?? payload).slice(0, 1200);
+          logger.info?.(`[auction-ws] ${showId}: join reply status=${payload.status ?? 'missing'} activeProductId=${Boolean(productId)} detail=${replyDetail}`);
           if (payload.status === 'ok' && productId) finish({ productId: String(productId), source: 'livestream_snapshot' }, 'snapshot');
           else if (payload.status !== 'ok') finish(null, 'join_rejected');
           return;
