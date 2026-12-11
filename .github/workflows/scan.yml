@@ -47,7 +47,6 @@ jobs:
       - name: Scan live giveaways (only on explicit Scan request)
         if: github.event_name == 'workflow_dispatch'
         run: node src/scan-once.js
-        continue-on-error: true
 
       - name: Publish dashboard state
         run: node src/export-static.js
