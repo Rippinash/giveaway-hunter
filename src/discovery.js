@@ -91,6 +91,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
           ...common, id, giveawayId: giveaway.id,
           status: 'active', active: true, category, buyerAppreciation,
           prize: title.slice(0, 400), prizeItems: [title], giveawayCount: 1,
+          verification: activeGiveaway?.source === 'active_listing_fallback' ? 'listing' : 'live-round',
           firstDiscoveredAt: existing?.firstDiscoveredAt ?? legacy?.firstDiscoveredAt ?? iso(at),
           endedAt: null,
         });

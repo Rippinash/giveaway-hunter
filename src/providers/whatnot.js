@@ -370,7 +370,29 @@ export function createWhatnotProvider({ fetchImpl = globalThis.fetch, endpoint =
       const shopFeed = shop?.liveShop?.feed?.objects ?? null;
       const listedGiveaways = extractGiveaways(shopFeed, id);
       logger.info?.(`[whatnot] show ${id}: eligible shop giveaways=${listedGiveaways.length}; with productId=${listedGiveaways.filter((g) => g.productId).length}`);
-      const activeGiveaway = listedGiveaways.length ? await readActiveGiveaway(id, { logger }) : null;
+      let activeGiveaway = null;
+      if (listedGiveaways.length) {
+        activeGiveaway = await readActiveGiveaway(id, { logger });
+        if (!activeGiveaway) {
+          // Whatnot returns 403 on public_auction joins for unsigned clients.
+          // Fall back to ACTIVE giveaway listings attached to this live show.
+          const ranked = [...listedGiveaways].sort((a, b) => {
+            if (Boolean(b.buyerAppreciation) !== Boolean(a.buyerAppreciation)) {
+              return Number(Boolean(b.buyerAppreciation)) - Number(Boolean(a.buyerAppreciation));
+            }
+            return String(a.id).localeCompare(String(b.id));
+          });
+          const pick = ranked[0];
+          if (pick) {
+            activeGiveaway = {
+              productId: pick.productId || pick.id,
+              listingId: pick.id,
+              source: 'active_listing_fallback',
+            };
+            logger.info?.(`[whatnot] show ${id}: WS active round unavailable; ACTIVE listing fallback id=${pick.id}`);
+          }
+        }
+      }
       return { stream, shop: shopFeed, activeGiveaway };
     },
   };
