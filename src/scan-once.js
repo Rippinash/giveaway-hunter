@@ -13,7 +13,7 @@ const discovery = createDiscovery({
   config: {
     maxRequestsPerScan: intEnv('MAX_REQUESTS_PER_SCAN', 130),
     maxDetailFetches: intEnv('MAX_DETAIL_FETCHES', 60),
-    endedGraceSeconds: intEnv('ENDED_GRACE_SECONDS', 600),
+    endedGraceSeconds: intEnv('ENDED_GRACE_SECONDS', 1800),
   },
 });
 const result = await discovery.scan();
