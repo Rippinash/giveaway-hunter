@@ -26,6 +26,7 @@ function publicItem(record) {
     entered: Boolean(record.entered),
     hidden: Boolean(record.hidden),
     buyerAppreciation: Boolean(record.buyerAppreciation),
+    verification: record.verification ?? null,
   };
 }
 
