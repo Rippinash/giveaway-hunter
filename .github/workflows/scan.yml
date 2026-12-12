@@ -10,6 +10,9 @@ name: Scan and publish
 # whatever the last scan found.
 on:
   workflow_dispatch:
+  # Automatic scans so the phone app stays fresh without a computer
+  schedule:
+    - cron: '*/10 * * * *'
   push:
     branches: [main]
     paths:
@@ -44,8 +47,8 @@ jobs:
       - name: Test
         run: npm test
 
-      - name: Scan live giveaways (only on explicit Scan request)
-        if: github.event_name == 'workflow_dispatch'
+      - name: Scan live giveaways (manual or scheduled)
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
         run: node src/scan-once.js
 
       - name: Publish dashboard state
