@@ -48,7 +48,7 @@ jobs:
         run: npm test
 
       - name: Scan live giveaways (manual or scheduled)
-        if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'push'
         run: node src/scan-once.js
 
       - name: Publish dashboard state
