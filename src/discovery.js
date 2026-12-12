@@ -206,17 +206,12 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
         }
       }
 
-      // The dashboard is a snapshot of this scan, not a rolling cache.
-      // Anything not confirmed by a successful detail read in this scan is removed.
-      // Search sightings and stale cache entries never qualify as confirmation.
-      let notRefreshed = 0;
-      for (const record of store.all()) {
-        if (record.active && record.lastConfirmedScanId !== scanId) {
-          store.putGiveaway({ ...record, active: false, status: 'ended', endedAt: iso(now()), lastUpdatedAt: iso(now()) });
-          notRefreshed += 1;
-        }
-      }
-      const ended = notRefreshed + retireStale(now());
+      // A scan only has enough request budget to inspect a portion of live rooms.
+      // Do not end an otherwise-active giveaway merely because its room was not
+      // selected in this particular scan. Retire it only after the confirmation
+      // grace period expires, or immediately after its room was successfully
+      // checked and the live round is no longer present.
+      const ended = retireStale(now());
       const finishedAt = now();
       const totalRequests = (provider.requests ?? 0) - startRequests;
       Object.assign(stats, {
