@@ -19,7 +19,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
   const cfg = {
     queries: ['giveaway', 'buyer appreciation', 'gift card giveaway', 'pokemon giveaway', 'needoh giveaway'],
     pagesPerQuery: 2, maxRequestsPerScan: 90, maxDetailFetches: 35,
-    discoveryShare: 0.45, endedGraceSeconds: 1200,
+    discoveryShare: 0.45, endedGraceSeconds: 1800,
     detailRefreshSeconds: 0, recheckNoGiveawaySeconds: 900, ...config,
   };
   const stats = {
@@ -163,7 +163,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
           const tracked = latestByShow.get(show.id);
           const age = (now() - Date.parse(tracked?.lastDetailCheckAt ?? 0)) / 1000;
           if (!tracked || age >= cfg.recheckNoGiveawaySeconds) {
-            queueByShow.set(show.id, { showId: show.id, fallback: show, priority: 0 });
+            queueByShow.set(show.id, { showId: show.id, fallback: show, priority: tracked ? 2 : 1, lastDetailCheckAt: tracked?.lastDetailCheckAt ?? null });
           }
         }
       }
@@ -182,17 +182,32 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
           const record = refreshByShow.get(showId);
           // Migrate old combined show cards before spending the limited detail budget
           // on already-individual records.
-          const priority = record?.id?.startsWith('show:') ? -1 : 1;
-          queueByShow.set(showId, { showId, fallback: null, priority });
+          const priority = record?.id?.startsWith('show:') ? -1 : 0;
+          queueByShow.set(showId, { showId, fallback: null, priority, lastDetailCheckAt: record?.lastDetailCheckAt ?? null });
         }
       }
 
-      const queue = [...queueByShow.values()].sort((a, b) => a.priority - b.priority);
+      const queue = [...queueByShow.values()].sort((a, b) => {
+        if (a.priority !== b.priority) return a.priority - b.priority;
+        return (Date.parse(a.lastDetailCheckAt ?? 0) || 0) - (Date.parse(b.lastDetailCheckAt ?? 0) || 0);
+      });
       const used = (provider.requests ?? 0) - startRequests;
       const maxFetches = Math.min(cfg.maxDetailFetches, Math.floor(Math.max(0, requestBudget - used) / 2));
+      // Reserve half of each scan for refreshing known active rooms and half
+      // for discovering new rooms. This prevents either group starving forever.
+      const activeQueue = queue.filter((job) => job.priority <= 0);
+      const discoveryQueue = queue.filter((job) => job.priority > 0);
+      const activeSlots = Math.min(activeQueue.length, Math.ceil(maxFetches / 2));
+      const jobs = [
+        ...activeQueue.slice(0, activeSlots),
+        ...discoveryQueue.slice(0, Math.max(0, maxFetches - activeSlots)),
+      ];
+      if (jobs.length < maxFetches) {
+        jobs.push(...activeQueue.slice(activeSlots, activeSlots + maxFetches - jobs.length));
+      }
       let newGiveaways = 0;
       let fetched = 0;
-      for (const job of queue.slice(0, maxFetches)) {
+      for (const job of jobs) {
         try {
           const detail = await provider.getShow(job.showId);
           fetched += 1;
