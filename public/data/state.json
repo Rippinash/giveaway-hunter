@@ -4,12 +4,12 @@
   "status": {
     "scanning": false,
     "provider": "whatnot-graphql",
-    "lastScanAt": "2026-12-12T15:33:09.696Z",
-    "lastScanOkAt": "2026-12-12T15:33:09.696Z",
+    "lastScanAt": "2026-12-12T22:32:33.483Z",
+    "lastScanOkAt": "2026-12-12T22:32:33.483Z",
     "lastScanError": null,
-    "scanCount": 39,
-    "lastRunRequests": 129,
-    "lastRunCandidates": 121,
+    "scanCount": 40,
+    "lastRunRequests": 130,
+    "lastRunCandidates": 176,
     "intervalSeconds": null,
     "staleAfterSeconds": 900,
     "isStale": true
