@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T23:38:39.956Z",
+  "generatedAt": "2026-12-12T23:46:25.468Z",
   "brand": "Giveaway Hunter",
   "status": {
     "scanning": false,
@@ -15,15 +15,15 @@
     "isStale": false
   },
   "totals": {
-    "active": 17,
+    "active": 22,
     "hidden": 0,
     "entered": 0,
     "byCategory": {
-      "bag": 10,
+      "bag": 12,
       "giftcard": 3,
-      "pokemon": 2,
+      "pokemon": 4,
       "needoh": 0,
-      "other": 2
+      "other": 3
     }
   },
   "groups": [
@@ -31,8 +31,58 @@
       "category": "bag",
       "label": "Buyer Appreciation",
       "short": "BAG",
-      "count": 10,
+      "count": 12,
       "items": [
+        {
+          "id": "giveaway:2a2ab606-4b0e-4a36-b621-3caf98e21f1c:TGlzdGluZ05vZGU6Mjc0NzAzMDM5Mg==",
+          "showId": "2a2ab606-4b0e-4a36-b621-3caf98e21f1c",
+          "category": "bag",
+          "categoryLabel": "Buyer Appreciation",
+          "categoryShort": "BAG",
+          "prize": "$20 BUYERS GIVEAWAY",
+          "prizeItems": [
+            "$20 BUYERS GIVEAWAY"
+          ],
+          "giveawayCount": 1,
+          "seller": "cgjewelryhouse",
+          "showTitle": "🔥 CRAZY SATURDAY! THE MADNESS CONTINUES! ⚡ SUDDEN DEATH MODE TODAY! 🤯 INSANE PRICES! ❤️ 🎁 WHATNOT GIFT CARDS & BUYER GIVEAWAY!",
+          "viewers": 49,
+          "viewersUpdatedAt": "2026-12-12T23:39:26.920Z",
+          "showStartTime": 1797095647013,
+          "firstDiscoveredAt": "2026-12-12T22:47:25.367Z",
+          "lastUpdatedAt": "2026-12-12T23:39:26.920Z",
+          "url": "https://www.whatnot.com/live/2a2ab606-4b0e-4a36-b621-3caf98e21f1c",
+          "status": "active",
+          "active": true,
+          "entered": false,
+          "hidden": false,
+          "buyerAppreciation": true
+        },
+        {
+          "id": "giveaway:d514633a-b860-4cd0-9127-802915ce5e08:TGlzdGluZ05vZGU6Mjc0NzQyMTUxMQ==",
+          "showId": "d514633a-b860-4cd0-9127-802915ce5e08",
+          "category": "bag",
+          "categoryLabel": "Buyer Appreciation",
+          "categoryShort": "BAG",
+          "prize": "KÄUFER SUPRISE",
+          "prizeItems": [
+            "KÄUFER SUPRISE"
+          ],
+          "giveawayCount": 1,
+          "seller": "3stconcept",
+          "showTitle": "🇩🇪 8000 FOLLOWER SPECIAL ‼️ Sneaker + Streetwear + GIVEAWAYS ‼️ NIKE ADIDAS NB Karl Kani and more‼️",
+          "viewers": 59,
+          "viewersUpdatedAt": "2026-12-12T23:39:23.275Z",
+          "showStartTime": 1797102966015,
+          "firstDiscoveredAt": "2026-12-12T22:47:17.450Z",
+          "lastUpdatedAt": "2026-12-12T23:39:23.275Z",
+          "url": "https://www.whatnot.com/live/d514633a-b860-4cd0-9127-802915ce5e08",
+          "status": "active",
+          "active": true,
+          "entered": false,
+          "hidden": false,
+          "buyerAppreciation": true
+        },
         {
           "id": "giveaway:72d67b87-2e49-4675-b2ad-b89c935f5bf3:TGlzdGluZ05vZGU6Mjc0NzA2ODIyOA==",
           "showId": "72d67b87-2e49-4675-b2ad-b89c935f5bf3",
@@ -372,7 +422,7 @@
       "category": "pokemon",
       "label": "Pokémon",
       "short": "Pokémon",
-      "count": 2,
+      "count": 4,
       "items": [
         {
           "id": "giveaway:27c3dc5e-9c66-4fed-8187-d4c29e770999:TGlzdGluZ05vZGU6Mjc0Nzk1MjgyMw==",
@@ -423,6 +473,56 @@
           "entered": false,
           "hidden": false,
           "buyerAppreciation": false
+        },
+        {
+          "id": "giveaway:435b83e4-41b9-45d6-82cf-6b34f06c7461:TGlzdGluZ05vZGU6Mjc0MTc0NzQxNQ==",
+          "showId": "435b83e4-41b9-45d6-82cf-6b34f06c7461",
+          "category": "pokemon",
+          "categoryLabel": "Pokémon",
+          "categoryShort": "Pokémon",
+          "prize": "Free Pokemon Pack.",
+          "prizeItems": [
+            "Free Pokemon Pack."
+          ],
+          "giveawayCount": 1,
+          "seller": "kickzstop",
+          "showTitle": "🇬🇧 Huge Xmas Bargains 🔥 £1 Start Trainers 🔥 Sol De Janeiro 🔥  Pokemon🔥 ",
+          "viewers": 210,
+          "viewersUpdatedAt": "2026-12-12T23:39:24.274Z",
+          "showStartTime": 1797108217237,
+          "firstDiscoveredAt": "2026-12-12T22:47:20.869Z",
+          "lastUpdatedAt": "2026-12-12T23:39:24.274Z",
+          "url": "https://www.whatnot.com/live/435b83e4-41b9-45d6-82cf-6b34f06c7461",
+          "status": "active",
+          "active": true,
+          "entered": false,
+          "hidden": false,
+          "buyerAppreciation": false
+        },
+        {
+          "id": "giveaway:ce03c0bf-b7ac-46bd-b551-6f024abb7f3a:TGlzdGluZ05vZGU6Mjc0Njc0NDM0NA==",
+          "showId": "ce03c0bf-b7ac-46bd-b551-6f024abb7f3a",
+          "category": "pokemon",
+          "categoryLabel": "Pokémon",
+          "categoryShort": "Pokémon",
+          "prize": "2 RANDOM BOOSTER PACKS!",
+          "prizeItems": [
+            "2 RANDOM BOOSTER PACKS!"
+          ],
+          "giveawayCount": 1,
+          "seller": "premier_auction_house",
+          "showTitle": "$50 MILLION SLAB & SEALED SELLOUT W/ M",
+          "viewers": 220,
+          "viewersUpdatedAt": "2026-12-12T23:39:27.722Z",
+          "showStartTime": 1797103933446,
+          "firstDiscoveredAt": "2026-12-12T22:47:35.859Z",
+          "lastUpdatedAt": "2026-12-12T23:39:27.722Z",
+          "url": "https://www.whatnot.com/live/ce03c0bf-b7ac-46bd-b551-6f024abb7f3a",
+          "status": "active",
+          "active": true,
+          "entered": false,
+          "hidden": false,
+          "buyerAppreciation": false
         }
       ]
     },
@@ -437,8 +537,33 @@
       "category": "other",
       "label": "Other Giveaways",
       "short": "Other",
-      "count": 2,
+      "count": 3,
       "items": [
+        {
+          "id": "giveaway:8b1520b5-4ad7-4f22-8017-60862f39ba04:TGlzdGluZ05vZGU6Mjc0NjQ5ODQ1Mw==",
+          "showId": "8b1520b5-4ad7-4f22-8017-60862f39ba04",
+          "category": "other",
+          "categoryLabel": "Other Giveaways",
+          "categoryShort": "Other",
+          "prize": "Givvy Goblin Food! BOOKMARK SHOWS! #3",
+          "prizeItems": [
+            "Givvy Goblin Food! BOOKMARK SHOWS! #3"
+          ],
+          "giveawayCount": 1,
+          "seller": "salutebreaks",
+          "showTitle": "Series 23! All Hail The GOAT!! 4 Main Chases!! over 70 Downtowns and Uptowns! Huge Buyer's Givvys. MASSIVE GRAILS!",
+          "viewers": 25,
+          "viewersUpdatedAt": "2026-12-12T23:39:26.068Z",
+          "showStartTime": 1797112777818,
+          "firstDiscoveredAt": "2026-12-12T22:47:24.226Z",
+          "lastUpdatedAt": "2026-12-12T23:39:26.068Z",
+          "url": "https://www.whatnot.com/live/8b1520b5-4ad7-4f22-8017-60862f39ba04",
+          "status": "active",
+          "active": true,
+          "entered": false,
+          "hidden": false,
+          "buyerAppreciation": false
+        },
         {
           "id": "giveaway:556fb5da-94a8-4bcb-b1eb-c7b4ddb31421:TGlzdGluZ05vZGU6Mjc0NzczMzA0MQ==",
           "showId": "556fb5da-94a8-4bcb-b1eb-c7b4ddb31421",
