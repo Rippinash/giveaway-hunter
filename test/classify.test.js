@@ -84,3 +84,13 @@ test('multiple prize items are all considered', () => {
 test('accented Pokemon text still matches', () => {
   assert.equal(classifyGiveaway({ prize: 'POKÉMON booster pack' }), CATEGORY.POKEMON);
 });
+
+test('generic trading-card terms do not misclassify Magic the Gathering as Pokemon', () => {
+  for (const prize of [
+    'FREE MTG SINGLE WITH A CHANCE AT A REALITY FRACTURE BOOSTER BOX!',
+    'Magic the Gathering TCG booster pack',
+    'PSA 10 graded trading card',
+  ]) {
+    assert.equal(classifyGiveaway({ prize }), CATEGORY.OTHER, prize);
+  }
+});
