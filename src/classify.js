@@ -80,23 +80,23 @@ const GIFTCARD_PATTERNS = [
 // Pokemon covers sealed product, singles, slabs and graded cards.
 const POKEMON_PATTERNS = [
   /\bpoke\s?mon\b/,
-  /\btcg\b/,
+
   /\betbs?\b/,
   /\belite\s+trainer\s+box(?:es)?\b/,
   /\btrainer\s+box(?:es)?\b/,
-  /\bbooster\s+box(?:es)?\b/,
+
   /\bbooster\s+bundle(?:s)?\b/,
-  /\bbooster\s+pack(?:s)?\b/,
-  /\bcollection\s+box(?:es)?\b/,
+
+
   /\bultra\s+premium\s+collection\b/,
   /\bpremium\s+collection\b/,
   /\btins?\b.*\bpoke\s?mon\b/,
   /\bpoke\s?mon\b.*\btins?\b/,
-  /\bslabs?\b/,
-  /\bpsa\s?\d*/,
-  /\bcgc\s?\d*/,
-  /\bbgs\s?\d*/,
-  /\bgraded\s+(?:card|cards|poke)/,
+
+
+
+
+
   /\billustration\s+rare(?:s)?\b/,
   /\bspecial\s+illustration\s+rare(?:s)?\b/,
   /\balt(?:ernate)?\s+art(?:s)?\b/,
