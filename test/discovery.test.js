@@ -198,7 +198,7 @@ test('a show that stops running giveaways is retired', async () => {
   assert.equal(store.getGiveaway('giveaway:s1:l1').status, 'ended');
 });
 
-test('a giveaway missing from the latest scan is removed immediately', async () => {
+test('a giveaway survives scans where its room was not selected, then expires after the grace period', async () => {
   const store = tmpStore();
   let results = [show('s1', 5), show('s2', 7)];
   const provider = fakeProvider({
@@ -209,14 +209,23 @@ test('a giveaway missing from the latest scan is removed immediately', async () 
     }),
   });
 
-  const discovery = createDiscovery({ provider, store, logger: quiet });
+  let nowMs = Date.parse('2026-03-01T00:00:00Z');
+  const discovery = createDiscovery({
+    provider, store, logger: quiet, now: () => nowMs,
+    config: { endedGraceSeconds: 600, detailRefreshSeconds: 999999 },
+  });
   await discovery.scan();
   assert.equal(store.getGiveaway('giveaway:s1:l1').active, true);
   assert.equal(store.getGiveaway('giveaway:s2:l1').active, true);
 
   results = [show('s1', 4)];
+  nowMs += 60_000;
   await discovery.scan();
   assert.equal(store.getGiveaway('giveaway:s1:l1').active, true);
+  assert.equal(store.getGiveaway('giveaway:s2:l1').active, true);
+
+  nowMs += 11 * 60_000;
+  await discovery.scan();
   assert.equal(store.getGiveaway('giveaway:s2:l1').active, false);
 });
 
