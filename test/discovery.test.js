@@ -522,7 +522,7 @@ test('prize descriptions improve classification and live entry counts are shown'
   assert.equal(record.entryCount, 23);
 });
 
-test('all failed live-show searches fail the scan and preserve active records', async () => {
+test('all failed live-show searches still expire giveaways older than five minutes', async () => {
   const store = tmpStore();
   const old = '2026-03-01T00:00:00.000Z';
   store.putGiveaway({
@@ -543,6 +543,19 @@ test('all failed live-show searches fail the scan and preserve active records', 
   const result = await discovery.scan();
   assert.equal(result.ok, false);
   assert.equal(result.reason, 'DISCOVERY_UNAVAILABLE');
-  assert.equal(store.getGiveaway('giveaway:s1:old').active, true);
+  assert.equal(store.getGiveaway('giveaway:s1:old').active, false);
+  assert.equal(store.getGiveaway('giveaway:s1:old').status, 'ended');
   assert.equal(store.meta.lastScanOkAt, null);
+});
+
+
+test('the default expiry window is exactly five minutes', async () => {
+  const store = tmpStore();
+  let nowMs = Date.parse('2026-03-01T00:00:00Z');
+  const provider = fakeProvider({
+    search: () => [],
+    detail: () => null,
+  });
+  const discovery = createDiscovery({ provider, store, logger: quiet, now: () => nowMs });
+  assert.equal(discovery.config.endedGraceSeconds, 300);
 });
