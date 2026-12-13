@@ -14552,8 +14552,8 @@
       "lastConfirmedScanId": "2026-12-13T18:43:50.387Z:74",
       "id": "giveaway:044941a0-16ca-4879-b845-5cee28cb84f2:TGlzdGluZ05vZGU6Mjc0OTI0NTEyOA==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc0OTI0NTEyOA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "giftcard",
       "buyerAppreciation": false,
       "prize": "$10 Whatnot Gift Card",
@@ -14564,7 +14564,7 @@
       "giveawayCount": 1,
       "verification": "live-round",
       "firstDiscoveredAt": "2026-12-13T15:46:38.969Z",
-      "endedAt": null
+      "endedAt": "2026-12-13T18:46:05.537Z"
     },
     "giveaway:8f166f4c-4caf-48bf-b9f9-2aed8f8cbbbd:TGlzdGluZ05vZGU6Mjc1MDU3NjMxMw==": {
       "showId": "8f166f4c-4caf-48bf-b9f9-2aed8f8cbbbd",
@@ -14685,8 +14685,8 @@
       "lastConfirmedScanId": "2026-12-13T18:43:50.387Z:74",
       "id": "giveaway:f2329940-9955-4d69-99aa-ca5c3c51a528:TGlzdGluZ05vZGU6Mjc1MDk2MjY5NQ==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc1MDk2MjY5NQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "2 RANDOM BOOSTER PACKS",
@@ -14697,7 +14697,7 @@
       "giveawayCount": 1,
       "verification": "live-round",
       "firstDiscoveredAt": "2026-12-13T16:12:10.525Z",
-      "endedAt": null
+      "endedAt": "2026-12-13T18:46:05.909Z"
     },
     "giveaway:0e1b1d2a-4dc1-4754-b04b-3ca98a2c1087:TGlzdGluZ05vZGU6Mjc1MDE1MjE2Ng==": {
       "showId": "0e1b1d2a-4dc1-4754-b04b-3ca98a2c1087",
@@ -15158,8 +15158,8 @@
       "lastConfirmedScanId": "2026-12-13T18:43:50.387Z:74",
       "id": "giveaway:acd396e9-d843-4983-881a-4deb0dfb3b45:TGlzdGluZ05vZGU6Mjc1MDk4MzczOQ==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc1MDk4MzczOQ==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "✨️FREE CRYSTALS✨️",
@@ -15170,7 +15170,7 @@
       "giveawayCount": 1,
       "verification": "live-round",
       "firstDiscoveredAt": "2026-12-13T16:42:54.875Z",
-      "endedAt": null
+      "endedAt": "2026-12-13T18:46:06.945Z"
     },
     "giveaway:2bb0483c-e48b-429d-900a-67093ab68b89:TGlzdGluZ05vZGU6Mjc1MTI1MzkxMQ==": {
       "showId": "2bb0483c-e48b-429d-900a-67093ab68b89",
@@ -15706,8 +15706,8 @@
       "lastConfirmedScanId": "2026-12-13T18:43:50.387Z:74",
       "id": "giveaway:e118fea3-120b-4050-a3c5-69b537d7f8ab:TGlzdGluZ05vZGU6Mjc1MTU1NzczMA==",
       "giveawayId": "TGlzdGluZ05vZGU6Mjc1MTU1NzczMA==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "Jade Eye Massage Roller",
@@ -15718,7 +15718,7 @@
       "giveawayCount": 1,
       "verification": "live-round",
       "firstDiscoveredAt": "2026-12-13T18:24:05.728Z",
-      "endedAt": null
+      "endedAt": "2026-12-13T18:46:09.119Z"
     },
     "giveaway:b3540fe0-dff5-4438-9036-16e54b43c17a:TGlzdGluZ05vZGU6Mjc1MTU4MzQyOQ==": {
       "showId": "b3540fe0-dff5-4438-9036-16e54b43c17a",

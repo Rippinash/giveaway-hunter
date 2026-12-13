@@ -23,7 +23,7 @@
       "giftcard": 8,
       "pokemon": 0,
       "needoh": 0,
-      "other": 13
+      "other": 10
     }
   },
   "groups": [
@@ -181,10 +181,10 @@
           "category": "giftcard",
           "categoryLabel": "Gift Cards",
           "categoryShort": "Gift Card",
-          "prize": "$10 Whatnot Gift Card",
+          "prize": "$5 Whatnot Gift Card",
           "prizeDescription": "",
           "prizeItems": [
-            "$10 Whatnot Gift Card"
+            "$5 Whatnot Gift Card"
           ],
           "giveawayCount": 1,
           "seller": "spacenarwhalz",
@@ -255,6 +255,33 @@
           "hidden": false,
           "buyerAppreciation": false,
           "verification": "live-round"
+        },
+        {
+          "id": "giveaway:a14f9648-0fa2-4bce-a7d0-41de4c4fb950:TGlzdGluZ05vZGU6Mjc1MTUwMjc5Nw==",
+          "showId": "a14f9648-0fa2-4bce-a7d0-41de4c4fb950",
+          "category": "giftcard",
+          "categoryLabel": "Gift Cards",
+          "categoryShort": "Gift Card",
+          "prize": "£5 Whatnot Gift Card",
+          "prizeDescription": "",
+          "prizeItems": [
+            "£5 Whatnot Gift Card"
+          ],
+          "giveawayCount": 1,
+          "seller": "sneakerstockpileuk",
+          "showTitle": "🇬🇧 🔥FREE CAR & 1000+ £1 SNEAKERS🔥",
+          "viewers": 768,
+          "viewersUpdatedAt": "2026-12-13T18:46:10.364Z",
+          "showStartTime": 1797184802066,
+          "firstDiscoveredAt": "2026-12-13T18:37:14.140Z",
+          "lastUpdatedAt": "2026-12-13T18:46:10.364Z",
+          "url": "https://www.whatnot.com/live/a14f9648-0fa2-4bce-a7d0-41de4c4fb950",
+          "status": "active",
+          "active": true,
+          "entered": false,
+          "hidden": false,
+          "buyerAppreciation": false,
+          "verification": "live-round"
         }
       ]
     },
@@ -276,7 +303,7 @@
       "category": "other",
       "label": "Other Giveaways",
       "short": "Other",
-      "count": 13,
+      "count": 10,
       "items": [
         {
           "id": "giveaway:af4d05c1-60d0-483a-bc5a-9b4e4faf3982:TGlzdGluZ05vZGU6MjcyMDUwODYxOQ==",
@@ -379,6 +406,33 @@
           "firstDiscoveredAt": "2026-12-13T18:24:02.670Z",
           "lastUpdatedAt": "2026-12-13T18:43:58.685Z",
           "url": "https://www.whatnot.com/live/a071d22e-edd7-434c-9cd9-1670b8c95f49",
+          "status": "active",
+          "active": true,
+          "entered": false,
+          "hidden": false,
+          "buyerAppreciation": false,
+          "verification": "live-round"
+        },
+        {
+          "id": "giveaway:93d7880c-b08e-4c46-be22-ffc38c44cafd:TGlzdGluZ05vZGU6MjY1MTU0MTY2Mw==",
+          "showId": "93d7880c-b08e-4c46-be22-ffc38c44cafd",
+          "category": "other",
+          "categoryLabel": "Other Giveaways",
+          "categoryShort": "Other",
+          "prize": "Giveaway",
+          "prizeDescription": "Free random fandom sticker!",
+          "prizeItems": [
+            "Giveaway"
+          ],
+          "giveawayCount": 1,
+          "seller": "random_fandom",
+          "showTitle": "151 PALOOZA - UPC GIVEAWAY @ MASTER SET",
+          "viewers": 58,
+          "viewersUpdatedAt": "2026-12-13T18:46:04.901Z",
+          "showStartTime": 1797174059896,
+          "firstDiscoveredAt": "2026-12-13T15:33:11.984Z",
+          "lastUpdatedAt": "2026-12-13T18:46:04.901Z",
+          "url": "https://www.whatnot.com/live/93d7880c-b08e-4c46-be22-ffc38c44cafd",
           "status": "active",
           "active": true,
           "entered": false,
