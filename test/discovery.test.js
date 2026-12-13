@@ -559,3 +559,30 @@ test('the default expiry window is exactly five minutes', async () => {
   const discovery = createDiscovery({ provider, store, logger: quiet, now: () => nowMs });
   assert.equal(discovery.config.endedGraceSeconds, 300);
 });
+
+
+test('live-show discovery advances saved search cursors and rotates query order', async () => {
+  const store = tmpStore();
+  const calls = [];
+  let callNumber = 0;
+  const provider = {
+    name: 'fake',
+    requests: 0,
+    async searchLiveShows({ query, after }) {
+      calls.push({ query, after });
+      this.requests += 1;
+      callNumber += 1;
+      return { shows: [], endCursor: `cursor-${callNumber}`, hasNextPage: true };
+    },
+    async getShow() { throw new Error('no show details expected'); },
+  };
+  const discovery = createDiscovery({
+    provider, store, logger: quiet,
+    config: { queries: ['giveaway', 'pokemon giveaway'], maxRequestsPerScan: 20, discoveryShare: 0.5 },
+  });
+  await discovery.scan();
+  await discovery.scan();
+  assert.deepEqual(calls.map((call) => call.query), ['giveaway', 'pokemon giveaway', 'pokemon giveaway', 'giveaway']);
+  assert.equal(calls[2].after, 'cursor-2');
+  assert.equal(calls[3].after, 'cursor-1');
+});
