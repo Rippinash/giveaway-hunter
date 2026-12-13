@@ -443,6 +443,33 @@
           "verification": "live-round"
         },
         {
+          "id": "giveaway:93d7880c-b08e-4c46-be22-ffc38c44cafd:TGlzdGluZ05vZGU6MjY1MTU0MTY2Mw==",
+          "showId": "93d7880c-b08e-4c46-be22-ffc38c44cafd",
+          "category": "other",
+          "categoryLabel": "Other Giveaways",
+          "categoryShort": "Other",
+          "prize": "Giveaway",
+          "prizeDescription": "Free random fandom sticker!",
+          "prizeItems": [
+            "Giveaway"
+          ],
+          "giveawayCount": 1,
+          "seller": "random_fandom",
+          "showTitle": "151 PALOOZA - UPC GIVEAWAY @ MASTER SET",
+          "viewers": 69,
+          "viewersUpdatedAt": "2026-12-13T15:34:07.224Z",
+          "showStartTime": 1797174059896,
+          "firstDiscoveredAt": "2026-12-13T15:34:07.224Z",
+          "lastUpdatedAt": "2026-12-13T15:34:07.224Z",
+          "url": "https://www.whatnot.com/live/93d7880c-b08e-4c46-be22-ffc38c44cafd",
+          "status": "active",
+          "active": true,
+          "entered": false,
+          "hidden": false,
+          "buyerAppreciation": false,
+          "verification": "live-round"
+        },
+        {
           "id": "giveaway:200e4e0d-bbb0-42bb-9807-bb3e13846ba9:TGlzdGluZ05vZGU6Mjc1MDc5MzUyOA==",
           "showId": "200e4e0d-bbb0-42bb-9807-bb3e13846ba9",
           "category": "other",
