@@ -19,7 +19,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
   const cfg = {
     queries: ['giveaway', 'buyer appreciation', 'gift card giveaway', 'pokemon giveaway', 'needoh giveaway'],
     pagesPerQuery: 2, maxRequestsPerScan: 90, maxDetailFetches: 35,
-    discoveryShare: 0.45, endedGraceSeconds: 600,
+    discoveryShare: 0.45, endedGraceSeconds: 300,
     detailRefreshSeconds: 0, recheckNoGiveawaySeconds: 900, ...config,
   };
   const stats = {
@@ -144,7 +144,10 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
       const collected = await collectCandidates(Math.max(1, Math.floor(requestBudget * cfg.discoveryShare)));
       const { candidates, failures: searchFailures, successfulQueries } = collected;
       if (successfulQueries === 0) {
-        const error = new Error('Whatnot discovery failed: every live-show search request failed. Your existing results were left untouched.');
+        // Even if Whatnot search is temporarily unavailable, do not keep old
+        // giveaway cards visible beyond their five-minute confirmation window.
+        retireStale(now());
+        const error = new Error('Whatnot discovery failed: every live-show search request failed.');
         error.code = 'DISCOVERY_UNAVAILABLE';
         throw error;
       }
