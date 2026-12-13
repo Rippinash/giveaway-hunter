@@ -149,7 +149,7 @@ function buildCard(item) {
   node.querySelector('.prize').textContent = item.prize || 'Giveaway';
   node.querySelector('.prize').title = item.prize || 'Giveaway';
   const description = node.querySelector('.prize-description');
-  const descriptionText = String(item.prizeDescription ?? '').replace(/\\s+/g, ' ').trim();
+  const descriptionText = String(item.prizeDescription ?? '').replace(/\s+/g, ' ').trim();
   if (descriptionText && descriptionText.toLowerCase() !== String(item.prize ?? '').trim().toLowerCase()) {
     description.textContent = descriptionText;
     description.title = descriptionText;
