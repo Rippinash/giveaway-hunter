@@ -47,7 +47,7 @@ function filterLocally(data) {
       .filter(
         (item) =>
           !q ||
-          [item.prize, item.showTitle, item.seller, item.categoryLabel]
+          [item.prize, item.prizeDescription, item.showTitle, item.seller, item.categoryLabel]
             .join(' ')
             .toLowerCase()
             .includes(q),
@@ -237,9 +237,9 @@ function render() {
   els.updatedAt.textContent = status.lastScanOkAt ? timeAgo(status.lastScanOkAt) : '—';
   els.updatedAt.title = status.lastScanOkAt ? new Date(status.lastScanOkAt).toLocaleString() : '';
 
-  if (state.scanning) {
+  if (state.scanning || state.pendingScan) {
     els.statusDot.className = 'status-dot scanning';
-    els.statusText.textContent = 'Scanning Whatnot…';
+    els.statusText.textContent = state.pendingScan && !state.scanning ? 'Scan still running on GitHub' : 'Scanning Whatnot…';
     els.scanBtn.classList.add('spinning');
   } else if (status.lastScanError) {
     els.statusDot.className = 'status-dot err';
@@ -625,7 +625,7 @@ async function runScan() {
     state.pendingScan = { baseline, startedAt, runId: result.runId ?? state.pendingScan?.runId ?? null };
     savePendingScan();
     render();
-    setProgress(100, 'Scan is taking longer than usual', 'The scan is still being monitored by GitHub. Tap “Check scan” to reconnect without starting another scan.');
+    setProgress(92, 'Scan is taking longer than usual', 'The scan is still being monitored by GitHub. Tap “Check scan” to reconnect without starting another scan.');
     els.statusDot.className = 'status-dot scanning';
     els.statusText.textContent = 'Scan still running on GitHub';
     return;
