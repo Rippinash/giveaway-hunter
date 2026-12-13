@@ -1,7 +1,7 @@
 // Shell cache so the dashboard opens instantly and survives a flaky
 // connection. API responses always go to the network.
-const CACHE = 'giveaway-hunter-v1';
-const SHELL = ['./', './index.html', './styles.css?v=4', './app.js?v=4', './manifest.webmanifest'];
+const CACHE = 'giveaway-hunter-v2';
+const SHELL = ['./', './index.html', './styles.css?v=5', './app.js?v=5', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

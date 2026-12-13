@@ -469,3 +469,47 @@ test('credit giveaways are accepted only inside an explicitly labeled giveaway s
   };
   assert.deepEqual(extractGiveaways(feed, 's1').map((item) => item.id), ['live-credit']);
 });
+
+
+test('prize descriptions improve classification and live entry counts are shown', async () => {
+  const store = tmpStore();
+  const provider = fakeProvider({
+    search: () => [show('s-desc', 12)],
+    detail: (id) => ({
+      stream: show(id, 12),
+      shop: shopFeed([listing('l-desc', 'Mystery item', { showId: id, description: 'Sealed Pokémon booster bundle' })]),
+      activeGiveaway: { productId: 'l-desc', entryCount: 23, source: 'giveaway_entry_count_updated' },
+    }),
+  });
+  const discovery = createDiscovery({ provider, store, logger: quiet });
+  const result = await discovery.scan();
+  assert.equal(result.ok, true);
+  const record = store.getGiveaway('giveaway:s-desc:l-desc');
+  assert.equal(record.category, CATEGORY.POKEMON);
+  assert.equal(record.entryCount, 23);
+});
+
+test('all failed live-show searches fail the scan and preserve active records', async () => {
+  const store = tmpStore();
+  const old = '2026-03-01T00:00:00.000Z';
+  store.putGiveaway({
+    id: 'giveaway:s1:old', showId: 's1', giveawayId: 'old', prize: 'Existing prize',
+    active: true, status: 'active', lastSeenAt: old, lastDetailCheckAt: old,
+    firstDiscoveredAt: old,
+  });
+  const provider = {
+    name: 'fake',
+    get requests() { return 0; },
+    async searchLiveShows() { throw new Error('network unavailable'); },
+    async getShow() { throw new Error('should not be called'); },
+  };
+  const discovery = createDiscovery({
+    provider, store, logger: quiet, now: () => Date.parse('2026-03-01T00:30:00Z'),
+    config: { queries: ['giveaway', 'pokemon giveaway'] },
+  });
+  const result = await discovery.scan();
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, 'DISCOVERY_UNAVAILABLE');
+  assert.equal(store.getGiveaway('giveaway:s1:old').active, true);
+  assert.equal(store.meta.lastScanOkAt, null);
+});

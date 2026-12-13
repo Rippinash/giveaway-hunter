@@ -69,6 +69,11 @@ test('priority order resolves overlapping text: pokemon beats needoh', () => {
   assert.equal(classifyGiveaway({ prize: 'Pokemon NeeDoh bundle' }), CATEGORY.POKEMON);
 });
 
+test('prize descriptions are used when the listing title is vague', () => {
+  assert.equal(classifyGiveaway({ prize: 'Mystery item', description: 'A sealed Pokémon booster bundle' }), CATEGORY.POKEMON);
+  assert.equal(classifyGiveaway({ prize: 'Surprise', description: '$10 Amazon gift card' }), CATEGORY.GIFTCARD);
+});
+
 test('show title and tags are used when the prize text is vague', () => {
   assert.equal(classifyGiveaway({ prize: 'GIVVY', showTitle: 'Pokemon rip night' }), CATEGORY.POKEMON);
   assert.equal(classifyGiveaway({ prize: 'GIVVY', showTitle: 'Live sale', tags: ['NeeDoh'] }), CATEGORY.NEEDOH);

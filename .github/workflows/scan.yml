@@ -10,9 +10,7 @@ name: Scan and publish
 # whatever the last scan found.
 on:
   workflow_dispatch:
-  # Automatic scans so the phone app stays fresh without a computer
-  schedule:
-    - cron: '*/10 * * * *'
+  # Code changes redeploy the dashboard but never start a Whatnot scan.
   push:
     branches: [main]
     paths:
@@ -47,8 +45,8 @@ jobs:
       - name: Test
         run: npm test
 
-      - name: Scan live giveaways (manual or scheduled)
-        if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'push'
+      - name: Scan live giveaways
+        if: github.event_name == 'workflow_dispatch'
         run: node src/scan-once.js
 
       - name: Publish dashboard state
@@ -74,7 +72,8 @@ jobs:
             git pull --rebase -X ours -q origin main || git rebase --abort || true
             sleep 5
           done
-          echo "Could not push state; the next scan will try again."
+          echo "Could not push scan results after five attempts." >&2
+          exit 1
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

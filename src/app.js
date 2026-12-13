@@ -14,6 +14,7 @@ function publicItem(record) {
     prizeDescription: record.prizeDescription ?? '',
     prizeItems: record.prizeItems ?? [],
     giveawayCount: record.giveawayCount ?? 0,
+    entryCount: Number.isFinite(record.entryCount) ? record.entryCount : null,
     seller: record.seller ?? '',
     showTitle: record.showTitle ?? '',
     viewers: Number.isFinite(record.viewers) ? record.viewers : null,
@@ -57,9 +58,13 @@ export function buildState(store, { discovery, extra = {} } = {}) {
       lastScanAt: meta.lastScanAt ?? null,
       lastScanOkAt: meta.lastScanOkAt ?? null,
       lastScanError: meta.lastScanError ?? null,
+      lastScanWarning: meta.lastScanWarning ?? null,
       scanCount: meta.scanCount ?? 0,
       lastRunRequests: meta.lastRunRequests ?? null,
       lastRunCandidates: meta.lastRunCandidates ?? null,
+      lastRunDetailFetches: meta.lastRunDetailFetches ?? null,
+      lastRunSearchFailures: meta.lastRunSearchFailures ?? 0,
+      lastRunDetailFailures: meta.lastRunDetailFailures ?? 0,
       intervalSeconds: null,
       staleAfterSeconds: extra.staleAfterSeconds ?? 900,
       isStale: meta.lastScanOkAt
@@ -95,7 +100,7 @@ export function createApp({ store, discovery, adminToken = '', intervalSeconds =
       let ranked = sortGiveaways(items.map(publicItem));
       if (query) {
         ranked = ranked.filter((i) =>
-          [i.prize, i.showTitle, i.seller, i.categoryLabel].join(' ').toLowerCase().includes(query));
+          [i.prize, i.prizeDescription, i.showTitle, i.seller, i.categoryLabel].join(' ').toLowerCase().includes(query));
       }
       groups = CATEGORY_ORDER.map((category) => {
         const cat = ranked.filter((i) => i.category === category);
