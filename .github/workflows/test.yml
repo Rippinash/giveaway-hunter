@@ -23,5 +23,7 @@ jobs:
           node-version: '22'
       - name: Install
         run: npm ci --omit=dev
+      - name: Check iPhone app JavaScript syntax
+        run: node --check public/app.js
       - name: Test
         run: npm test
