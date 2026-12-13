@@ -284,14 +284,31 @@ async function load() {
     state.mode = 'server';
     state.error = null;
   } catch (apiError) {
-    try {
-      const res = await fetch('./data/state.json', { cache: 'no-store', headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(`Data file returned ${res.status}`);
-      state.raw = await res.json();
+    // GitHub commits scan data before GitHub Pages finishes deploying it.
+    // Read both copies and use the newest successful scan so a slow Pages
+    // deployment never leaves the iPhone showing yesterday's giveaway list.
+    const stamp = Date.now();
+    const urls = [
+      `./data/state.json?ts=${stamp}`,
+      `https://raw.githubusercontent.com/${REPO}/main/public/data/state.json?ts=${stamp}`,
+    ];
+    const results = await Promise.allSettled(urls.map(async (url) => {
+      const res = await fetch(url, { cache: 'no-store', headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(`Data source returned ${res.status}`);
+      return res.json();
+    }));
+    const available = results.filter((result) => result.status === 'fulfilled').map((result) => result.value);
+    if (available.length) {
+      available.sort((left, right) => {
+        const leftStamp = Date.parse(left?.status?.lastScanOkAt ?? left?.generatedAt ?? 0) || 0;
+        const rightStamp = Date.parse(right?.status?.lastScanOkAt ?? right?.generatedAt ?? 0) || 0;
+        return rightStamp - leftStamp;
+      });
+      state.raw = available[0];
       state.data = filterLocally(state.raw);
       state.mode = 'static';
       state.error = null;
-    } catch {
+    } else {
       state.error = apiError.message;
     }
   }
