@@ -105,6 +105,14 @@ const LIVE_SHOP_WITH_PRODUCT_ID = LIVE_SHOP.replace(
   '... on ListingNode {\n    id\n    productId\n    title',
 );
 
+// Some Whatnot listing schemas expose the listing lifecycle separately from
+// publicStatus. RUNNING is the useful signal that the giveaway has actually
+// started; ACTIVE alone only means the listing is published.
+const LIVE_SHOP_WITH_STATUS = LIVE_SHOP_WITH_PRODUCT_ID.replace(
+  '    title\n    transactionType',
+  '    title\n    description\n    status\n    transactionType',
+);
+
 const LIVESTREAM_BY_ID = `
 query LivestreamById($id: ID!) {
   liveStream(id: $id) {
@@ -357,11 +365,17 @@ export function createWhatnotProvider({ fetchImpl = globalThis.fetch, endpoint =
       const [shop, meta] = await Promise.all([
         (async () => {
           try {
-            return await gql(LIVE_SHOP_WITH_PRODUCT_ID, { liveId: id, first: 24 });
+            return await gql(LIVE_SHOP_WITH_STATUS, { liveId: id, first: 24 });
           } catch (err) {
             if (err?.code !== 'GRAPHQL') throw err;
-            logger.warn?.(`[whatnot] ListingNode.productId is unavailable; retrying base shop query: ${err.message}`);
-            return gql(LIVE_SHOP, { liveId: id, first: 24 });
+            logger.warn?.(`[whatnot] Listing status fields unavailable; retrying productId query: ${err.message}`);
+            try {
+              return await gql(LIVE_SHOP_WITH_PRODUCT_ID, { liveId: id, first: 24 });
+            } catch (legacyErr) {
+              if (legacyErr?.code !== 'GRAPHQL') throw legacyErr;
+              logger.warn?.(`[whatnot] Listing productId unavailable; retrying base shop query: ${legacyErr.message}`);
+              return gql(LIVE_SHOP, { liveId: id, first: 24 });
+            }
           }
         })(),
         gql(LIVESTREAM_BY_ID, { id }).catch(() => ({})),
@@ -370,28 +384,19 @@ export function createWhatnotProvider({ fetchImpl = globalThis.fetch, endpoint =
       const shopFeed = shop?.liveShop?.feed?.objects ?? null;
       const listedGiveaways = extractGiveaways(shopFeed, id);
       logger.info?.(`[whatnot] show ${id}: eligible shop giveaways=${listedGiveaways.length}; with productId=${listedGiveaways.filter((g) => g.productId).length}`);
-      let activeGiveaway = null;
-      if (listedGiveaways.length) {
-        activeGiveaway = await readActiveGiveaway(id, { logger });
-        if (!activeGiveaway) {
-          // Whatnot returns 403 on public_auction joins for unsigned clients.
-          // Fall back to ACTIVE giveaway listings attached to this live show.
-          const ranked = [...listedGiveaways].sort((a, b) => {
-            if (Boolean(b.buyerAppreciation) !== Boolean(a.buyerAppreciation)) {
-              return Number(Boolean(b.buyerAppreciation)) - Number(Boolean(a.buyerAppreciation));
-            }
-            return String(a.id).localeCompare(String(b.id));
-          });
-          const pick = ranked[0];
-          if (pick) {
-            activeGiveaway = {
-              productId: pick.productId || pick.id,
-              listingId: pick.id,
-              source: 'active_listing_fallback',
-            };
-            logger.info?.(`[whatnot] show ${id}: WS active round unavailable; ACTIVE listing fallback id=${pick.id}`);
+      // Prefer an explicit RUNNING listing status. If the schema does not
+      // expose it, accept only an exact product/listing ID from the live
+      // auction feed. Never promote the first published listing to a live round.
+      const runningListing = listedGiveaways.find((item) => item.status === 'RUNNING');
+      let activeGiveaway = runningListing
+        ? {
+            productId: runningListing.productId || runningListing.id,
+            listingId: runningListing.id,
+            source: 'running_listing_status',
           }
-        }
+        : null;
+      if (!activeGiveaway && listedGiveaways.length) {
+        activeGiveaway = await readActiveGiveaway(id, { logger });
       }
       return { stream, shop: shopFeed, activeGiveaway };
     },
@@ -429,6 +434,8 @@ function giveawayFromListing(node, showId) {
     id: String(node.id),
     productId: node.productId == null ? null : String(node.productId),
     title: String(node.title ?? '').trim(),
+    description: String(node.description ?? '').trim(),
+    status: String(node.status ?? '').trim().toUpperCase(),
     kind: 'listing',
     buyerAppreciation: Boolean(props.buyerAppreciation),
     onlyFollowers: Boolean(props.onlyFollowers),
