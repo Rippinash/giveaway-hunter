@@ -11,6 +11,7 @@ function publicItem(record) {
     categoryLabel: CATEGORY_LABEL[record.category] ?? 'Other Giveaways',
     categoryShort: CATEGORY_SHORT[record.category] ?? 'Other',
     prize: record.prize ?? '',
+    prizeDescription: record.prizeDescription ?? '',
     prizeItems: record.prizeItems ?? [],
     giveawayCount: record.giveawayCount ?? 0,
     seller: record.seller ?? '',
