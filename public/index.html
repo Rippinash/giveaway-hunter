@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Giveaway Hunter" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<link rel="stylesheet" href="./styles.css?v=4" />
+<link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
 <header class="topbar">
@@ -63,6 +63,12 @@
     </div>
   </div>
 </div>
+
+<section class="scan-progress" id="scanProgress" hidden aria-live="polite">
+  <div class="scan-progress-head"><strong id="scanProgressTitle">Starting scan…</strong><span id="scanProgressPercent">0%</span></div>
+  <div class="scan-progress-track" id="scanProgressBar" role="progressbar" aria-label="Scan progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="scan-progress-fill" id="scanProgressFill"></span></div>
+  <p id="scanProgressDetail">Connecting to GitHub Actions.</p>
+</section>
 
 <main id="main">
   <div class="loading" id="loading">
@@ -115,6 +121,8 @@
       <span class="viewers" title="Current viewer count"><strong></strong><span>viewers</span></span>
     </div>
     <h3 class="prize"></h3>
+    <p class="prize-description"></p>
+    <div class="detail-chips"></div>
     <p class="who"><span class="seller"></span><span class="show"></span></p>
     <div class="card-foot">
       <span class="discovered"></span>
@@ -129,6 +137,6 @@
   </article>
 </template>
 
-<script src="./app.js?v=4" type="module"></script>
+<script src="./app.js?v=5" type="module"></script>
 </body>
 </html>
