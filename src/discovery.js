@@ -19,7 +19,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
   const cfg = {
     queries: ['giveaway', 'buyer appreciation', 'gift card giveaway', 'pokemon giveaway', 'needoh giveaway'],
     pagesPerQuery: 2, maxRequestsPerScan: 90, maxDetailFetches: 35,
-    discoveryShare: 0.45, endedGraceSeconds: 1800,
+    discoveryShare: 0.45, endedGraceSeconds: 600,
     detailRefreshSeconds: 0, recheckNoGiveawaySeconds: 900, ...config,
   };
   const stats = {
@@ -90,7 +90,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
           ...(legacy ? { entered: legacy.entered, hidden: legacy.hidden } : {}),
           ...common, id, giveawayId: giveaway.id,
           status: 'active', active: true, category, buyerAppreciation,
-          prize: title.slice(0, 400), prizeItems: [title], giveawayCount: 1,
+          prize: title.slice(0, 400), prizeDescription: String(giveaway.description ?? '').slice(0, 1200), prizeItems: [title], giveawayCount: 1,
           verification: activeGiveaway?.source === 'active_listing_fallback' ? 'listing' : 'live-round',
           firstDiscoveredAt: existing?.firstDiscoveredAt ?? legacy?.firstDiscoveredAt ?? iso(at),
           endedAt: null,
@@ -168,7 +168,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
         }
       }
       const refreshByShow = new Map();
-      for (const record of records.filter((r) => r.active && candidates.has(r.showId))) {
+      for (const record of records.filter((r) => r.active)) {
         const age = (now() - Date.parse(record.lastDetailCheckAt ?? 0)) / 1000;
         if (age >= cfg.detailRefreshSeconds) {
           const current = refreshByShow.get(record.showId);
