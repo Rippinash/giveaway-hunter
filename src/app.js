@@ -100,7 +100,7 @@ export function createApp({ store, discovery, adminToken = '', intervalSeconds =
       let ranked = sortGiveaways(items.map(publicItem));
       if (query) {
         ranked = ranked.filter((i) =>
-          [i.prize, i.showTitle, i.seller, i.categoryLabel].join(' ').toLowerCase().includes(query));
+          [i.prize, i.prizeDescription, i.showTitle, i.seller, i.categoryLabel].join(' ').toLowerCase().includes(query));
       }
       groups = CATEGORY_ORDER.map((category) => {
         const cat = ranked.filter((i) => i.category === category);
