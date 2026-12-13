@@ -2,7 +2,7 @@
 
 A mobile-friendly dashboard that finds live Whatnot giveaways when you press **Scan**. It separates every giveaway into its own card and ranks them in your chosen priority order.
 
-**You control every scan.** The app does not run a background scan, on a timer, or automatically when the server starts. Opening the dashboard only loads the saved results from the most recent scan.
+**You control every scan.** Whatnot scans run only when you press Scan. Code updates redeploy the dashboard but do not trigger a scan. Opening the dashboard only loads the saved results from the most recent scan.
 
 ## Your ranking order
 
@@ -24,6 +24,9 @@ A show with four separate giveaways creates four separate cards. Each card has i
 - Classifies each individual prize and ranks it using the priority order above.
 - Refreshes viewer counts during scans and retires giveaways when they disappear, the show ends, or the show is no longer observed live.
 - Lets you search, filter to unentered giveaways, mark entries, hide cards, and open the show on Whatnot.
+- Shows scan progress and distinguishes a completed Whatnot scan from a delayed website deployment.
+- Uses prize descriptions as well as prize titles for category detection, and displays entry counts when Whatnot exposes them.
+- Preserves existing active cards when a scan is incomplete, rather than treating missing results as ended giveaways.
 - Shows a warning when the last successful scan is more than 15 minutes old. Saved results are not represented as a live check.
 
 The app never enters giveaways, bids, buys, or messages anyone.
