@@ -268,6 +268,39 @@ test('tracked rooms are refreshed even when a new live-show search no longer ret
   assert.equal(store.getGiveaway('giveaway:s1:l1').status, 'ended');
 });
 
+test('stale giveaways still expire after their confirmation grace period on a partial scan', async () => {
+  const store = tmpStore();
+  const old = new Date(Date.now() - 30 * 60_000).toISOString();
+  store.putGiveaway({
+    id: 'giveaway:old-show:old-round',
+    showId: 'old-show',
+    giveawayId: 'old-round',
+    prize: 'Old giveaway',
+    active: true,
+    status: 'active',
+    lastDetailCheckAt: old,
+    lastSeenAt: old,
+    firstDiscoveredAt: old,
+  });
+  let requests = 0;
+  const provider = {
+    name: 'fake',
+    get requests() { return requests; },
+    async searchLiveShows() { requests += 1; return { shows: [] }; },
+    async getShow() { requests += 2; throw new Error('temporary detail timeout'); },
+  };
+  const discovery = createDiscovery({
+    provider, store, logger: quiet,
+    config: { endedGraceSeconds: 600, maxRequestsPerScan: 20, maxDetailFetches: 5 },
+  });
+  const result = await discovery.scan();
+  assert.equal(result.ok, true);
+  assert.equal(result.partial, true);
+  assert.equal(result.ended, 1);
+  assert.equal(store.getGiveaway('giveaway:old-show:old-round').active, false);
+  assert.equal(store.getGiveaway('giveaway:old-show:old-round').status, 'ended');
+});
+
 test('scan metadata records a successful run', async () => {
   const store = tmpStore();
   const provider = fakeProvider({
