@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { readActiveGiveaway } from '../src/providers/whatnot.js';
+import { createWhatnotProvider, readActiveGiveaway } from '../src/providers/whatnot.js';
 
 const quiet = { info() {} };
 
@@ -39,4 +39,59 @@ test('an entry-count update identifies the exact giveaway already running', asyn
     source: 'giveaway_entry_count_updated',
     entryCount: 17,
   });
+});
+
+
+test('provider uses a RUNNING giveaway listing and returns its prize description', async () => {
+  const showId = '123e4567-e89b-12d3-a456-426614174000';
+  const listing = {
+    __typename: 'ListingNode',
+    id: 'listing-1',
+    productId: 'product-1',
+    title: 'Buyers Giveaway',
+    description: 'A sealed Pokémon booster bundle',
+    status: 'RUNNING',
+    transactionType: 'GIVEAWAY',
+    publicStatus: 'ACTIVE',
+    activeLivestreamId: showId,
+    transactionProps: { giveaway: { buyerAppreciation: true } },
+  };
+  const fetchImpl = async (_url, options) => {
+    const { query } = JSON.parse(options.body);
+    if (query.includes('query LiveShop')) {
+      return {
+        ok: true,
+        json: async () => ({
+          data: {
+            liveShop: {
+              feed: {
+                objects: {
+                  edges: [{ node: { __typename: 'FeedEntity', object: listing } }],
+                },
+              },
+            },
+          },
+        }),
+      };
+    }
+    return {
+      ok: true,
+      json: async () => ({
+        data: {
+          liveStream: {
+            id: showId,
+            title: 'Test live show',
+            status: 'PLAYING',
+            activeViewers: 12,
+            user: { username: 'seller' },
+          },
+        },
+      }),
+    };
+  };
+  const provider = createWhatnotProvider({ fetchImpl, logger: quiet, minGap: 0 });
+  const result = await provider.getShow(showId);
+  assert.equal(result.activeGiveaway.source, 'running_listing_status');
+  assert.equal(result.activeGiveaway.productId, 'product-1');
+  assert.equal(result.shop.edges[0].node.object.description, 'A sealed Pokémon booster bundle');
 });
