@@ -13779,8 +13779,8 @@
       "lastConfirmedScanId": "2026-12-13T18:47:20.827Z:75",
       "id": "giveaway:93d7880c-b08e-4c46-be22-ffc38c44cafd:TGlzdGluZ05vZGU6MjY1MTU0MTY2Mw==",
       "giveawayId": "TGlzdGluZ05vZGU6MjY1MTU0MTY2Mw==",
-      "status": "active",
-      "active": true,
+      "status": "ended",
+      "active": false,
       "category": "other",
       "buyerAppreciation": false,
       "prize": "Giveaway",
@@ -13791,7 +13791,7 @@
       "giveawayCount": 1,
       "verification": "live-round",
       "firstDiscoveredAt": "2026-12-13T15:33:11.984Z",
-      "endedAt": null
+      "endedAt": "2026-12-13T18:49:16.503Z"
     },
     "giveaway:5366244b-04db-4bb6-9bbd-f7aae2cb0ed8:TGlzdGluZ05vZGU6Mjc1MTA0MjcyNg==": {
       "showId": "5366244b-04db-4bb6-9bbd-f7aae2cb0ed8",

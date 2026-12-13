@@ -279,15 +279,15 @@
           "verification": "live-round"
         },
         {
-          "id": "giveaway:93d7880c-b08e-4c46-be22-ffc38c44cafd:TGlzdGluZ05vZGU6MjY1MTU0MTY2Mw==",
-          "showId": "93d7880c-b08e-4c46-be22-ffc38c44cafd",
+          "id": "giveaway:e92b299e-80bc-411f-a128-9ffc452fb06a:TGlzdGluZ05vZGU6Mjc0Nzc1OTAzNA==",
+          "showId": "e92b299e-80bc-411f-a128-9ffc452fb06a",
           "category": "other",
           "categoryLabel": "Other Giveaways",
           "categoryShort": "Other",
-          "prize": "Giveaway",
-          "prizeDescription": "Free random fandom sticker!",
+          "prize": "Followers giveaway",
+          "prizeDescription": "reduced shipping",
           "prizeItems": [
-            "Giveaway"
+            "Followers giveaway"
           ],
           "giveawayCount": 1,
           "seller": "random_fandom",
