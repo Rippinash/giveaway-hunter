@@ -20,11 +20,13 @@ function tmpStore() {
   return createStore(path.join(dir, 'giveaways.json'));
 }
 
-function listing(id, title, { bag = false, showId = 's1', publicStatus = 'ACTIVE' } = {}) {
+function listing(id, title, { bag = false, showId = 's1', publicStatus = 'ACTIVE', status = 'RUNNING', description = '' } = {}) {
   return {
     __typename: 'ListingNode',
     id,
     title,
+    description,
+    status,
     transactionType: 'GIVEAWAY',
     publicStatus,
     activeLivestreamId: showId,
@@ -64,10 +66,10 @@ function fakeProvider({ search = () => [], detail = () => null }) {
       requests += 2;
       const result = detail(id) ?? { stream: null, shop: null };
       const possible = extractGiveaways(result.shop, id);
-      const first = possible[0];
+      const running = possible.find((item) => item.status === 'RUNNING');
       return {
         ...result,
-        activeGiveaway: result.activeGiveaway ?? (first ? { productId: first.id } : null),
+        activeGiveaway: result.activeGiveaway ?? (running ? { productId: running.productId ?? running.id, listingId: running.id, source: 'running_listing_status' } : null),
       };
     },
   };
