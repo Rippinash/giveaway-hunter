@@ -8,11 +8,14 @@ const state = {
   scanning: false,
   loading: true,
   error: null,
+  pendingScan: null,
 };
 
 // Marking giveaways is a personal, local convenience. When the app runs on a
 // hosted server it is stored there; on static hosting it stays on the device.
 const MARKS_KEY = 'giveaway-hunter-marks-v1';
+const PENDING_SCAN_KEY = 'giveaway-hunter-pending-scan-v1';
+try { state.pendingScan = JSON.parse(localStorage.getItem(PENDING_SCAN_KEY) || 'null'); } catch { state.pendingScan = null; }
 
 function readMarks() {
   try {
@@ -77,6 +80,12 @@ const els = {
   updatedAt: document.getElementById('updatedAt'),
   nextScan: document.getElementById('nextScan'),
   footStatus: document.getElementById('footStatus'),
+  scanProgress: document.getElementById('scanProgress'),
+  scanProgressTitle: document.getElementById('scanProgressTitle'),
+  scanProgressDetail: document.getElementById('scanProgressDetail'),
+  scanProgressFill: document.getElementById('scanProgressFill'),
+  scanProgressBar: document.getElementById('scanProgressBar'),
+  scanProgressPercent: document.getElementById('scanProgressPercent'),
 };
 
 const CAT_NOTES = {
@@ -139,6 +148,23 @@ function buildCard(item) {
 
   node.querySelector('.prize').textContent = item.prize || 'Giveaway';
   node.querySelector('.prize').title = item.prize || 'Giveaway';
+  const description = node.querySelector('.prize-description');
+  const descriptionText = String(item.prizeDescription ?? '').replace(/\\s+/g, ' ').trim();
+  if (descriptionText && descriptionText.toLowerCase() !== String(item.prize ?? '').trim().toLowerCase()) {
+    description.textContent = descriptionText;
+    description.title = descriptionText;
+  } else {
+    description.hidden = true;
+  }
+  const detailChips = node.querySelector('.detail-chips');
+  if (Number.isFinite(item.entryCount)) {
+    const chip = document.createElement('span');
+    chip.className = 'detail-chip';
+    chip.textContent = String(item.entryCount.toLocaleString()) + ' entries';
+    detailChips.appendChild(chip);
+  } else {
+    detailChips.hidden = true;
+  }
 
   node.querySelector('.seller').textContent = item.seller ? `@${item.seller}` : 'Unknown seller';
   const show = node.querySelector('.show');
@@ -211,7 +237,7 @@ function render() {
   els.updatedAt.textContent = status.lastScanOkAt ? timeAgo(status.lastScanOkAt) : '—';
   els.updatedAt.title = status.lastScanOkAt ? new Date(status.lastScanOkAt).toLocaleString() : '';
 
-  if (status.scanning) {
+  if (state.scanning) {
     els.statusDot.className = 'status-dot scanning';
     els.statusText.textContent = 'Scanning Whatnot…';
     els.scanBtn.classList.add('spinning');
@@ -229,9 +255,13 @@ function render() {
     els.scanBtn.classList.remove('spinning');
   }
 
-  els.nextScan.textContent = status.intervalSeconds
-    ? `Every ${Math.round(status.intervalSeconds / 60)} min`
-    : 'On demand';
+  els.nextScan.textContent = 'On demand';
+  if (status.lastScanWarning) {
+    const warning = document.createElement('div');
+    warning.className = 'scan-warning';
+    warning.textContent = `Partial scan: ${status.lastScanWarning} Existing results were kept to avoid removing giveaways based on incomplete data.`;
+    els.main.prepend(warning);
+  }
   els.footStatus.textContent = status.lastScanAt
     ? `Scanner last ran ${clockTime(status.lastScanAt)} · ${status.scanCount ?? 0} scans`
     : 'Waiting for first scan';
@@ -343,8 +373,8 @@ async function setMark(id, patch) {
 const SCAN_KEY_STORAGE = 'giveaway-hunter-scan-key';
 const REPO = 'Rippinash/giveaway-hunter';
 const WORKFLOW_FILE = 'scan.yml';
-const SCAN_POLL_MS = 5000;
-const SCAN_TIMEOUT_MS = 240000;
+const SCAN_POLL_MS = 6000;
+const SCAN_TIMEOUT_MS = 480000;
 
 function getScanKey() {
   try {
@@ -363,11 +393,27 @@ function setScanKey(value) {
   }
 }
 
+function setProgress(percent, title, detail) {
+  const value = Math.max(0, Math.min(100, Math.round(percent)));
+  els.scanProgress.hidden = false;
+  els.scanProgressTitle.textContent = title;
+  els.scanProgressDetail.textContent = detail;
+  els.scanProgressPercent.textContent = String(value) + '%';
+  els.scanProgressFill.style.width = String(value) + '%';
+  els.scanProgressBar.setAttribute('aria-valuenow', String(value));
+}
+function hideProgress() { els.scanProgress.hidden = true; }
+function savePendingScan() {
+  try {
+    if (state.pendingScan) localStorage.setItem(PENDING_SCAN_KEY, JSON.stringify(state.pendingScan));
+    else localStorage.removeItem(PENDING_SCAN_KEY);
+  } catch { /* in-memory monitoring still works */ }
+}
 function setScanning(on, message) {
   state.scanning = on;
   els.scanBtn.classList.toggle('spinning', on);
   els.scanBtn.disabled = on;
-  els.scanBtnLabel.textContent = on ? 'Scanning' : 'Scan now';
+  els.scanBtnLabel.textContent = on ? 'Scanning' : state.pendingScan ? 'Check scan' : 'Scan now';
   if (on) {
     els.statusDot.className = 'status-dot scanning';
     els.statusText.textContent = message || 'Scanning Whatnot…';
