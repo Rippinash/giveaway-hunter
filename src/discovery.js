@@ -235,14 +235,12 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
         }
       }
 
-      // A scan only has enough request budget to inspect a portion of live rooms.
-      // Do not end an otherwise-active giveaway merely because its room was not
-      // selected in this particular scan. Retire it only after the confirmation
-      // grace period expires, or immediately after its room was successfully
-      // checked and the live round is no longer present.
-      // An incomplete scan cannot prove that unobserved giveaways have ended.
+      // A scan may be partial, but each record has its own last successful
+      // room-confirmation timestamp. Expire only records whose confirmation is
+      // older than the grace period; a failed request does not refresh that
+      // timestamp, and one unrelated failure must not keep stale cards forever.
       const partial = searchFailures.length > 0 || detailFailures > 0;
-      const ended = partial ? 0 : retireStale(now());
+      const ended = retireStale(now());
       const warnings = [
         ...searchFailures.map((item) => `Search "${item.query}" failed: ${item.message}`),
         ...(detailFailures ? [`${detailFailures} live room detail request(s) failed.`] : []),
