@@ -26,10 +26,13 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
     running: false, lastRunAt: null, lastRunMs: null, lastRunRequests: null,
     lastRunError: null, lastRunCandidates: 0, lastRunDetailFetches: 0,
     lastRunNewGiveaways: 0, lastRunEnded: 0,
+    lastRunSearchFailures: 0, lastRunDetailFailures: 0, lastRunPartial: false,
   };
 
   async function collectCandidates(requestBudget) {
     const candidates = new Map();
+    const failures = [];
+    let successfulQueries = 0;
     const before = provider.requests ?? 0;
     const add = (show) => {
       if (!show?.id || isLiveStatus(show.status) !== true) return;
@@ -42,12 +45,14 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
       if ((provider.requests ?? 0) - before >= requestBudget) break;
       try {
         const result = await provider.searchLiveShows({ query, pages: cfg.pagesPerQuery });
+        successfulQueries += 1;
         for (const show of result.shows ?? []) add(show);
       } catch (err) {
+        failures.push({ query, message: err?.message ?? String(err) });
         logger.warn?.(`[discovery] search "${query}" failed: ${err.message}`);
       }
     }
-    return candidates;
+    return { candidates, failures, successfulQueries };
   }
 
   const recordsForShow = (showId) => store.all().filter((record) => record.showId === showId);
@@ -83,7 +88,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
         const existing = store.getGiveaway(id);
         const title = giveaway.title || 'Giveaway';
         const buyerAppreciation = Boolean(giveaway.buyerAppreciation);
-        const category = buyerAppreciation ? CATEGORY.BAG : classifyGiveaway({ prize: title });
+        const category = buyerAppreciation ? CATEGORY.BAG : classifyGiveaway({ prize: title, description: giveaway.description });
         if (!existing?.active) created += 1;
         store.putGiveaway({
           ...(existing ?? {}),
@@ -91,6 +96,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
           ...common, id, giveawayId: giveaway.id,
           status: 'active', active: true, category, buyerAppreciation,
           prize: title.slice(0, 400), prizeDescription: String(giveaway.description ?? '').slice(0, 1200), prizeItems: [title], giveawayCount: 1,
+          entryCount: Number.isFinite(activeGiveaway?.entryCount) ? activeGiveaway.entryCount : existing?.entryCount ?? null,
           verification: activeGiveaway?.source === 'active_listing_fallback' ? 'listing' : 'live-round',
           firstDiscoveredAt: existing?.firstDiscoveredAt ?? legacy?.firstDiscoveredAt ?? iso(at),
           endedAt: null,
@@ -135,7 +141,13 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
     const meta = store.meta;
     try {
       const requestBudget = Math.max(2, cfg.maxRequestsPerScan);
-      const candidates = await collectCandidates(Math.max(1, Math.floor(requestBudget * cfg.discoveryShare)));
+      const collected = await collectCandidates(Math.max(1, Math.floor(requestBudget * cfg.discoveryShare)));
+      const { candidates, failures: searchFailures, successfulQueries } = collected;
+      if (successfulQueries === 0) {
+        const error = new Error('Whatnot discovery failed: every live-show search request failed. Your existing results were left untouched.');
+        error.code = 'DISCOVERY_UNAVAILABLE';
+        throw error;
+      }
 
       for (const show of candidates.values()) {
         for (const record of recordsForShow(show.id).filter((item) => item.active)) {
@@ -207,6 +219,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
       }
       let newGiveaways = 0;
       let fetched = 0;
+      let detailFailures = 0;
       for (const job of jobs) {
         try {
           const detail = await provider.getShow(job.showId);
@@ -217,6 +230,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
           }, now(), scanId);
           newGiveaways += result?.created ?? 0;
         } catch (err) {
+          detailFailures += 1;
           logger.warn?.(`[discovery] show ${job.showId} failed: ${err.message}`);
         }
       }
@@ -226,7 +240,13 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
       // selected in this particular scan. Retire it only after the confirmation
       // grace period expires, or immediately after its room was successfully
       // checked and the live round is no longer present.
-      const ended = retireStale(now());
+      // An incomplete scan cannot prove that unobserved giveaways have ended.
+      const partial = searchFailures.length > 0 || detailFailures > 0;
+      const ended = partial ? 0 : retireStale(now());
+      const warnings = [
+        ...searchFailures.map((item) => `Search "${item.query}" failed: ${item.message}`),
+        ...(detailFailures ? [`${detailFailures} live room detail request(s) failed.`] : []),
+      ];
       const finishedAt = now();
       const totalRequests = (provider.requests ?? 0) - startRequests;
       Object.assign(stats, {
@@ -234,13 +254,16 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
         lastRunRequests: totalRequests, lastRunError: null,
         lastRunCandidates: candidates.size, lastRunDetailFetches: fetched,
         lastRunNewGiveaways: newGiveaways, lastRunEnded: ended,
+        lastRunSearchFailures: searchFailures.length, lastRunDetailFailures: detailFailures, lastRunPartial: partial,
       });
       store.updateMeta({
         lastScanAt: iso(finishedAt), lastScanOkAt: iso(finishedAt), lastScanError: null,
         scanCount: (meta.scanCount ?? 0) + 1, provider: provider.name ?? 'whatnot-graphql',
         lastRunRequests: totalRequests, lastRunCandidates: candidates.size,
+        lastRunDetailFetches: fetched, lastRunSearchFailures: searchFailures.length,
+        lastRunDetailFailures: detailFailures, lastScanWarning: warnings.length ? warnings.join(' ') : null,
       });
-      return { ok: true, requests: totalRequests, candidates: candidates.size, detailFetches: fetched, newGiveaways, ended, ms: stats.lastRunMs };
+      return { ok: true, partial, warnings, requests: totalRequests, candidates: candidates.size, detailFetches: fetched, detailFailures, searchFailures: searchFailures.length, newGiveaways, ended, ms: stats.lastRunMs };
     } catch (err) {
       const message = err?.message ?? String(err);
       Object.assign(stats, { lastRunAt: iso(now()), lastRunError: message });
