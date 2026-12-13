@@ -153,9 +153,10 @@ export function detectFlags(text) {
  * Returns one of the CATEGORY values, following the required priority order:
  * buyer appreciation > gift card > Pokemon > NeeDoh > other.
  */
-export function classifyGiveaway({ prize, showTitle, tags } = {}) {
+export function classifyGiveaway({ prize, description, showTitle, tags } = {}) {
   const haystack = [
     ...(Array.isArray(prize) ? prize : [prize].filter(Boolean)),
+    ...(Array.isArray(description) ? description : [description].filter(Boolean)),
     showTitle,
     ...(Array.isArray(tags) ? tags : []),
   ]
