@@ -232,6 +232,42 @@ test('a giveaway survives scans where its room was not selected, then expires af
 });
 
 
+test('a published ACTIVE listing is not mistaken for a giveaway round that is running', async () => {
+  const store = tmpStore();
+  const provider = fakeProvider({
+    search: () => [show('s1', 8)],
+    detail: (id) => ({
+      stream: show(id, 8),
+      shop: shopFeed([listing('l1', 'Buyers Giveaway', { status: 'ACTIVE' })]),
+    }),
+  });
+  const discovery = createDiscovery({ provider, store, logger: quiet });
+  await discovery.scan();
+  assert.equal(store.all().filter((item) => item.active).length, 0);
+});
+
+test('tracked rooms are refreshed even when a new live-show search no longer returns them', async () => {
+  const store = tmpStore();
+  let searchable = true;
+  let giveawayRunning = true;
+  const provider = fakeProvider({
+    search: () => searchable ? [show('s1', 8)] : [],
+    detail: (id) => ({
+      stream: show(id, 8),
+      shop: shopFeed(giveawayRunning ? [listing('l1', 'FREE BOOSTER PACK')] : []),
+    }),
+  });
+  const discovery = createDiscovery({ provider, store, logger: quiet });
+  await discovery.scan();
+  assert.equal(store.getGiveaway('giveaway:s1:l1').active, true);
+
+  searchable = false;
+  giveawayRunning = false;
+  await discovery.scan();
+  assert.equal(store.getGiveaway('giveaway:s1:l1').active, false);
+  assert.equal(store.getGiveaway('giveaway:s1:l1').status, 'ended');
+});
+
 test('scan metadata records a successful run', async () => {
   const store = tmpStore();
   const provider = fakeProvider({
