@@ -340,17 +340,19 @@ export function createWhatnotProvider({ fetchImpl = globalThis.fetch, endpoint =
       let cursor = after;
       let total = 0;
       let pagesFetched = 0;
+      let hasNextPage = false;
       for (let i = 0; i < Math.max(1, pages); i += 1) {
         const page = await searchPage(query, first, cursor);
         pagesFetched += 1;
         total = page.total || total;
+        hasNextPage = page.hasNextPage;
         all.push(...page.shows);
         if (!page.hasNextPage || !page.endCursor) break;
         cursor = page.endCursor;
       }
       const seen = new Set();
       const shows = all.filter((s) => (seen.has(s.id) ? false : seen.add(s.id)));
-      return { shows, total, pagesFetched, endCursor: cursor, hasNextPage: Boolean(cursor) && pagesFetched >= Math.max(1, pages) };
+      return { shows, total, pagesFetched, endCursor: cursor, hasNextPage };
     },
     async liveShowsForFeed({ id, first = 24 }) {
       const data = await gql(FEED_LIVE, { id, first });
