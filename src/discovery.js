@@ -53,6 +53,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
         nextCursors[query] = result.hasNextPage && result.endCursor ? result.endCursor : null;
         for (const show of result.shows ?? []) add(show);
       } catch (err) {
+        nextCursors[query] = null;
         failures.push({ query, message: err?.message ?? String(err) });
         logger.warn?.(`[discovery] search "${query}" failed: ${err.message}`);
       }
