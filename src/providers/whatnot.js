@@ -508,3 +508,4 @@ export function extractGiveaways(shopFeed, showId, activeGiveaway) {
     sameWhatnotId(g.id, activeId) || sameWhatnotId(g.productId, activeId)
   ));
 }
+
