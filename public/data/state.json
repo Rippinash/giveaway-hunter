@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T20:28:06.502Z",
+  "generatedAt": "2026-12-13T20:43:23.182Z",
   "brand": "Giveaway Hunter",
   "status": {
     "scanning": false,
@@ -7,12 +7,16 @@
     "lastScanAt": "2026-12-13T20:28:06.381Z",
     "lastScanOkAt": "2026-12-13T20:28:06.381Z",
     "lastScanError": null,
+    "lastScanWarning": null,
     "scanCount": 79,
     "lastRunRequests": 130,
     "lastRunCandidates": 134,
+    "lastRunDetailFetches": null,
+    "lastRunSearchFailures": 0,
+    "lastRunDetailFailures": 0,
     "intervalSeconds": null,
     "staleAfterSeconds": 900,
-    "isStale": false
+    "isStale": true
   },
   "totals": {
     "active": 18,
@@ -45,6 +49,7 @@
             "Medicube Buyers Giveaway"
           ],
           "giveawayCount": 1,
+          "entryCount": null,
           "seller": "clearancedrops",
           "showTitle": "🇬🇧 Giveaways - Medicube, £360 La Mer Cream, £200 Gift Cards!",
           "viewers": 42,
@@ -80,6 +85,7 @@
             "GenuineTools.com $5 Gift Card Givvy"
           ],
           "giveawayCount": 1,
+          "entryCount": null,
           "seller": "genuine_tools",
           "showTitle": "NON STOP GIVEAWAYS Milwaukee M18, M12 & Olight | Power Tools, Batteries, & More | LIVE 🔥 W/ Ruben",
           "viewers": 123,
@@ -107,6 +113,7 @@
             "$5 Whatnot Gift Card"
           ],
           "giveawayCount": 1,
+          "entryCount": null,
           "seller": "georgesaryb",
           "showTitle": "🌁New Inventory + RESTOCK!! SkinMedica, SK-11 , CLARINS & Sulwhassoo MOREEEEE!!!",
           "viewers": 138,
@@ -134,6 +141,7 @@
             "1. ZENFUL LIVING GIFT CARD!!!"
           ],
           "giveawayCount": 1,
+          "entryCount": null,
           "seller": "zenfulliving",
           "showTitle": "CHRISTMAS COUNTDOWN!!! $2 start plants, $100 amazon buyers Givvy!!!",
           "viewers": 144,
@@ -161,6 +169,7 @@
             "$5 Whatnot Gift Card"
           ],
           "giveawayCount": 1,
+          "entryCount": null,
           "seller": "doogecards",
           "showTitle": "⚡️25K CELEBRATION🔥$1 START RAPID-FIRE SINGLES🔥BIG GIVEAWAYS🫶",
           "viewers": 164,
@@ -188,6 +197,7 @@
             "$10 Whatnot Gift Card"
           ],
           "giveawayCount": 1,
+          "entryCount": null,
           "seller": "shadurxbricks",
           "showTitle": "⭐️40k FOLLOWER SPECIAL⭐️$2500+ NONSTOP GIVEAWAYS⭐️",
           "viewers": 274,
@@ -215,6 +225,7 @@
             "$10 Whatnot Gift Card"
           ],
           "giveawayCount": 1,
+          "entryCount": null,
           "seller": "casehitcollectables_pkmn",
           "showTitle": "‼️FREE GIFT CARDS‼️‼️🚀🍾BOOSTER BOX BLOW OUT!!!!🍾🚀‼️",
           "viewers": 292,
@@ -242,6 +253,7 @@
             "$20 Whatnot Gift Card"
           ],
           "giveawayCount": 1,
+          "entryCount": null,
           "seller": "shoebus",
           "showTitle": "👟🚌 $1 STARTS SD 🔥NIKES, ADIDAS & MORE !! 👟🚌",
           "viewers": 654,
@@ -277,6 +289,7 @@
             "Free Random Japanese Pokémon Card"
           ],
           "giveawayCount": 1,
+          "entryCount": null,
           "seller": "sniphitshiptcg",
           "showTitle": "🇬🇧 Rip & Ship Pokemon Packs Giveaways ALL Show - Including Gift Vouchers",
           "viewers": 7,
@@ -304,6 +317,7 @@
             "GIVEWAY LABUBU SONY ANGELS POKEMON"
           ],
           "giveawayCount": 1,
+          "entryCount": null,
           "seller": "hypestore",
           "showTitle": "🇫🇷 FULL GIVE 🤯 BIG RESTOCK",
           "viewers": 153,
@@ -346,6 +360,7 @@
             "2 MM LAB DIAMOND (NEW) (X1)"
           ],
           "giveawayCount": 1,
+          "entryCount": null,
           "seller": "diamondlabs",
           "showTitle": "🔥BEST DIAMOND SHOW ON WHATNOT🔥 💎 $1,000s IN GIVEAWAYS!!! 💎",
           "viewers": 20,
@@ -373,6 +388,7 @@
             "Random Piece Of Jewelry"
           ],
           "giveawayCount": 1,
+          "entryCount": null,
           "seller": "jadorenailplug",
           "showTitle": "$1 BROOCHES & JEWELRY • FREE SHIPPING • GIVEAWAYS",
           "viewers": 49,
@@ -400,6 +416,7 @@
             "Gem 6 Booster Pack"
           ],
           "giveawayCount": 1,
+          "entryCount": null,
           "seller": "truerips",
           "showTitle": "🤯350 Spot Grails & Bangers | Instant Reveal | Booster Pack Giveaways🤯",
           "viewers": 51,
@@ -427,6 +444,7 @@
             "1x Festival Arena Booster Pack"
           ],
           "giveawayCount": 1,
+          "entryCount": null,
           "seller": "luckytcg",
           "showTitle": "🔥300X PACKS🔥UP TO $200 VALUE GIVEAWAY🔥 30th Anniversary Celebration Character Break",
           "viewers": 52,
@@ -454,6 +472,7 @@
             "Gold and Silver giveaway"
           ],
           "giveawayCount": 1,
+          "entryCount": null,
           "seller": "goldsal",
           "showTitle": "Gold Giveaways! Happy Hour with Mike",
           "viewers": 54,
@@ -481,6 +500,7 @@
             "Giveaway"
           ],
           "giveawayCount": 1,
+          "entryCount": null,
           "seller": "dandeliondeals613",
           "showTitle": "$1 $1 $1 - NWT Baby Apparel - Sudden Death - Giveaways All Show ",
           "viewers": 75,
@@ -508,6 +528,7 @@
             "Free giveaway!"
           ],
           "giveawayCount": 1,
+          "entryCount": null,
           "seller": "medcityliquidation",
           "showTitle": "(JL) Adult SNEAKERS & Slippers w/Sierra",
           "viewers": 179,
@@ -535,6 +556,7 @@
             "Y - MONSTER UPGRADED GIVVY!!!!!"
           ],
           "giveawayCount": 1,
+          "entryCount": null,
           "seller": "arajo_rarities",
           "showTitle": "$5k+ IN GIVEAWAYS! $1 & GO GOLD & SILVER ALL SHOW! TONS OF RARITIES AND UNIQUE STUFF!",
           "viewers": 523,
