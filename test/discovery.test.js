@@ -477,7 +477,7 @@ test('prize descriptions improve classification and live entry counts are shown'
     search: () => [show('s-desc', 12)],
     detail: (id) => ({
       stream: show(id, 12),
-      shop: shopFeed([listing('l-desc', 'Mystery item', { description: 'Sealed Pokémon booster bundle' })]),
+      shop: shopFeed([listing('l-desc', 'Mystery item', { showId: id, description: 'Sealed Pokémon booster bundle' })]),
       activeGiveaway: { productId: 'l-desc', entryCount: 23, source: 'giveaway_entry_count_updated' },
     }),
   });
