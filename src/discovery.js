@@ -18,7 +18,7 @@ const giveawayKeyOf = (showId, giveawayId) => `giveaway:${showId}:${giveawayId}`
 export function createDiscovery({ provider, store, now = () => Date.now(), logger = console, config = {} } = {}) {
   const cfg = {
     queries: ['giveaway', 'buyer appreciation', 'gift card giveaway', 'pokemon giveaway', 'needoh giveaway'],
-    pagesPerQuery: 2, maxRequestsPerScan: 90, maxDetailFetches: 35,
+    pagesPerQuery: 4, maxRequestsPerScan: 90, maxDetailFetches: 35,
     discoveryShare: 0.45, endedGraceSeconds: 300,
     detailRefreshSeconds: 0, recheckNoGiveawaySeconds: 900, ...config,
   };
@@ -34,6 +34,10 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
     const failures = [];
     let successfulQueries = 0;
     const before = provider.requests ?? 0;
+    const savedCursors = { ...(store.meta.searchCursors ?? {}) };
+    const nextCursors = { ...savedCursors };
+    const queryOffset = Number(store.meta.searchQueryOffset ?? 0) % Math.max(1, cfg.queries.length);
+    const orderedQueries = cfg.queries.map((_, index) => cfg.queries[(index + queryOffset) % cfg.queries.length]);
     const add = (show) => {
       if (!show?.id || isLiveStatus(show.status) !== true) return;
       const prior = candidates.get(show.id);
@@ -41,17 +45,20 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
         if (Number.isFinite(show.viewers)) prior.viewers = show.viewers;
       } else candidates.set(show.id, { ...show });
     };
-    for (const query of cfg.queries) {
+    for (const query of orderedQueries) {
       if ((provider.requests ?? 0) - before >= requestBudget) break;
       try {
-        const result = await provider.searchLiveShows({ query, pages: cfg.pagesPerQuery });
+        const result = await provider.searchLiveShows({ query, pages: cfg.pagesPerQuery, after: savedCursors[query] ?? null });
         successfulQueries += 1;
+        nextCursors[query] = result.hasNextPage && result.endCursor ? result.endCursor : null;
         for (const show of result.shows ?? []) add(show);
       } catch (err) {
+        nextCursors[query] = null;
         failures.push({ query, message: err?.message ?? String(err) });
         logger.warn?.(`[discovery] search "${query}" failed: ${err.message}`);
       }
     }
+    store.updateMeta?.({ searchCursors: nextCursors, searchQueryOffset: (queryOffset + 1) % Math.max(1, cfg.queries.length) });
     return { candidates, failures, successfulQueries };
   }
 
@@ -208,11 +215,12 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
       });
       const used = (provider.requests ?? 0) - startRequests;
       const maxFetches = Math.min(cfg.maxDetailFetches, Math.floor(Math.max(0, requestBudget - used) / 2));
-      // Reserve half of each scan for refreshing known active rooms and half
-      // for discovering new rooms. This prevents either group starving forever.
+      // Bias the detail budget toward genuinely new rooms. Known active rooms
+      // still get a rotating refresh allocation; older unconfirmed records are
+      // expired by the five-minute rule instead of monopolizing every scan.
       const activeQueue = queue.filter((job) => job.priority <= 0);
       const discoveryQueue = queue.filter((job) => job.priority > 0);
-      const activeSlots = Math.min(activeQueue.length, Math.ceil(maxFetches / 2));
+      const activeSlots = Math.min(activeQueue.length, Math.ceil(maxFetches * 0.25));
       const jobs = [
         ...activeQueue.slice(0, activeSlots),
         ...discoveryQueue.slice(0, Math.max(0, maxFetches - activeSlots)),

@@ -335,22 +335,24 @@ export function createWhatnotProvider({ fetchImpl = globalThis.fetch, endpoint =
      * Live shows for a keyword. Whatnot returns 24 per page; paginate with the
      * cursor so coverage is not capped at one page.
      */
-    async searchLiveShows({ query, first = 24, pages = 1 }) {
+    async searchLiveShows({ query, first = 24, pages = 1, after = null }) {
       const all = [];
-      let after = null;
+      let cursor = after;
       let total = 0;
       let pagesFetched = 0;
+      let hasNextPage = false;
       for (let i = 0; i < Math.max(1, pages); i += 1) {
-        const page = await searchPage(query, first, after);
+        const page = await searchPage(query, first, cursor);
         pagesFetched += 1;
         total = page.total || total;
+        hasNextPage = page.hasNextPage;
         all.push(...page.shows);
         if (!page.hasNextPage || !page.endCursor) break;
-        after = page.endCursor;
+        cursor = page.endCursor;
       }
       const seen = new Set();
       const shows = all.filter((s) => (seen.has(s.id) ? false : seen.add(s.id)));
-      return { shows, total, pagesFetched };
+      return { shows, total, pagesFetched, endCursor: cursor, hasNextPage };
     },
     async liveShowsForFeed({ id, first = 24 }) {
       const data = await gql(FEED_LIVE, { id, first });

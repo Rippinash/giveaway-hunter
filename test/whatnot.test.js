@@ -95,3 +95,25 @@ test('provider uses a RUNNING giveaway listing and returns its prize description
   assert.equal(result.activeGiveaway.productId, 'product-1');
   assert.equal(result.shop.edges[0].node.object.description, 'A sealed Pokémon booster bundle');
 });
+
+
+test('search pagination accepts a saved cursor and exposes the next cursor', async () => {
+  let seenVariables;
+  const fetchImpl = async (_url, options) => {
+    const body = JSON.parse(options.body);
+    seenVariables = body.variables;
+    return {
+      ok: true,
+      json: async () => ({ data: { search: { objects: {
+        totalCount: 100,
+        pageInfo: { hasNextPage: true, endCursor: 'cursor-next' },
+        edges: [],
+      } } } }),
+    };
+  };
+  const provider = createWhatnotProvider({ fetchImpl, logger: quiet, minGap: 0 });
+  const result = await provider.searchLiveShows({ query: 'giveaway', pages: 1, after: 'cursor-saved' });
+  assert.equal(seenVariables.after, 'cursor-saved');
+  assert.equal(result.endCursor, 'cursor-next');
+  assert.equal(result.hasNextPage, true);
+});
