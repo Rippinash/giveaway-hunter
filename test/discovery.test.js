@@ -594,7 +594,7 @@ test('verification selection prioritizes buyer and small-room categories, reserv
     show('buyer-large', 450, { title: 'BUYERS APPRECIATION GIVEAWAY' }),
     show('gift-small', 79, { title: '$5 Gift Card giveaway' }),
     show('pokemon-small', 49, { title: 'Pokemon Cards giveaway' }),
-    show('other-small', 20, { title: 'Live giveaway' }),
+    show('other-small', 19, { title: 'Live giveaway' }),
     show('unknown-large', 300, { title: 'Live auction stream' }),
   ];
   const checked = [];
