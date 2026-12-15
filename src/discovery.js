@@ -33,6 +33,17 @@ function candidatePriority(show) {
   return 4; // exploration reserve: prize may only be visible in the room detail
 }
 
+function isViewerEligible({ category, buyerAppreciation, viewers, prize, description, showTitle, tags }) {
+  if (buyerAppreciation || category === CATEGORY.BAG) return true;
+  if (!Number.isFinite(viewers)) return false;
+  const haystack = [prize, description, showTitle, ...(Array.isArray(tags) ? tags : [])]
+    .filter(Boolean).join(' ').toLowerCase();
+  if (category === CATEGORY.GIFTCARD) return viewers < 80;
+  const sportsCards = /\\b(?:sports? cards?|football cards?|basketball cards?|baseball cards?|hockey cards?|soccer cards?|trading cards?)\\b/i.test(haystack);
+  if (category === CATEGORY.POKEMON || sportsCards) return viewers < 50;
+  return viewers < 20;
+}
+
 function rotateAfterCursor(items, cursor) {
   const sorted = [...items].sort((a, b) =>
     (Date.parse(a.lastDetailCheckAt ?? 0) || 0) - (Date.parse(b.lastDetailCheckAt ?? 0) || 0)
@@ -114,10 +125,16 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
       lastSeenAt: iso(at), lastUpdatedAt: iso(at), lastDetailCheckAt: iso(at), lastConfirmedScanId: scanId,
     };
 
-    if (giveaways.length && live === true) {
+    const eligibleGiveaways = giveaways.filter((giveaway) => {
+      const buyerAppreciation = Boolean(giveaway.buyerAppreciation);
+      const category = buyerAppreciation ? CATEGORY.BAG : classifyGiveaway({ prize: giveaway.title, description: giveaway.description, showTitle, tags });
+      return isViewerEligible({ category, buyerAppreciation, viewers, prize: giveaway.title, description: giveaway.description, showTitle, tags });
+    });
+
+    if (eligibleGiveaways.length && live === true) {
       const activeIds = new Set();
       let created = 0;
-      for (const giveaway of giveaways) {
+      for (const giveaway of eligibleGiveaways) {
         const id = giveawayKeyOf(showId, giveaway.id);
         activeIds.add(id);
         const existing = store.getGiveaway(id);
