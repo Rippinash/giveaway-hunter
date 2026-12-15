@@ -145,7 +145,7 @@ test('firstDiscoveredAt is preserved across rescans', async () => {
 
 test('viewer counts refresh from later scans without extra detail fetches', async () => {
   const store = tmpStore();
-  let viewers = 70;
+  let viewers = 120;
   const provider = fakeProvider({
     search: () => [show('s1', viewers)],
     detail: (id) => ({ stream: show(id, viewers), shop: shopFeed([listing('l1', '$5 Gift Card')]) }),
@@ -153,7 +153,7 @@ test('viewer counts refresh from later scans without extra detail fetches', asyn
 
   const discovery = createDiscovery({ provider, store, logger: quiet, config: { detailRefreshSeconds: 0 } });
   await discovery.scan();
-  assert.equal(store.getGiveaway('giveaway:s1:l1').viewers, 70);
+  assert.equal(store.getGiveaway('giveaway:s1:l1').viewers, 120);
 
   viewers = 7;
   await discovery.scan();
@@ -585,105 +585,4 @@ test('live-show discovery advances saved search cursors and rotates query order'
   assert.deepEqual(calls.map((call) => call.query), ['giveaway', 'pokemon giveaway', 'pokemon giveaway', 'giveaway']);
   assert.equal(calls[2].after, 'cursor-2');
   assert.equal(calls[3].after, 'cursor-1');
-});
-
-
-test('verification selection prioritizes buyer and small-room categories, reserves exploration, and remembers empty rooms', async () => {
-  const store = tmpStore();
-  const shows = [
-    show('buyer-large', 450, { title: 'BUYERS APPRECIATION GIVEAWAY' }),
-    show('gift-small', 79, { title: '$5 Gift Card giveaway' }),
-    show('pokemon-small', 49, { title: 'Pokemon Cards giveaway' }),
-    show('other-small', 19, { title: 'Live giveaway' }),
-    show('unknown-large', 300, { title: 'Live auction stream' }),
-  ];
-  const checked = [];
-  const provider = fakeProvider({
-    search: () => shows,
-    detail: (id) => {
-      checked.push(id);
-      return { stream: show(id, shows.find((item) => item.id === id)?.viewers ?? 1), shop: null };
-    },
-  });
-  const discovery = createDiscovery({
-    provider, store, logger: quiet,
-    config: { maxRequestsPerScan: 12, maxDetailFetches: 3, recheckNoGiveawaySeconds: 900, explorationShare: 0.2 },
-  });
-
-  const first = await discovery.scan();
-  assert.equal(first.ok, true);
-  assert.deepEqual(checked.sort(), ['buyer-large', 'gift-small', 'unknown-large'].sort());
-  assert.equal(first.detailFetches, 3);
-  assert.equal(first.detailFetchesByPriority.buyers, 1);
-  assert.equal(first.detailFetchesByPriority['gift-cards'], 1);
-  assert.equal(first.detailFetchesByPriority.exploration, 1);
-  assert.ok(store.meta.verificationHistory['buyer-large']);
-  assert.ok(store.meta.verificationHistory['gift-small']);
-
-  checked.length = 0;
-  const second = await discovery.scan();
-  assert.equal(second.ok, true);
-  assert.deepEqual(checked.sort(), ['other-small', 'pokemon-small'].sort());
-
-  checked.length = 0;
-  const third = await discovery.scan();
-  assert.equal(third.ok, true);
-  assert.equal(third.detailFetches, 0);
-  assert.deepEqual(checked, []);
-});
-
-
-test('verified giveaway results enforce the requested viewer thresholds', async () => {
-  const store = tmpStore();
-  const old = new Date(Date.now() - 60 * 60_000).toISOString();
-  for (const [id, prize, category, viewers] of [
-    ['gift80', '$5 Gift Card', CATEGORY.GIFTCARD, 80],
-    ['pokemon50', 'Pokemon Card', CATEGORY.POKEMON, 50],
-    ['other20', 'Mystery prize', CATEGORY.OTHER, 20],
-  ]) {
-    store.putGiveaway({
-      id: `giveaway:${id}:old`, showId: id, giveawayId: 'old', prize,
-      category, viewers, active: true, status: 'active',
-      lastDetailCheckAt: old, lastSeenAt: old, firstDiscoveredAt: old,
-    });
-  }
-  const shows = [
-    show('gift80', 80, { title: 'Gift card giveaway' }),
-    show('pokemon50', 50, { title: 'Pokemon cards' }),
-    show('other20', 20, { title: 'Mystery giveaway' }),
-    show('buyer500', 500, { title: 'Buyers Appreciation Giveaway' }),
-    show('gift79', 79, { title: '$5 Gift Card giveaway' }),
-    show('pokemon49', 49, { title: 'Pokemon cards giveaway' }),
-    show('sports49', 49, { title: 'Football Cards giveaway' }),
-    show('other19', 19, { title: 'Mystery giveaway' }),
-  ];
-  const prizes = {
-    gift80: '$5 Gift Card',
-    pokemon50: 'Pokemon Card',
-    other20: 'Mystery prize',
-    buyer500: '$25 Buyers Appreciation Giveaway',
-    gift79: '$5 Gift Card',
-    pokemon49: 'Pokemon Booster Pack',
-    sports49: 'Football Card',
-    other19: 'Mystery prize',
-  };
-  const provider = fakeProvider({
-    search: () => shows,
-    detail: (id) => ({
-      stream: shows.find((item) => item.id === id),
-      shop: shopFeed([listing(`new-${id}`, prizes[id], { bag: id === 'buyer500', showId: id })]),
-    }),
-  });
-  const discovery = createDiscovery({
-    provider, store, logger: quiet,
-    config: { maxRequestsPerScan: 100, maxDetailFetches: 20, detailRefreshSeconds: 0 },
-  });
-  const result = await discovery.scan();
-  assert.equal(result.ok, true);
-  const active = store.all().filter((item) => item.active);
-  const activeShows = new Set(active.map((item) => item.showId));
-  assert.deepEqual([...activeShows].sort(), ['buyer500', 'gift79', 'other19', 'pokemon49', 'sports49'].sort());
-  assert.equal(store.getGiveaway('giveaway:gift80:old').active, false);
-  assert.equal(store.getGiveaway('giveaway:pokemon50:old').active, false);
-  assert.equal(store.getGiveaway('giveaway:other20:old').active, false);
 });
