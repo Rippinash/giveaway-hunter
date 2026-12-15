@@ -586,3 +586,48 @@ test('live-show discovery advances saved search cursors and rotates query order'
   assert.equal(calls[2].after, 'cursor-2');
   assert.equal(calls[3].after, 'cursor-1');
 });
+
+
+test('verification selection prioritizes buyer and small-room categories, reserves exploration, and remembers empty rooms', async () => {
+  const store = tmpStore();
+  const shows = [
+    show('buyer-large', 450, { title: 'BUYERS APPRECIATION GIVEAWAY' }),
+    show('gift-small', 79, { title: '$5 Gift Card giveaway' }),
+    show('pokemon-small', 49, { title: 'Pokemon Cards giveaway' }),
+    show('other-small', 20, { title: 'Live giveaway' }),
+    show('unknown-large', 300, { title: 'Live auction stream' }),
+  ];
+  const checked = [];
+  const provider = fakeProvider({
+    search: () => shows,
+    detail: (id) => {
+      checked.push(id);
+      return { stream: show(id, shows.find((item) => item.id === id)?.viewers ?? 1), shop: null };
+    },
+  });
+  const discovery = createDiscovery({
+    provider, store, logger: quiet,
+    config: { maxRequestsPerScan: 12, maxDetailFetches: 3, recheckNoGiveawaySeconds: 900, explorationShare: 0.2 },
+  });
+
+  const first = await discovery.scan();
+  assert.equal(first.ok, true);
+  assert.deepEqual(checked.sort(), ['buyer-large', 'gift-small', 'unknown-large'].sort());
+  assert.equal(first.detailFetches, 3);
+  assert.equal(first.detailFetchesByPriority.buyers, 1);
+  assert.equal(first.detailFetchesByPriority['gift-cards'], 1);
+  assert.equal(first.detailFetchesByPriority.exploration, 1);
+  assert.ok(store.meta.verificationHistory['buyer-large']);
+  assert.ok(store.meta.verificationHistory['gift-small']);
+
+  checked.length = 0;
+  const second = await discovery.scan();
+  assert.equal(second.ok, true);
+  assert.deepEqual(checked.sort(), ['other-small', 'pokemon-small'].sort());
+
+  checked.length = 0;
+  const third = await discovery.scan();
+  assert.equal(third.ok, true);
+  assert.equal(third.detailFetches, 0);
+  assert.deepEqual(checked, []);
+});
