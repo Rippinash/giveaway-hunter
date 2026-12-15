@@ -15,55 +15,16 @@ const iso = (ms) => new Date(ms).toISOString();
 const legacyKeyOf = (showId) => `show:${showId}`;
 const giveawayKeyOf = (showId, giveawayId) => `giveaway:${showId}:${giveawayId}`;
 
- 
-// Pre-verification classification uses only public live-show metadata. It is
-// a prioritization hint, never proof that a giveaway is running.
-function candidatePriority(show) {
-  const title = String(show?.title ?? '');
-  const tags = Array.isArray(show?.tags) ? show.tags : [];
-  const haystack = [title, ...tags].join(' ').toLowerCase();
-  const viewers = Number.isFinite(show?.viewers) ? show.viewers : null;
-  const category = classifyGiveaway({ prize: title, showTitle: title, tags });
-
-  if (category === CATEGORY.BAG) return 0; // buyers: any viewer count
-  if (category === CATEGORY.GIFTCARD) return viewers !== null && viewers < 80 ? 1 : null;
-  const sportsCards = /\b(?:sports? cards?|football cards?|basketball cards?|baseball cards?|hockey cards?|soccer cards?|trading cards?)\b/i.test(haystack);
-  if (category === CATEGORY.POKEMON || sportsCards) return viewers !== null && viewers < 50 ? 2 : null;
-  if (viewers !== null && viewers < 20) return 3; // other / NeeDoh
-  return 4; // exploration reserve: prize may only be visible in the room detail
-}
-
-function isViewerEligible({ category, buyerAppreciation, viewers, prize, description, showTitle, tags }) {
-  if (buyerAppreciation || category === CATEGORY.BAG) return true;
-  if (!Number.isFinite(viewers)) return false;
-  const haystack = [prize, description, showTitle, ...(Array.isArray(tags) ? tags : [])]
-    .filter(Boolean).join(' ').toLowerCase();
-  if (category === CATEGORY.GIFTCARD) return viewers < 80;
-  const sportsCards = /\b(?:sports? cards?|football cards?|basketball cards?|baseball cards?|hockey cards?|soccer cards?|trading cards?)\b/i.test(haystack);
-  if (category === CATEGORY.POKEMON || sportsCards) return viewers < 50;
-  return viewers < 20;
-}
-
-function rotateAfterCursor(items, cursor) {
-  const sorted = [...items].sort((a, b) =>
-    (Date.parse(a.lastDetailCheckAt ?? 0) || 0) - (Date.parse(b.lastDetailCheckAt ?? 0) || 0)
-    || a.showId.localeCompare(b.showId)
-  );
-  if (!cursor) return sorted;
-  const index = sorted.findIndex((item) => item.showId === cursor);
-  return index < 0 ? sorted : [...sorted.slice(index + 1), ...sorted.slice(0, index + 1)];
-}
-
 export function createDiscovery({ provider, store, now = () => Date.now(), logger = console, config = {} } = {}) {
   const cfg = {
     queries: ['giveaway', 'buyer appreciation', 'gift card giveaway', 'pokemon giveaway', 'needoh giveaway'],
     pagesPerQuery: 4, maxRequestsPerScan: 90, maxDetailFetches: 35,
-    discoveryShare: 0.45, explorationShare: 0.20, endedGraceSeconds: 300,
+    discoveryShare: 0.45, endedGraceSeconds: 300,
     detailRefreshSeconds: 0, recheckNoGiveawaySeconds: 900, ...config,
   };
   const stats = {
     running: false, lastRunAt: null, lastRunMs: null, lastRunRequests: null,
-    lastRunError: null, lastRunCandidates: 0, lastRunDetailFetches: 0, lastRunDetailFetchesByPriority: null,
+    lastRunError: null, lastRunCandidates: 0, lastRunDetailFetches: 0,
     lastRunNewGiveaways: 0, lastRunEnded: 0,
     lastRunSearchFailures: 0, lastRunDetailFailures: 0, lastRunPartial: false,
   };
@@ -125,16 +86,10 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
       lastSeenAt: iso(at), lastUpdatedAt: iso(at), lastDetailCheckAt: iso(at), lastConfirmedScanId: scanId,
     };
 
-    const eligibleGiveaways = giveaways.filter((giveaway) => {
-      const buyerAppreciation = Boolean(giveaway.buyerAppreciation);
-      const category = buyerAppreciation ? CATEGORY.BAG : classifyGiveaway({ prize: giveaway.title, description: giveaway.description, showTitle, tags });
-      return isViewerEligible({ category, buyerAppreciation, viewers, prize: giveaway.title, description: giveaway.description, showTitle, tags });
-    });
-
-    if (eligibleGiveaways.length && live === true) {
+    if (giveaways.length && live === true) {
       const activeIds = new Set();
       let created = 0;
-      for (const giveaway of eligibleGiveaways) {
+      for (const giveaway of giveaways) {
         const id = giveawayKeyOf(showId, giveaway.id);
         activeIds.add(id);
         const existing = store.getGiveaway(id);
@@ -191,8 +146,6 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
     const scanId = `${iso(startedAt)}:${(store.meta.scanCount ?? 0) + 1}`;
     const startRequests = provider.requests ?? 0;
     const meta = store.meta;
-    const verificationHistory = { ...(meta.verificationHistory ?? {}) };
-    const verificationCursors = { ...(meta.verificationCursors ?? {}) };
     try {
       const requestBudget = Math.max(2, cfg.maxRequestsPerScan);
       const collected = await collectCandidates(Math.max(1, Math.floor(requestBudget * cfg.discoveryShare)));
@@ -227,24 +180,12 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
         }
       }
       const queueByShow = new Map();
-      const historyCutoff = now() - 24 * 60 * 60 * 1000;
-      for (const [showId, checkedAt] of Object.entries(verificationHistory)) {
-        if (!Number.isFinite(Date.parse(checkedAt)) || Date.parse(checkedAt) < historyCutoff) delete verificationHistory[showId];
-      }
       for (const show of candidates.values()) {
         if (!activeShows.has(show.id)) {
           const tracked = latestByShow.get(show.id);
-          const trackedAt = tracked?.lastDetailCheckAt ?? null;
-          const historyAt = verificationHistory[show.id] ?? null;
-          const lastDetailCheckAt = [trackedAt, historyAt]
-            .filter(Boolean)
-            .sort((a, b) => Date.parse(b) - Date.parse(a))[0] ?? null;
-          const age = lastDetailCheckAt ? (now() - Date.parse(lastDetailCheckAt)) / 1000 : Infinity;
-          if (!lastDetailCheckAt || age >= cfg.recheckNoGiveawaySeconds) {
-            const priority = candidatePriority(show);
-            if (priority !== null) {
-              queueByShow.set(show.id, { showId: show.id, fallback: show, priority, lastDetailCheckAt });
-            }
+          const age = (now() - Date.parse(tracked?.lastDetailCheckAt ?? 0)) / 1000;
+          if (!tracked || age >= cfg.recheckNoGiveawaySeconds) {
+            queueByShow.set(show.id, { showId: show.id, fallback: show, priority: tracked ? 2 : 1, lastDetailCheckAt: tracked?.lastDetailCheckAt ?? null });
           }
         }
       }
@@ -261,61 +202,32 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
       for (const showId of refreshByShow.keys()) {
         if (!queueByShow.has(showId)) {
           const record = refreshByShow.get(showId);
-          const priority = -1;
-          queueByShow.set(showId, { showId, fallback: null, priority, lastDetailCheckAt: record?.lastDetailCheckAt ?? null, bucket: 'active-refresh', legacy: record?.id?.startsWith('show:') ?? false });
+          // Migrate old combined show cards before spending the limited detail budget
+          // on already-individual records.
+          const priority = record?.id?.startsWith('show:') ? -1 : 0;
+          queueByShow.set(showId, { showId, fallback: null, priority, lastDetailCheckAt: record?.lastDetailCheckAt ?? null });
         }
       }
 
-      const queue = [...queueByShow.values()];
+      const queue = [...queueByShow.values()].sort((a, b) => {
+        if (a.priority !== b.priority) return a.priority - b.priority;
+        return (Date.parse(a.lastDetailCheckAt ?? 0) || 0) - (Date.parse(b.lastDetailCheckAt ?? 0) || 0);
+      });
       const used = (provider.requests ?? 0) - startRequests;
       const maxFetches = Math.min(cfg.maxDetailFetches, Math.floor(Math.max(0, requestBudget - used) / 2));
-      const activeQueue = queue.filter((job) => job.priority < 0);
-      const discoveryQueue = queue.filter((job) => job.priority >= 0);
+      // Bias the detail budget toward genuinely new rooms. Known active rooms
+      // still get a rotating refresh allocation; older unconfirmed records are
+      // expired by the five-minute rule instead of monopolizing every scan.
+      const activeQueue = queue.filter((job) => job.priority <= 0);
+      const discoveryQueue = queue.filter((job) => job.priority > 0);
       const activeSlots = Math.min(activeQueue.length, Math.ceil(maxFetches * 0.25));
-      const discoverySlots = Math.max(0, maxFetches - activeSlots);
-      const jobs = activeQueue
-        .sort((a, b) => (Date.parse(a.lastDetailCheckAt ?? 0) || 0) - (Date.parse(b.lastDetailCheckAt ?? 0) || 0))
-        .slice(0, activeSlots)
-        .map((job) => ({ ...job, bucket: 'active-refresh' }));
-
-      const priorityQueues = [0, 1, 2, 3].map((tier) =>
-        rotateAfterCursor(discoveryQueue.filter((job) => job.priority === tier), verificationCursors[String(tier)])
-      );
-      const explorationQueue = rotateAfterCursor(discoveryQueue.filter((job) => job.priority === 4), verificationCursors.exploration);
-      const explorationSlots = Math.min(explorationQueue.length, Math.ceil(discoverySlots * Math.max(0, Math.min(0.5, cfg.explorationShare))));
-      const categorySlots = Math.max(0, discoverySlots - explorationSlots);
-      let categorySelected = 0;
-      for (let tier = 0; tier <= 3 && categorySelected < categorySlots; tier += 1) {
-        const take = Math.min(priorityQueues[tier].length, categorySlots - categorySelected);
-        const selected = priorityQueues[tier].slice(0, take);
-        jobs.push(...selected.map((job) => ({ ...job, bucket: ['buyers', 'gift-cards', 'pokemon-sports', 'other'][tier] })));
-        if (selected.length) verificationCursors[String(tier)] = selected[selected.length - 1].showId;
-        categorySelected += selected.length;
-      }
-      const selectedExploration = explorationQueue.slice(0, explorationSlots);
-      jobs.push(...selectedExploration.map((job) => ({ ...job, bucket: 'exploration' })));
-      if (selectedExploration.length) verificationCursors.exploration = selectedExploration[selectedExploration.length - 1].showId;
-
-      // If a bucket is empty, use its unused capacity rather than wasting detail
-      // requests. Keep category priority and the exploration reserve when possible.
+      const jobs = [
+        ...activeQueue.slice(0, activeSlots),
+        ...discoveryQueue.slice(0, Math.max(0, maxFetches - activeSlots)),
+      ];
       if (jobs.length < maxFetches) {
-        for (let tier = 0; tier <= 3 && jobs.length < maxFetches; tier += 1) {
-          const already = new Set(jobs.map((job) => job.showId));
-          const remaining = priorityQueues[tier].filter((job) => !already.has(job.showId));
-          const take = remaining.slice(0, maxFetches - jobs.length);
-          jobs.push(...take.map((job) => ({ ...job, bucket: ['buyers', 'gift-cards', 'pokemon-sports', 'other'][tier] })));
-          if (take.length) verificationCursors[String(tier)] = take[take.length - 1].showId;
-        }
-        if (jobs.length < maxFetches) {
-          const already = new Set(jobs.map((job) => job.showId));
-          const remaining = explorationQueue.filter((job) => !already.has(job.showId));
-          const take = remaining.slice(0, maxFetches - jobs.length);
-          jobs.push(...take.map((job) => ({ ...job, bucket: 'exploration' })));
-          if (take.length) verificationCursors.exploration = take[take.length - 1].showId;
-        }
+        jobs.push(...activeQueue.slice(activeSlots, activeSlots + maxFetches - jobs.length));
       }
-      const detailFetchesByPriority = { buyers: 0, 'gift-cards': 0, 'pokemon-sports': 0, other: 0, exploration: 0, 'active-refresh': 0 };
-      for (const job of jobs) detailFetchesByPriority[job.bucket] = (detailFetchesByPriority[job.bucket] ?? 0) + 1;
       let newGiveaways = 0;
       let fetched = 0;
       let detailFailures = 0;
@@ -323,7 +235,6 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
         try {
           const detail = await provider.getShow(job.showId);
           fetched += 1;
-          verificationHistory[job.showId] = iso(now());
           const result = upsertFromDetail({
             showId: job.showId, stream: detail.stream, shop: detail.shop,
             activeGiveaway: detail.activeGiveaway, fallback: job.fallback,
@@ -353,17 +264,15 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
         lastRunCandidates: candidates.size, lastRunDetailFetches: fetched,
         lastRunNewGiveaways: newGiveaways, lastRunEnded: ended,
         lastRunSearchFailures: searchFailures.length, lastRunDetailFailures: detailFailures, lastRunPartial: partial,
-        lastRunDetailFetchesByPriority: detailFetchesByPriority,
       });
       store.updateMeta({
         lastScanAt: iso(finishedAt), lastScanOkAt: iso(finishedAt), lastScanError: null,
         scanCount: (meta.scanCount ?? 0) + 1, provider: provider.name ?? 'whatnot-graphql',
         lastRunRequests: totalRequests, lastRunCandidates: candidates.size,
-        lastRunDetailFetches: fetched, lastRunDetailFetchesByPriority: detailFetchesByPriority, lastRunSearchFailures: searchFailures.length,
+        lastRunDetailFetches: fetched, lastRunSearchFailures: searchFailures.length,
         lastRunDetailFailures: detailFailures, lastScanWarning: warnings.length ? warnings.join(' ') : null,
-        verificationHistory, verificationCursors,
       });
-      return { ok: true, partial, warnings, requests: totalRequests, candidates: candidates.size, detailFetches: fetched, detailFetchesByPriority, skippedCandidates: Math.max(0, candidates.size - fetched), detailFailures, searchFailures: searchFailures.length, newGiveaways, ended, ms: stats.lastRunMs };
+      return { ok: true, partial, warnings, requests: totalRequests, candidates: candidates.size, detailFetches: fetched, detailFailures, searchFailures: searchFailures.length, newGiveaways, ended, ms: stats.lastRunMs };
     } catch (err) {
       const message = err?.message ?? String(err);
       Object.assign(stats, { lastRunAt: iso(now()), lastRunError: message });
