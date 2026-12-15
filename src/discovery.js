@@ -27,9 +27,9 @@ function candidatePriority(show) {
 
   if (category === CATEGORY.BAG) return 0; // buyers: any viewer count
   if (category === CATEGORY.GIFTCARD) return viewers !== null && viewers < 80 ? 1 : null;
-  const sportsCards = /\\b(?:sports? cards?|football cards?|basketball cards?|baseball cards?|hockey cards?|soccer cards?|trading cards?)\\b/i.test(haystack);
+  const sportsCards = /\b(?:sports? cards?|football cards?|basketball cards?|baseball cards?|hockey cards?|soccer cards?|trading cards?)\b/i.test(haystack);
   if (category === CATEGORY.POKEMON || sportsCards) return viewers !== null && viewers < 50 ? 2 : null;
-  if (viewers !== null && viewers <= 20) return 3; // other / NeeDoh
+  if (viewers !== null && viewers < 20) return 3; // other / NeeDoh
   return 4; // exploration reserve: prize may only be visible in the room detail
 }
 
@@ -52,7 +52,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
   };
   const stats = {
     running: false, lastRunAt: null, lastRunMs: null, lastRunRequests: null,
-    lastRunError: null, lastRunCandidates: 0, lastRunDetailFetches: 0,
+    lastRunError: null, lastRunCandidates: 0, lastRunDetailFetches: 0, lastRunDetailFetchesByPriority: null,
     lastRunNewGiveaways: 0, lastRunEnded: 0,
     lastRunSearchFailures: 0, lastRunDetailFailures: 0, lastRunPartial: false,
   };
@@ -336,6 +336,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
         lastRunCandidates: candidates.size, lastRunDetailFetches: fetched,
         lastRunNewGiveaways: newGiveaways, lastRunEnded: ended,
         lastRunSearchFailures: searchFailures.length, lastRunDetailFailures: detailFailures, lastRunPartial: partial,
+        lastRunDetailFetchesByPriority: detailFetchesByPriority,
       });
       store.updateMeta({
         lastScanAt: iso(finishedAt), lastScanOkAt: iso(finishedAt), lastScanError: null,
@@ -343,6 +344,7 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
         lastRunRequests: totalRequests, lastRunCandidates: candidates.size,
         lastRunDetailFetches: fetched, lastRunDetailFetchesByPriority: detailFetchesByPriority, lastRunSearchFailures: searchFailures.length,
         lastRunDetailFailures: detailFailures, lastScanWarning: warnings.length ? warnings.join(' ') : null,
+        verificationHistory, verificationCursors,
       });
       return { ok: true, partial, warnings, requests: totalRequests, candidates: candidates.size, detailFetches: fetched, detailFetchesByPriority, skippedCandidates: Math.max(0, candidates.size - fetched), detailFailures, searchFailures: searchFailures.length, newGiveaways, ended, ms: stats.lastRunMs };
     } catch (err) {
