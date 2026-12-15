@@ -63,7 +63,6 @@ export function buildState(store, { discovery, extra = {} } = {}) {
       lastRunRequests: meta.lastRunRequests ?? null,
       lastRunCandidates: meta.lastRunCandidates ?? null,
       lastRunDetailFetches: meta.lastRunDetailFetches ?? null,
-      lastRunDetailFetchesByPriority: meta.lastRunDetailFetchesByPriority ?? null,
       lastRunSearchFailures: meta.lastRunSearchFailures ?? 0,
       lastRunDetailFailures: meta.lastRunDetailFailures ?? 0,
       intervalSeconds: null,
