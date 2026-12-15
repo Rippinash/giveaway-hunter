@@ -244,8 +244,8 @@ export function createDiscovery({ provider, store, now = () => Date.now(), logge
       for (const showId of refreshByShow.keys()) {
         if (!queueByShow.has(showId)) {
           const record = refreshByShow.get(showId);
-          const priority = record?.id?.startsWith('show:') ? -1 : 0;
-          queueByShow.set(showId, { showId, fallback: null, priority, lastDetailCheckAt: record?.lastDetailCheckAt ?? null, bucket: 'active-refresh' });
+          const priority = -1;
+          queueByShow.set(showId, { showId, fallback: null, priority, lastDetailCheckAt: record?.lastDetailCheckAt ?? null, bucket: 'active-refresh', legacy: record?.id?.startsWith('show:') ?? false });
         }
       }
 
