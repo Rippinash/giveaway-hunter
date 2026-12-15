@@ -39,7 +39,7 @@ function isViewerEligible({ category, buyerAppreciation, viewers, prize, descrip
   const haystack = [prize, description, showTitle, ...(Array.isArray(tags) ? tags : [])]
     .filter(Boolean).join(' ').toLowerCase();
   if (category === CATEGORY.GIFTCARD) return viewers < 80;
-  const sportsCards = /\\b(?:sports? cards?|football cards?|basketball cards?|baseball cards?|hockey cards?|soccer cards?|trading cards?)\\b/i.test(haystack);
+  const sportsCards = /\b(?:sports? cards?|football cards?|basketball cards?|baseball cards?|hockey cards?|soccer cards?|trading cards?)\b/i.test(haystack);
   if (category === CATEGORY.POKEMON || sportsCards) return viewers < 50;
   return viewers < 20;
 }
